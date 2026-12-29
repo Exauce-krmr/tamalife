@@ -4,21 +4,6 @@ Un petit compagnon virtuel qui vit chez toi, même quand tu n'es pas là. Projet
 
 ![La chambre](docs/captures/03-jeu-bedroom.png)
 
-## Présentation
-
-> Pour l'oral : [`presentation/LANCER-ET-PRESENTER.md`](presentation/LANCER-ET-PRESENTER.md) (lancer le projet, préparer la démonstration, présenter).
-
-TamaLife est un Tamagotchi en ligne. Le joueur adopte un compagnon parmi cinq espèces et s'en occupe dans une maison de cinq pièces :
-il le nourrit à la cuisine, le lave à la salle de bain, joue avec lui, le couche, le soigne quand il est malade. Le compagnon vit en
-temps réel : ses besoins évoluent même quand la page est fermée, sans jamais le mettre en danger pendant une absence.
-
-**Une application « tour par tour » en PHP.** Chaque action du joueur (nourrir, jouer, laver, coucher, acheter, caresser) est un
-**tour** envoyé au serveur. **PHP valide l'action, calcule le nouvel état et l'enregistre** dans la base de données. Le navigateur
-n'invente aucun chiffre : il affiche et anime la réponse du serveur. Entre deux tours, le temps qui passe est simulé par le serveur.
-
-**Utilisation de l'IA.** Ce projet a été réalisé avec l'aide de l'assistant IA Claude (Anthropic). Le détail des demandes, des
-vérifications et des décisions est dans [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
-
 ## Fonctionnalités
 
 - **Comptes** : inscription, connexion, déconnexion ; dans les Réglages du jeu, « Compte » : changer son mot de passe (l'actuel est demandé), supprimer son compte (mot de passe puis pseudo recopié). Les mots de passe sont hachés.
