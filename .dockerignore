@@ -1,0 +1,7 @@
+# Docker build context: no secrets, no backups, no dependencies copied into the image
+.env
+.env.*
+database/backups
+node_modules
+vendor
+tests/browser/out

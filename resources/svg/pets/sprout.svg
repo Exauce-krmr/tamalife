@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- Dessin de TamaLife. Inséré dans la page par svg('pets/sprout'), depuis app/views/components/pet/art/sprout.blade.php. -->
+    <g class="pet-head-back">
+        <path class="pet-bud" d="M100 50 Q97 32 104 20" fill="none" stroke="#120a24" stroke-width="12" stroke-linecap="round"/>
+        <path d="M100 50 Q97 32 104 20" fill="none" stroke="#6fcf97" stroke-width="5" stroke-linecap="round"/>
+        <path d="M104 20 C108 6 122 4 128 8 C126 20 116 26 104 20Z" fill="#8fe0a8" stroke="#120a24" stroke-width="4" stroke-linejoin="round"/>
+        <g class="pet-ear-l">
+            <path d="M98 52 C90 26 62 10 32 16 C34 46 62 62 98 52Z" fill="#6fcf97" stroke="#120a24" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M92 48 C74 38 56 30 42 24" fill="none" stroke="#120a24" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+        </g>
+        <g class="pet-ear-r">
+            <path d="M102 52 C110 26 138 10 168 16 C166 46 138 62 102 52Z" fill="#6fcf97" stroke="#120a24" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M108 48 C126 38 144 30 158 24" fill="none" stroke="#120a24" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+        </g>
+    </g>
+    <ellipse class="pet-foot" cx="72" cy="184" rx="16" ry="9" fill="#9a7b4f" stroke="#120a24" stroke-width="5"/>
+    <ellipse class="pet-foot" cx="128" cy="184" rx="16" ry="9" fill="#9a7b4f" stroke="#120a24" stroke-width="5"/>
+    <path class="body" d="M100 46 C134 48 177 76 177 128 C177 166 146 184 100 184 C54 184 23 166 23 128 C23 76 66 48 100 46Z"/>
+    <ellipse class="belly" cx="100" cy="150" rx="44" ry="26"/>
+    <g class="dirt" fill="#7a5230" stroke="#120a24" stroke-width="2"><circle cx="50" cy="132" r="7"/><circle cx="148" cy="112" r="9"/><circle cx="128" cy="168" r="6"/><circle cx="72" cy="78" r="5"/></g>
+    <g class="pet-head-front">
+        <!--slot:faces-->
+    </g>
+
+</svg>

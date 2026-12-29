@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- Dessin de TamaLife. Inséré dans la page par svg('pets/effects'), depuis app/views/components/pet/art/fx.blade.php. -->
+  <g class="pet-fx" pointer-events="none">
+    <g fill="#fff" fill-opacity=".28" stroke="#fff" stroke-width="2">
+        <circle class="fx-bubble" cx="48" cy="146" r="9"/><circle class="fx-bubble" cx="152" cy="152" r="11"/><circle class="fx-bubble" cx="100" cy="86" r="7"/>
+        <circle class="fx-bubble" cx="70" cy="168" r="8"/><circle class="fx-bubble" cx="134" cy="72" r="9"/><circle class="fx-bubble" cx="162" cy="104" r="7"/>
+    </g>
+    <g fill="#b9794a"><circle class="fx-crumb" cx="92" cy="152" r="3.2"/><circle class="fx-crumb" cx="100" cy="158" r="3"/><circle class="fx-crumb" cx="108" cy="152" r="3.2"/><circle class="fx-crumb" cx="100" cy="148" r="2.6"/></g>
+    <g fill="#fff3a0">
+        <g transform="translate(40 70)"><path class="fx-spark" d="M0 -9L2.5 -2.5L9 0L2.5 2.5L0 9L-2.5 2.5L-9 0L-2.5 -2.5Z"/></g>
+        <g transform="translate(164 62)"><path class="fx-spark" d="M0 -9L2.5 -2.5L9 0L2.5 2.5L0 9L-2.5 2.5L-9 0L-2.5 -2.5Z"/></g>
+        <g transform="translate(176 132)"><path class="fx-spark" d="M0 -9L2.5 -2.5L9 0L2.5 2.5L0 9L-2.5 2.5L-9 0L-2.5 -2.5Z"/></g>
+        <g transform="translate(30 138)"><path class="fx-spark" d="M0 -9L2.5 -2.5L9 0L2.5 2.5L0 9L-2.5 2.5L-9 0L-2.5 -2.5Z"/></g>
+        <g transform="translate(100 24)"><path class="fx-spark" d="M0 -9L2.5 -2.5L9 0L2.5 2.5L0 9L-2.5 2.5L-9 0L-2.5 -2.5Z"/></g>
+    </g>
+    <g fill="none" stroke="#d9ccff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(146 56)"><path class="fx-z" d="M0 0H13L0 15H13"/></g>
+        <g transform="translate(160 34)"><path class="fx-z" d="M0 0H10L0 12H10"/></g>
+        <g transform="translate(170 14)"><path class="fx-z" d="M0 0H8L0 10H8"/></g>
+    </g>
+  </g>
+
+</svg>

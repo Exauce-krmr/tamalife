@@ -1,0 +1,6 @@
+<!-- Dessin de TamaLife : une paire de rideaux dans la boutique et le sac ; %main% et %fold% reçoivent les couleurs de l'objet (item-preview.blade.php). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60">
+        <rect x="4" y="4" width="72" height="5" rx="2.5" fill="#8a6a4c"/>
+        <path d="M8 9H38V54Q23 48 8 55Z" fill="%main%"/><path d="M18 9V52M28 9V51" stroke="%fold%" stroke-width="2.5"/>
+        <path d="M42 9H72V55Q57 48 42 54Z" fill="%main%"/><path d="M52 9V51M62 9V52" stroke="%fold%" stroke-width="2.5"/>
+</svg>

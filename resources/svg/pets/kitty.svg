@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- Dessin de TamaLife. Inséré dans la page par svg('pets/kitty'), depuis app/views/components/pet/art/kitty.blade.php. -->
+    <g class="pet-tail">
+        <path d="M164 156 C196 158 204 118 186 100" fill="none" stroke="#120a24" stroke-width="22" stroke-linecap="round"/>
+        <path d="M164 156 C196 158 204 118 186 100" fill="none" stroke="var(--pet)" stroke-width="11" stroke-linecap="round"/>
+        <path d="M193 124 C189 111 187 106 186 100" fill="none" stroke="var(--pet-deep)" stroke-width="11" stroke-linecap="round"/>
+    </g>
+    <g class="pet-head-back">
+        <g class="pet-ear-l">
+            <path d="M38 80 L46 16 L96 52Z" fill="var(--pet)" stroke="#120a24" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M52 66 L55 36 L80 52Z" fill="#ffb3cf"/>
+        </g>
+        <g class="pet-ear-r">
+            <path d="M162 80 L154 16 L104 52Z" fill="var(--pet)" stroke="#120a24" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M148 66 L145 36 L120 52Z" fill="#ffb3cf"/>
+        </g>
+    </g>
+    <path class="body" d="M100 46 C140 44 166 66 172 100 L186 112 L172 128 C172 162 146 186 100 186 C54 186 28 162 28 128 L14 112 L28 100 C34 66 60 44 100 46Z" stroke-linejoin="round"/>
+    <ellipse class="belly" cx="100" cy="156" rx="38" ry="22"/>
+    <ellipse cx="74" cy="184" rx="15" ry="8" fill="var(--pet)" stroke="#120a24" stroke-width="5"/>
+    <ellipse cx="126" cy="184" rx="15" ry="8" fill="var(--pet)" stroke="#120a24" stroke-width="5"/>
+    <g class="dirt" fill="#7a5230" stroke="#120a24" stroke-width="2"><circle cx="48" cy="136" r="7"/><circle cx="150" cy="110" r="9"/><circle cx="128" cy="170" r="6"/><circle cx="74" cy="66" r="5"/></g>
+    <g class="pet-head-front">
+        <path d="M100 52 V66 M88 54 L91 66 M112 54 L109 66" stroke="var(--pet-deep)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <!--slot:faces-->
+    </g>
+
+</svg>

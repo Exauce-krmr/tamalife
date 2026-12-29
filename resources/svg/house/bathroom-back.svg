@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<!-- Dessin de TamaLife. Inséré dans la page par svg('house/bathroom-back'), depuis app/views/components/house/bathroom-back.blade.php. -->
+    <defs>
+        <pattern id="bath-tiles" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#d9eef6"/><path d="M0 0H44M0 0V44" stroke="#fff" stroke-width="3" opacity=".9"/><rect x="5" y="5" width="12" height="6" rx="3" fill="#fff" opacity=".45"/></pattern>
+        <pattern id="bath-floor" width="100" height="88" patternUnits="userSpaceOnUse"><rect width="100" height="88" fill="#d3e7ef"/><rect width="50" height="44" fill="#e7f3f7"/><rect x="50" y="44" width="50" height="44" fill="#e7f3f7"/></pattern>
+        <radialGradient id="bath-mirror" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fdfeff"/><stop offset="1" stop-color="#cfe7f3"/></radialGradient>
+        <radialGradient id="bath-vig" cx="50%" cy="50%" r="75%"><stop offset=".6" stop-color="#2a3f5a" stop-opacity="0"/><stop offset="1" stop-color="#2a3f5a" stop-opacity=".22"/></radialGradient>
+    </defs>
+
+    <rect width="800" height="410" fill="#eaf5fa"/>
+    <rect y="214" width="800" height="188" fill="url(#bath-tiles)"/>
+    <rect y="208" width="800" height="9" fill="#9fcfe0"/>
+    <path d="M0 208H800" stroke="#fff" stroke-width="2" opacity=".6"/>
+    <rect y="400" width="800" height="26" fill="#b9d6e2"/>
+    <rect y="426" width="800" height="174" fill="url(#bath-floor)"/>
+    <path d="M0 462H800M0 506H800M0 556H800" stroke="#000" stroke-opacity=".06" stroke-width="2"/>
+
+    <!-- A small round window high on the wall and a towel rail -->
+    <!-- finalisation: the round window is removed: the medicine cabinet takes its place on the wall -->
+
+    <!-- Bathtub, on the left: ONE tub seen a little from above, in two layers like the rest of the house.
+         Here (behind the pet): the feet, the body, the whole rim (an oval ring, the opening inside it), the basin and the surface of the
+         water (one element, its level set by resources/js/bathroom/bath.js: 0 = empty, 1 = full). The flame's tub holds warm golden
+         sand (class .is-ash on the frame). When the pet sits IN the tub, the front of the tub (the water in front of it, the front lip
+         and the front wall) is drawn again OVER it (bathroom-front.blade.php): the same drawing at the same place, so nothing moves;
+         the pet is never clipped. -->
+    <defs>
+        <clipPath id="bath-open"><ellipse cx="156" cy="324" rx="124" ry="25"/></clipPath>
+        <linearGradient id="bath-basin" x1="0" y1="299" x2="0" y2="349" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfdee5"/><stop offset=".55" stop-color="#e4eef2"/><stop offset="1" stop-color="#f1f7f9"/></linearGradient>
+        <linearGradient id="bath-water-grad" x1="0" y1="-26" x2="0" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b4f0ec"/><stop offset=".45" stop-color="#6fd6da"/><stop offset="1" stop-color="#3cb8c8"/></linearGradient>
+        <linearGradient id="bath-sand-grad" x1="0" y1="-26" x2="0" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe7a6"/><stop offset=".5" stop-color="#f8cd68"/><stop offset="1" stop-color="#e8a944"/></linearGradient>
+        <pattern id="bath-grains" width="14" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="2" r="1.1" fill="#c98a2c" opacity=".45"/><circle cx="10" cy="6" r=".9" fill="#fff4cf" opacity=".9"/></pattern>
+        <path id="bath-spark" d="M0-4.6Q.7-.7 4.6 0Q.7 .7 0 4.6Q-.7 .7-4.6 0Q-.7-.7 0-4.6Z"/>
+    </defs>
+    <g id="bath-tub">
+        <ellipse cx="156" cy="448" rx="142" ry="10" fill="#000" opacity=".14"/>
+        <rect x="44" y="428" width="22" height="20" rx="6" fill="#d9a441"/><rect x="246" y="428" width="22" height="20" rx="6" fill="#d9a441"/>
+        <path class="bath-wall" d="M14 326Q10 408 54 436H258Q302 408 298 326Z" fill="#fffaf1" stroke="#e5d6c0" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M24 386Q156 404 288 386" fill="none" stroke="#efe3cf" stroke-width="3" opacity=".8"/>
+        <path class="bath-rim" d="M14 326a142 34 0 1 0 284 0a142 34 0 1 0 -284 0ZM32 324a124 25 0 1 1 248 0a124 25 0 1 1 -248 0Z" fill="#fffaf1" fill-rule="evenodd" stroke="#e5d6c0" stroke-width="4"/>
+        <path d="M24 334A134 28 0 0 0 288 334" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+        <g clip-path="url(#bath-open)">
+            <ellipse cx="156" cy="324" rx="124" ry="25" fill="url(#bath-basin)"/>
+            <ellipse cx="156" cy="338" rx="94" ry="11" fill="#e8f1f4"/>
+            <ellipse id="bath-drain" cx="156" cy="339" rx="8" ry="2.6" fill="#9aa5ad"/>
+            <!-- the water (or the sand): drawn around its own centre, moved down / up by bath.js (transform) -->
+            <g class="bath-water" transform="translate(0 376)">
+                <ellipse id="bath-water" cx="156" cy="0" rx="128" ry="26"/>
+                <ellipse class="bath-grains" cx="156" cy="0" rx="128" ry="26" fill="url(#bath-grains)"/>
+                <ellipse id="bath-water-top" cx="156" cy="0" rx="128" ry="26" fill="none" stroke="#fff" stroke-width="2.5" opacity=".75"/>
+                <g class="bath-shine" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M66-12q22-4 44 0"/><path d="M196-8q16-3 32 0"/><path d="M118-2q12-2 24 0"/></g>
+                <g class="bath-sparks"><use href="#bath-spark" x="78" y="-10"/><use href="#bath-spark" x="122" y="-2"/><use href="#bath-spark" x="190" y="-7"/><use href="#bath-spark" x="236" y="-1"/><use href="#bath-spark" x="98" y="6"/><use href="#bath-spark" x="214" y="-16"/></g>
+            </g>
+        </g>
+        <ellipse cx="156" cy="324" rx="124" ry="25" fill="none" stroke="#dccbb2" stroke-width="3"/>
+        <g id="bath-duck"><ellipse cx="252" cy="303" rx="15" ry="9" fill="#f6c445"/><circle cx="264" cy="293" r="8" fill="#f6c445"/><path d="M271 293l8 2.4-8 2.4z" fill="#f08a4b"/><circle cx="266" cy="291" r="1.8" fill="#4a3426"/><path d="M243 303q7-6 14 0" stroke="#e0a82c" stroke-width="2.4" fill="none"/></g>
+        <path d="M282 296V262Q282 248 268 248H250" fill="none" stroke="#9aa5ad" stroke-width="7" stroke-linecap="round"/><circle cx="248" cy="248" r="6" fill="#cfd6db"/><rect x="260" y="236" width="20" height="8" rx="3" fill="#e8665d"/>
+    </g>
+
+    <!-- Mirror above the sink (centre of the room) -->
+    <g id="bath-mirror"><g transform="translate(400 178) scale(.85) translate(-400 -178)"><!-- finalisation: un peu plus petit, de l'air autour -->
+        <ellipse cx="400" cy="178" rx="78" ry="86" fill="#d9b38c"/>
+        <ellipse cx="400" cy="178" rx="68" ry="76" fill="url(#bath-mirror)"/>
+        <path d="M356 150Q372 120 400 112" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+        <path d="M368 214L388 188" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    </g></g>
+    <g id="bath-sink">
+        <ellipse cx="400" cy="446" rx="62" ry="8" fill="#000" opacity=".14"/>
+        <rect x="378" y="330" width="44" height="112" rx="14" fill="#fffaf1" stroke="#e5d6c0" stroke-width="3"/>
+        <path d="M338 296H462Q462 336 400 340Q338 336 338 296Z" fill="#fffaf1" stroke="#e5d6c0" stroke-width="4"/>
+        <ellipse cx="400" cy="298" rx="58" ry="10" fill="#bfe6f5"/>
+        <path d="M400 296V268Q400 258 412 258H424" fill="none" stroke="#9aa5ad" stroke-width="7" stroke-linecap="round"/><circle cx="424" cy="262" r="4" fill="#cfd6db"/>
+        <circle class="bath-drip" cx="424" cy="274" r="3.5" fill="#8fd3f4"/>
+        <!-- the handle is joined to the tap by a short arm (it floated beside it, 21 December) -->
+        <path d="M386 262H399" stroke="#9aa5ad" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="384" cy="262" r="6" fill="#e8665d"/>
+    </g>
+
+    <!-- The medicine cabinet (pharmacie) between the window and the mirror -->
+    <g id="bath-cabinet"><g transform="translate(-108 0)"><!-- finalisation: à la place de la fenêtre, même hauteur -->
+        <rect x="212" y="90" width="92" height="124" rx="10" fill="#fffaf1" stroke="#e5d6c0" stroke-width="4"/>
+        <!-- inside (seen when the door is open) -->
+        <g class="cabinet-inside-art">
+            <rect x="221" y="99" width="74" height="106" rx="6" fill="#eef7f2" stroke="#cfe9df" stroke-width="3"/>
+            <g stroke="#cfe9df" stroke-width="4" stroke-linecap="round"><path d="M224 132H292M224 166H292"/></g>
+            <rect x="230" y="108" width="14" height="24" rx="3" fill="#b3a2ea"/><rect x="250" y="114" width="16" height="18" rx="3" fill="#f4a6b8"/><rect x="272" y="110" width="14" height="22" rx="3" fill="#8fd3f4"/>
+            <rect x="232" y="144" width="22" height="22" rx="4" fill="#fffaf1" stroke="#cfe9df" stroke-width="2"/><rect x="262" y="148" width="24" height="18" rx="9" fill="#ffd9e6"/>
+            <rect x="236" y="178" width="18" height="26" rx="3" fill="#a8d672"/><rect x="262" y="182" width="22" height="22" rx="4" fill="#fff6a8"/>
+        </g>
+        <!-- the door: it turns on its hinges, on the left edge -->
+        <g id="bath-cabinet-leaf" class="hinged" data-hinge="221 152" data-turn="0.16" data-skew="-6">
+            <rect x="221" y="99" width="74" height="106" rx="6" fill="#f3faf6" stroke="#cfe9df" stroke-width="3"/>
+            <path d="M258 128V176M234 152H282" stroke="#5fae6b" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="288" cy="152" r="3.6" fill="#d9a441"/>
+        </g>
+        <rect x="214" y="212" width="88" height="6" rx="3" fill="#000" opacity=".07"/>
+    </g></g>
+
+    <!-- Shelf of care items (brushes, soaps, towels) -->
+    <g id="bath-shelf"><g transform="translate(-14 0)"><!-- finalisation: à l'écart du cadre de la porte -->
+        <rect x="488" y="226" width="136" height="10" rx="4" fill="#b8805a"/>
+        <path d="M502 236V254L518 236M610 236V254L594 236" fill="#a06b45"/>
+        <rect x="498" y="172" width="34" height="54" rx="6" fill="#f4a6b8"/><rect x="498" y="166" width="34" height="9" rx="4" fill="#fff"/>
+        <rect x="540" y="186" width="26" height="40" rx="5" fill="#a8d672"/><rect x="540" y="180" width="26" height="8" rx="3" fill="#fff"/>
+        <g id="bath-soaps"><rect x="574" y="208" width="40" height="18" rx="6" fill="#fff6a8" stroke="#e8d97a" stroke-width="2"/><rect x="580" y="194" width="28" height="14" rx="5" fill="#d9ccff" stroke="#b3a2ea" stroke-width="2"/></g>
+        <!-- finalisation: no towel rail: the wall breathes -->
+    </g></g>
+
+    <!-- Laundry basket -->
+    <g id="bath-basket">
+        <ellipse cx="560" cy="444" rx="44" ry="7" fill="#000" opacity=".13"/>
+        <path d="M520 372H600L594 440Q560 448 526 440Z" fill="#e0b57d" stroke="#b9824a" stroke-width="3"/>
+        <path d="M524 390H596M526 408H594M528 424H592" stroke="#b9824a" stroke-width="2" opacity=".55"/>
+        <path d="M530 372Q548 346 566 366Q586 350 592 372Z" fill="#fff6a8" stroke="#e8d97a" stroke-width="2"/>
+    </g>
+
+    <!--slot:door-->
+
+    <rect class="room-tint" width="800" height="600" pointer-events="none"/>
+    <rect width="800" height="600" fill="url(#bath-vig)" pointer-events="none"/>
+</svg>

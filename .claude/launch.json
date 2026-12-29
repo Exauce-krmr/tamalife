@@ -1,0 +1,39 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "vite-5174",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "VITE_PORT=5174",
+        "npm",
+        "run",
+        "dev"
+      ],
+      "port": 5174
+    },
+    {
+      "name": "prototype-rive",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5190",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "prototypes/rive"
+      ],
+      "port": 5190
+    }
+  ]
+}

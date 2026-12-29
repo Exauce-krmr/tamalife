@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<!-- Dessin de TamaLife. Inséré dans la page par svg('house/bathroom-tub-front'), depuis app/views/components/house/bathroom-front.blade.php. -->
+    <defs>
+        <clipPath id="bath-open-front"><ellipse cx="156" cy="324" rx="124" ry="25"/></clipPath>
+        <clipPath id="bath-below-line"><rect x="0" y="0" width="320" height="40"/></clipPath>
+        <!-- (the tint covers the outline too: the shapes 3 units wider than the drawing) -->
+        <clipPath id="bath-front-shape">
+            <path d="M11 326Q7 410 53 439H259Q305 410 301 326A145 37 0 0 1 11 326Z"/>
+            <path d="M11 326A145 37 0 0 0 301 326L277 324A121 22 0 0 1 35 324Z"/>
+            <rect x="30" y="334" width="252" height="18"/>
+        </clipPath>
+    </defs>
+    <g clip-path="url(#bath-open-front)">
+        <g class="bath-water bath-water-front" transform="translate(0 376)">
+            <g clip-path="url(#bath-below-line)">
+                <ellipse class="bath-water-fill" cx="156" cy="0" rx="128" ry="26"/>
+                <ellipse class="bath-grains" cx="156" cy="0" rx="128" ry="26" fill="url(#bath-grains)"/>
+                <g class="bath-sparks"><use href="#bath-spark" x="98" y="6"/><use href="#bath-spark" x="170" y="14"/><use href="#bath-spark" x="226" y="8"/></g>
+            </g>
+            <!-- the line of the water on the pet: the front half of a ring at its waist, and two rings that widen slowly -->
+            <g class="bath-ripples" transform="translate(156 0)" fill="none" stroke="#fff" stroke-linecap="round">
+                <path class="bath-ring" d="M-60 0A60 9 0 0 0 60 0" stroke-width="3.2" opacity=".85"/>
+                <path class="bath-ring bath-ring-1" d="M-60 0A60 9 0 0 0 60 0" stroke-width="2.2"/>
+                <path class="bath-ring bath-ring-2" d="M-60 0A60 9 0 0 0 60 0" stroke-width="2.2"/>
+            </g>
+        </g>
+    </g>
+    <path d="M14 326Q10 408 54 436H258Q302 408 298 326A142 34 0 0 1 14 326Z" fill="#fffaf1" stroke="#e5d6c0" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M24 386Q156 404 288 386" fill="none" stroke="#efe3cf" stroke-width="3" opacity=".8"/>
+    <path d="M14 326A142 34 0 0 0 298 326L280 324A124 25 0 0 1 32 324Z" fill="#fffaf1"/>
+    <path d="M14 326A142 34 0 0 0 298 326" fill="none" stroke="#e5d6c0" stroke-width="4"/>
+    <path d="M32 324A124 25 0 0 0 280 324" fill="none" stroke="#e5d6c0" stroke-width="4"/>
+    <path d="M32 324A124 25 0 0 0 280 324" fill="none" stroke="#dccbb2" stroke-width="3"/>
+    <path d="M24 334A134 28 0 0 0 288 334" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+    <rect class="room-tint" width="800" height="600" clip-path="url(#bath-front-shape)" pointer-events="none"/>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<!-- Dessin de TamaLife. Inséré dans la page par svg('house/garden-back'), depuis app/views/components/house/garden-back.blade.php. -->
+    <defs>
+        <linearGradient id="gar-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="room-sky-top"/><stop offset=".6" class="room-sky-mid"/><stop offset="1" class="room-sky-bottom"/></linearGradient>
+        <pattern id="gar-grass" width="200" height="90" patternUnits="userSpaceOnUse"><rect width="200" height="90" fill="#bde4a3"/><path d="M14 22q1.5 -7 4 -9M18 22q0 -6 -2 -8M21 22q2 -6 5 -7" stroke="#9ccc82" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M70 54q1.5 -7 4 -9M74 54q0 -6 -2 -8M77 54q2 -6 5 -7" stroke="#9ccc82" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M122 30q1.5 -7 4 -9M126 30q0 -6 -2 -8M129 30q2 -6 5 -7" stroke="#9ccc82" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M176 62q1.5 -7 4 -9M180 62q0 -6 -2 -8M183 62q2 -6 5 -7" stroke="#9ccc82" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M40 78q1.5 -7 4 -9M44 78q0 -6 -2 -8M47 78q2 -6 5 -7" stroke="#9ccc82" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M150 84q1.5 -7 4 -9M154 84q0 -6 -2 -8M157 84q2 -6 5 -7" stroke="#9ccc82" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M98 10q1.5 -7 4 -9M102 10q0 -6 -2 -8M105 10q2 -6 5 -7" stroke="#9ccc82" stroke-width="1.6" fill="none" stroke-linecap="round"/></pattern><!-- finalisation: an even lawn with a few tufts (no more big squares, the garden is not a tiled floor) --><linearGradient id="gar-lawn-depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f7d9" stop-opacity=".35"/><stop offset="1" stop-color="#6fae5c" stop-opacity=".16"/></linearGradient>
+        <radialGradient id="gar-vig" cx="50%" cy="50%" r="75%"><stop offset=".6" stop-color="#2a4a2a" stop-opacity="0"/><stop offset="1" stop-color="#2a4a2a" stop-opacity=".2"/></radialGradient>
+        <radialGradient id="gar-pond-fill" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#c9ecf8"/><stop offset="1" stop-color="#8fd3f4"/></radialGradient>
+    </defs>
+
+    <rect width="800" height="426" fill="url(#gar-sky)"/>
+    <g id="gar-stars" class="room-stars" fill="#fff"><circle cx="90" cy="60" r="1.6"/><circle cx="210" cy="110" r="1.2"/><circle cx="330" cy="50" r="1.5"/><circle cx="450" cy="100" r="1.2"/><circle cx="560" cy="44" r="1.6"/><circle cx="660" cy="120" r="1.3"/><circle class="room-star-twinkle" style="--twinkle-dur:6s;--twinkle-delay:-2s" cx="150" cy="140" r="1.5"/><circle class="room-star-twinkle" style="--twinkle-dur:7s;--twinkle-delay:-4s" cx="500" cy="150" r="1.4"/></g>
+    <g transform="translate(150 -100)"><g class="room-sun"><circle class="sun-halo" r="40"/><circle class="sun-core" r="26"/></g></g>
+    <g transform="translate(-10 -150)"><g class="room-moon"><circle r="30" fill="#cdd8ff" opacity=".12"/><circle r="17" fill="#f3efd2"/></g></g>
+    <g class="room-clouds"><ellipse cx="170" cy="96" rx="44" ry="15" opacity=".9"/><ellipse cx="204" cy="84" rx="30" ry="15" opacity=".9"/><ellipse cx="520" cy="130" rx="38" ry="12" opacity=".85"/><ellipse cx="548" cy="120" rx="24" ry="12" opacity=".85"/></g>
+    <path class="room-hill-far" d="M0 300Q120 230 260 288T520 270T800 286V430H0Z"/>
+    <path class="room-hill-near" d="M0 340Q160 290 320 330T640 318T800 330V430H0Z"/>
+
+    <!-- Tree with a swing, on the left -->
+    <g id="gar-tree">
+        <ellipse cx="130" cy="440" rx="100" ry="10" fill="#000" opacity=".14"/>
+        <rect x="108" y="220" width="40" height="224" rx="14" fill="#9a6a45"/><path d="M120 250V430M136 240V432" stroke="#7d5232" stroke-width="3" opacity=".5"/>
+        <g class="room-tree" style="transform-origin:128px 230px">
+            <circle cx="128" cy="160" r="80" fill="#74bf7d"/><circle cx="64" cy="200" r="52" fill="#68b474"/><circle cx="196" cy="196" r="56" fill="#68b474"/><circle cx="108" cy="116" r="44" fill="#86cd8e"/><circle cx="166" cy="140" r="34" fill="#86cd8e"/>
+            <circle cx="84" cy="186" r="8" fill="#f4a6b8"/><circle cx="164" cy="204" r="8" fill="#f4a6b8"/><circle cx="126" cy="164" r="7" fill="#f4a6b8"/>
+        </g>
+        <!-- a long branch to the right: the swing hangs from it (drawn after the lawn, see below) -->
+        <path d="M140 244Q220 214 306 222" fill="none" stroke="#9a6a45" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="300" cy="214" r="20" fill="#74bf7d"/><circle cx="276" cy="206" r="14" fill="#86cd8e"/>
+    </g>
+
+    <!-- Picket fence across the back -->
+    <g id="gar-fence">
+        <rect x="236" y="354" width="404" height="9" fill="#fffaf1"/><rect x="236" y="386" width="404" height="9" fill="#fffaf1"/>
+        <g fill="#fffaf1" stroke="#e5d6c0" stroke-width="2">
+            <path d="M242 410V362L252 352L262 362V410Z"/><path d="M272 410V362L282 352L292 362V410Z"/><path d="M302 410V362L312 352L322 362V410Z"/><path d="M332 410V362L342 352L352 362V410Z"/><path d="M362 410V362L372 352L382 362V410Z"/><path d="M392 410V362L402 352L412 362V410Z"/><path d="M422 410V362L432 352L442 362V410Z"/><path d="M452 410V362L462 352L472 362V410Z"/><path d="M482 410V362L492 352L502 362V410Z"/><path d="M512 410V362L522 352L532 362V410Z"/><path d="M542 410V362L552 352L562 362V410Z"/><path d="M572 410V362L582 352L592 362V410Z"/><path d="M602 410V362L612 352L622 362V410Z"/>
+        </g>
+    </g>
+
+    <!-- The house wall on the right, with the door back inside and a climbing vine -->
+    <g id="gar-wall">
+        <rect x="586" y="96" width="224" height="346" fill="#fde0c4"/>
+        <path d="M586 96h224M586 128h224M586 160h224M586 192h224M586 224h224M586 256h224M586 288h224M586 320h224M586 352h224M586 384h224M586 416h224" stroke="#e9c3a0" stroke-width="2" opacity=".7"/>
+        <rect x="576" y="86" width="234" height="16" rx="6" fill="#d9847a"/>
+        <g id="gar-lamp"><path d="M782 210v-14" stroke="#b9824f" stroke-width="3"/><path d="M772 214h20l-4 20h-12z" fill="#ffe7a8" stroke="#c9915e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="782" cy="224" r="12" fill="#fff3c2" opacity=".35"/></g>
+    </g>
+    <!--slot:door-->
+    <g id="gar-vine" transform="translate(-40 0)"><path d="M636 100Q650 160 636 220T650 340" fill="none" stroke="#5fae6b" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#74bf7d"><ellipse cx="632" cy="130" rx="9" ry="5" transform="rotate(-30 632 130)"/><ellipse cx="648" cy="170" rx="9" ry="5" transform="rotate(30 648 170)"/><ellipse cx="632" cy="210" rx="9" ry="5" transform="rotate(-30 632 210)"/><ellipse cx="648" cy="270" rx="9" ry="5" transform="rotate(30 648 270)"/><ellipse cx="636" cy="320" rx="9" ry="5" transform="rotate(-30 636 320)"/></g>
+        <g fill="#f4a6b8"><circle cx="624" cy="150" r="5"/><circle cx="656" cy="240" r="5"/><circle cx="628" cy="296" r="5"/></g></g>
+
+    <!-- Lawn -->
+    <rect y="426" width="800" height="174" fill="url(#gar-grass)"/><rect y="426" width="800" height="174" fill="url(#gar-lawn-depth)"/>
+    <rect y="414" width="800" height="16" fill="#9ccd82"/>
+    <path d="M0 462H800M0 506H800M0 556H800" stroke="#000" stroke-opacity=".04" stroke-width="2"/>
+
+    <!-- The swing hanging from the branch of the tree: drawn after the lawn, or the grass would hide its seat. The pet can sit on it
+         (resources/js/room/activities.js) -->
+    <ellipse cx="221" cy="452" rx="44" ry="6" fill="#000" opacity=".1"/>
+    <!-- Like a real swing: each rope turns around its own knot on the branch, the seat follows their ends and stays level (the whole
+         swing used to turn around a point between the knots, which lifted one knot into the leaves and dropped the other: 21 December).
+         Moved by app.css (gar-rope, gar-seat) at rest and by resources/js/pet/view.js swing() when the pet rides it. -->
+    <g id="gar-swing"><g class="gar-swing-in">
+        <path class="gar-rope gar-rope-l" d="M186 224V430" stroke="#c9915e" stroke-width="3.5" stroke-linecap="round"/>
+        <path class="gar-rope gar-rope-r" d="M256 222V430" stroke="#c9915e" stroke-width="3.5" stroke-linecap="round"/>
+        <rect class="gar-seat" x="174" y="426" width="94" height="11" rx="5" fill="#e3b98e" stroke="#c9915e" stroke-width="2.5"/>
+        <circle cx="186" cy="224" r="4" fill="#b9824f"/><circle cx="256" cy="222" r="4" fill="#b9824f"/>
+    </g></g>
+    <g id="gar-path" fill="#e6dccb" stroke="#cdbfa8" stroke-width="2"><ellipse cx="660" cy="470" rx="30" ry="9"/><ellipse cx="612" cy="494" rx="26" ry="8"/><ellipse cx="566" cy="520" rx="24" ry="7"/></g>
+
+    <!-- Flower beds along the fence and a small pond -->
+    <g id="gar-flowers">
+        <g class="room-leaf" style="--lo:268px 436px;--ld:7s;--ldl:-1s;--la:5deg"><path d="M268 436V408" stroke="#5fae6b" stroke-width="4"/><circle cx="268" cy="402" r="9" fill="#f4a6b8"/><circle cx="268" cy="402" r="4" fill="#ffe27a"/></g>
+        <g class="room-leaf" style="--lo:300px 438px;--ld:8.5s;--ldl:-4s;--la:-5deg"><path d="M300 438V404" stroke="#5fae6b" stroke-width="4"/><circle cx="300" cy="398" r="9" fill="#ffe27a"/><circle cx="300" cy="398" r="4" fill="#f08a4b"/></g>
+        <g class="room-leaf" style="--lo:336px 436px;--ld:9s;--ldl:-2s;--la:4.5deg"><path d="M336 436V410" stroke="#5fae6b" stroke-width="4"/><circle cx="336" cy="404" r="9" fill="#d9ccff"/><circle cx="336" cy="404" r="4" fill="#fff"/></g>
+        <g class="room-leaf" style="--lo:468px 436px;--ld:7.5s;--ldl:-3s;--la:-4.5deg"><path d="M468 436V406" stroke="#5fae6b" stroke-width="4"/><circle cx="468" cy="400" r="9" fill="#f08a8a"/><circle cx="468" cy="400" r="4" fill="#ffe27a"/></g>
+        <g class="room-leaf" style="--lo:508px 438px;--ld:10s;--ldl:-6s;--la:4deg"><path d="M508 438V408" stroke="#5fae6b" stroke-width="4"/><circle cx="508" cy="402" r="9" fill="#8fd3f4"/><circle cx="508" cy="402" r="4" fill="#fff"/></g>
+        <g class="room-leaf" style="--lo:548px 436px;--ld:8s;--ldl:-1s;--la:-4deg"><path d="M548 436V404" stroke="#5fae6b" stroke-width="4"/><circle cx="548" cy="398" r="9" fill="#f6c445"/><circle cx="548" cy="398" r="4" fill="#fff"/></g>
+    </g>
+    <!-- The pond: a rim of grass and pebbles, water clipped to its oval (the fish can never leave it: resources/js/room/pond.js), reeds, lily pads -->
+    <defs><clipPath id="gar-water-clip"><ellipse cx="200" cy="480" rx="72" ry="16"/></clipPath></defs>
+    <g id="gar-pond"><g transform="translate(-84 6)"><!-- finalisation: plus sous la balançoire : au pied de l'arbre, même profondeur -->
+        <ellipse cx="200" cy="484" rx="90" ry="25" fill="#000" opacity=".06"/>
+        <ellipse cx="200" cy="480" rx="86" ry="23" fill="#93c77c"/>
+        <ellipse cx="200" cy="480" rx="76" ry="19" fill="#c9c0ae"/>
+        <ellipse cx="200" cy="480" rx="72" ry="16" fill="url(#gar-pond-fill)"/>
+        <ellipse cx="204" cy="484" rx="56" ry="10" fill="#5aa9c9" opacity=".22"/>
+        <g clip-path="url(#gar-water-clip)">
+            <g class="gar-ripples" fill="none" stroke="#fff" stroke-width="1.6" opacity="0"></g>
+            <g class="gar-fish"><path d="M189 482q8-5 16 0q-8 5-16 0z" fill="#f08a4b"/><path d="M205 482l6-4v8z" fill="#f08a4b"/><circle cx="193" cy="481" r="1.2" fill="#4a3426"/></g>
+        </g>
+        <path d="M150 476Q200 468 250 476" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
+        <g fill="#b9ad97"><ellipse cx="128" cy="486" rx="8" ry="4"/><ellipse cx="146" cy="497" rx="7" ry="3.5"/><ellipse cx="262" cy="472" rx="7" ry="3.5"/><ellipse cx="276" cy="486" rx="8" ry="4"/><ellipse cx="236" cy="499" rx="6" ry="3"/></g>
+        <g class="gar-lily"><ellipse cx="236" cy="482" rx="11" ry="4" fill="#5fae6b"/><circle cx="236" cy="479" r="3" fill="#f4a6b8"/></g>
+        <ellipse cx="170" cy="485" rx="8" ry="3" fill="#6cb878"/>
+        <g stroke="#5fae6b" stroke-width="3" stroke-linecap="round" fill="none"><path d="M128 470q-2-16 2-26M134 471q1-12 6-18M122 472q-5-10-4-18"/></g>
+        <g fill="#a9764a"><ellipse cx="130" cy="443" rx="2.4" ry="6"/><ellipse cx="140" cy="452" rx="2.2" ry="5"/></g>
+    </g></g>
+
+    <g id="gar-butterfly"><g class="gar-flit"><ellipse cx="420" cy="320" rx="9" ry="6" fill="#f4a6b8" transform="rotate(-25 420 320)"/><ellipse cx="434" cy="320" rx="9" ry="6" fill="#d9ccff" transform="rotate(25 434 320)"/><rect x="426" y="314" width="2" height="12" rx="1" fill="#4a3426"/></g></g>
+
+    <rect class="room-tint" width="800" height="600" pointer-events="none"/>
+    <rect width="800" height="600" fill="url(#gar-vig)" pointer-events="none"/>
+</svg>

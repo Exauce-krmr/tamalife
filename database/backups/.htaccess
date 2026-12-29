@@ -1,0 +1,2 @@
+# Never serve the backups (they are outside public/ already; this is a second lock if the folder is ever moved under the web root)
+Require all denied

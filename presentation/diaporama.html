@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>TamaLife, présentation orale</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&display=swap">
+<style>
+  /* Diaporama de l'oral : 16 diapositives de 1920 × 1080 (11 présentées, 5 de secours). Flèches, espace ou clic pour avancer,
+     F pour le plein écran. Le même contenu que l'artefact ; le texte à dire est dans discours.md. */
+  html, body { margin: 0; background: #1b141c; }
+  body.show { overflow: hidden; }
+  section { width: 1920px; height: 1080px; }
+  body.show section { position: absolute; left: 50%; top: 50%; transform-origin: center; }
+  body.all section { margin: 0 auto; }
+  @page { size: 1920px 1080px; margin: 0; }
+  @media print { body.all section { break-after: page; } }
+/* TamaLife, oral : les couleurs du jeu (resources/css/app.css), une composition de diaporama.
+   Deux ambiances : « jour » (crème) et « nuit » (prune). Les captures du jeu sont les images principales. */
+section {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  background: #fffaf3;
+  color: #2f2330;
+  font-family: 'Nunito', Arial, sans-serif;
+  box-sizing: border-box;
+}
+section.night { background: #2b1f2c; color: #fff6ea; }
+h1, h2, h3 { font-family: 'Fredoka', 'Nunito', Arial, sans-serif; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+
+/* Le repère de chapitre, en haut à gauche : un numéro et un mot. */
+.chapter { position: absolute; left: 120px; top: 84px; margin: 0; white-space: nowrap;
+  font-size: 24px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #c0563f; }
+.chapter b { font-family: 'Fredoka', Arial, sans-serif; font-size: 26px; letter-spacing: 0; color: inherit; margin-right: 14px; }
+.night .chapter { color: #f6c445; }
+
+.title { position: absolute; left: 120px; top: 136px; margin: 0; font-size: 84px; line-height: 1.04; color: #2f2330; }
+.night .title { color: #fff6ea; }
+.say { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.38; color: #5b4352; }
+.night .say { color: #e9d9c8; }
+.quiet { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.4; color: #8a7280; }
+.night .quiet { color: #b9a3b0; }
+.accent { color: #d1583f; }
+.night .accent { color: #ffb37d; }
+
+/* Les captures du jeu. */
+.shot { position: absolute; display: block; object-fit: cover; border-radius: 36px;
+  box-shadow: 0 40px 80px -40px rgba(43, 31, 44, .55); }
+.bleed { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.veil-left { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43,31,44,.94) 0%, rgba(43,31,44,.86) 34%, rgba(43,31,44,0) 62%); }
+.veil-right { position: absolute; inset: 0; background: linear-gradient(270deg, rgba(43,31,44,.95) 0%, rgba(43,31,44,.88) 38%, rgba(43,31,44,0) 66%); }
+
+/* Une étiquette posée sur une capture. */
+.pin { position: absolute; margin: 0; padding: 18px 28px; border-radius: 24px; background: rgba(255, 250, 243, .96);
+  box-shadow: 0 18px 40px -22px rgba(43, 31, 44, .7); font-size: 28px; font-weight: 800; color: #2f2330; line-height: 1.25; }
+.pin span { display: block; font-size: 22px; font-weight: 700; color: #8a7280; }
+
+/* Une étape numérotée (trajet, filtres, démonstration). */
+.step { position: absolute; display: flex; gap: 28px; align-items: flex-start; margin: 0; }
+.step .n { flex: none; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 32px; background: #f3e4d4; color: #8a4a2c; }
+.night .step .n { background: rgba(255, 246, 234, .12); color: #ffb37d; }
+.step h3 { font-size: 40px; line-height: 1.1; margin: 4px 0 6px; color: inherit; }
+.step p { margin: 0; font-size: 27px; font-weight: 700; line-height: 1.35; color: #7a6271; }
+.night .step p { color: #cdb8c4; }
+
+/* Les grands chiffres. */
+.figure { position: absolute; margin: 0; }
+.figure strong { display: block; font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 150px; line-height: .95; }
+.figure span { display: block; margin-top: 14px; font-size: 27px; font-weight: 800; line-height: 1.3; color: #5b4352; }
+
+.tag { position: absolute; top: 72px; right: 120px; margin: 0; padding: 10px 26px; border-radius: 999px; background: #2b1f2c;
+  color: #fff6ea; font-size: 22px; font-weight: 800; letter-spacing: .1em; }
+.rule { position: absolute; height: 0; border-top: 3px dashed #e2cdb8; }
+.night .rule { border-color: rgba(255, 246, 234, .22); }
+
+</style>
+</head>
+<body>
+<section class="slide night" id="ouverture">
+<img class="bleed" src="captures/chambre-piece.png" alt="Le chat rose dans sa chambre, au milieu de son tapis" style="object-position: 50% 60%;">
+<div class="veil-left"></div>
+<p class="chapter" style="top: 120px;">CFPT 2026 · Réalisation d'une app PHP</p>
+<h1 style="position: absolute; left: 120px; top: 300px; font-size: 190px; line-height: .95; color: #fff6ea;">TamaLife</h1>
+<p class="say" style="position: absolute; left: 124px; top: 520px; width: 760px; font-size: 44px; line-height: 1.3; color: #f3e4cf;">Un petit compagnon qui continue de vivre quand la page est fermée.</p>
+
+</section>
+
+<section class="slide" id="vivant">
+<p class="chapter"><b>01</b> Le jeu</p>
+<h2 class="title">Un compagnon vivant</h2>
+<div style="position: absolute; left: 120px; top: 300px; width: 760px; display: grid; gap: 34px;">
+<p class="say"><span class="accent">Il a cinq besoins</span> qui baissent en temps réel, de la faim à la santé.</p>
+<p class="say"><span class="accent">Il ne parle jamais.</span> Son visage et des bulles en image disent ce qu'il veut.</p>
+<p class="say"><span class="accent">Il s'attache.</span> Son affection ne baisse jamais et son caractère se découvre peu à peu.</p>
+</div>
+<img class="shot" src="captures/faim-gros-plan.png" alt="Le chat affamé, une bulle avec un poisson au-dessus de lui" style="left: 1000px; top: 84px; width: 800px; height: 606px;">
+<img src="captures/especes.png" alt="Les cinq espèces : chat, pousse, flamme, blob, lapin" style="position: absolute; left: 0; bottom: 0; width: 1920px; height: 340px; object-fit: cover; object-position: 50% 30%;">
+<p class="pin" style="left: 120px; bottom: 270px; padding: 12px 22px; font-size: 24px;">Cinq espèces, chacune avec ses gestes</p>
+
+</section>
+
+<section class="slide night" id="demo">
+<img class="shot" src="captures/cuisine-frigo-piece.png" alt="La cuisine, le frigo ouvert : pommes, friandise, burger, gâteau" style="left: 900px; top: 120px; width: 1100px; height: 824px; border-radius: 36px 0 0 36px;">
+<p class="chapter"><b>02</b> Démonstration</p>
+<h2 class="title" style="font-size: 120px;">En vrai</h2>
+<div class="step" style="left: 120px; top: 420px; width: 700px;"><p class="n">1</p><div><h3>Dans la chambre</h3><p>Chaque besoin mène à une pièce</p></div></div>
+<div class="step" style="left: 120px; top: 552px; width: 700px;"><p class="n">2</p><div><h3>Une caresse</h3><p>Il réagit à sa façon</p></div></div>
+<div class="step" style="left: 120px; top: 684px; width: 700px;"><p class="n">3</p><div><h3>Une pomme</h3><p>Le serveur décide s'il mange</p></div></div>
+<div class="step" style="left: 120px; top: 816px; width: 700px;"><p class="n">4</p><div><h3>L'album</h3><p>Les souvenirs, la relation, le caractère</p></div></div>
+
+</section>
+
+<section class="slide" id="pomme">
+<img class="shot" src="captures/pomme-planche.png" alt="Une pomme sur la planche à découper de la cuisine" style="left: -40px; top: 290px; width: 940px; height: 704px; border-radius: 0 36px 36px 0;">
+<p class="chapter"><b>03</b> Comment ça marche</p>
+<h2 class="title">Le trajet d'une pomme</h2>
+<div class="step" style="left: 1030px; top: 300px; width: 780px;"><p class="n">1</p><div><h3>Le navigateur</h3><p>Il envoie une intention, « nourrir avec une pomme »</p></div></div>
+<div class="step" style="left: 1030px; top: 450px; width: 780px;"><p class="n">2</p><div><h3>Le contrôleur</h3><p>Connexion, jeton, demande bien formée</p></div></div>
+<div class="step" style="left: 1030px; top: 600px; width: 780px;"><p class="n">3</p><div><h3>GameEngine</h3><p>Il rattrape le temps, vérifie la pomme et la faim, applique l'effet</p></div></div>
+<div class="step" style="left: 1030px; top: 750px; width: 780px;"><p class="n">4</p><div><h3>MariaDB</h3><p>Le repas est enregistré dans une seule transaction</p></div></div>
+<p class="say" style="position: absolute; left: 1122px; top: 912px; width: 700px; font-size: 28px;"><span class="accent">En retour</span>, les besoins à jour. Le navigateur ne fait que les animer.</p>
+
+</section>
+
+<section class="slide" id="temps">
+<p class="chapter"><b>04</b> Un vrai problème</p>
+<h2 class="title">Le temps passe, même page fermée</h2>
+<p class="say" style="position: absolute; left: 120px; top: 246px; width: 1500px;">À chaque visite, le serveur recalcule l'absence <span class="accent">par tranches de dix minutes</span>.</p>
+<svg viewBox="0 0 1920 1080" width="1920" height="1080" style="position: absolute; left: 0; top: 0;">
+<line x1="300" y1="860" x2="1740" y2="860" stroke="#efe2d3" stroke-width="2"/><text x="280" y="869" text-anchor="end" font-size="26" fill="#8a7280" font-weight="700">0</text><line x1="300" y1="620" x2="1740" y2="620" stroke="#efe2d3" stroke-width="2"/><text x="280" y="629" text-anchor="end" font-size="26" fill="#8a7280" font-weight="700">50</text><line x1="300" y1="380" x2="1740" y2="380" stroke="#efe2d3" stroke-width="2"/><text x="280" y="389" text-anchor="end" font-size="26" fill="#8a7280" font-weight="700">100</text>
+<line x1="300" y1="380" x2="300" y2="860" stroke="#e2cdb8" stroke-width="3"/>
+<line x1="300" y1="860" x2="1740" y2="860" stroke="#e2cdb8" stroke-width="3"/>
+<text x="120" y="350" font-size="28" font-weight="800" fill="#2f2330">Jauge de faim <tspan font-size="24" font-weight="700" fill="#8a7280">(100 = ventre plein, 0 = affamé)</tspan></text>
+<text x="1740" y="956" text-anchor="end" font-size="26" font-weight="800" fill="#2f2330">Heures d'absence →</text>
+<line x1="300" y1="788" x2="1740" y2="788" stroke="#d1583f" stroke-width="3" stroke-dasharray="12 12" opacity=".55"/>
+<path d="M300,476 L950,788 L1740,788" fill="none" stroke="#f2a65a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="476" r="14" fill="#f2a65a"/>
+<circle cx="950" cy="788" r="14" fill="#d1583f"/>
+<text x="300" y="908" text-anchor="middle" font-size="26" fill="#8a7280" font-weight="700">0 h</text><text x="660" y="908" text-anchor="middle" font-size="26" fill="#8a7280" font-weight="700">12 h</text><text x="1020" y="908" text-anchor="middle" font-size="26" fill="#8a7280" font-weight="700">24 h</text><text x="1380" y="908" text-anchor="middle" font-size="26" fill="#8a7280" font-weight="700">36 h</text><text x="1740" y="908" text-anchor="middle" font-size="26" fill="#8a7280" font-weight="700">48 h</text>
+<text x="330" y="450" font-size="30" font-weight="800" fill="#2f2330">Je ferme la page, sa jauge est à 80</text>
+<text x="660" y="543" font-size="26" font-weight="700" fill="#a8601a">Elle descend de 3 par heure, il a de plus en plus faim</text>
+<text x="980" y="762" font-size="30" font-weight="800" fill="#d1583f">Arrivée au plancher (15), elle ne descend plus</text>
+<text x="1740" y="844" text-anchor="end" font-size="26" font-weight="700" fill="#8a7280">Et la santé ne baisse pas pendant l'absence</text>
+</svg>
+<p class="quiet" style="position: absolute; left: 120px; bottom: 50px;">Un compagnon laissé seul, sans repas (simplifié, sans le sommeil). Chiffres de app/config/game.php.</p>
+
+</section>
+
+<section class="slide night" id="dessin">
+<img class="bleed" src="captures/jardin-piece.png" alt="Le jardin : arbre, balançoire, mare, le chat au milieu" style="object-position: 50% 55%;">
+<div class="veil-left" style="background: linear-gradient(90deg, rgba(43,31,44,.92) 0%, rgba(43,31,44,.8) 30%, rgba(43,31,44,0) 52%);"></div>
+<p class="chapter"><b>05</b> Le rendu</p>
+<h2 class="title" style="width: 760px;">Des pièces qui vivent</h2>
+<p class="say" style="position: absolute; left: 120px; top: 360px; width: 680px;">Les dessins SVG du jeu sont devenus les images de base d'un vrai moteur.</p>
+<p class="pin" style="left: 1080px; top: 150px;">PixiJS dessine la pièce<span>Arbre, balançoire, papillon, lumière du jour</span></p>
+<p class="pin" style="left: 1240px; top: 640px;">GSAP anime le compagnon<span>Respiration, gestes, visage</span></p>
+<p class="pin" style="left: 120px; top: 820px; background: rgba(255,246,234,.14); color: #fff6ea; box-shadow: none;">Sans carte graphique, un dessin plus simple<span style="color: #d8c5cf;">Et on peut réduire les animations</span></p>
+
+</section>
+
+<section class="slide" id="manette">
+<p class="chapter"><b>06</b> Une décision</p>
+<h2 class="title">La manette, refaite</h2>
+<img class="shot" src="captures/patte-chambre.png" alt="Dans la chambre, une patte dessinée vise le lit et propose « Coucher »" style="left: 900px; top: 120px; width: 1100px; height: 824px; border-radius: 36px 0 0 36px;">
+<p class="pin" style="left: 960px; top: 860px;">Une patte, que le joystick déplace comme une souris</p>
+<div style="position: absolute; left: 120px; top: 320px; width: 700px;">
+<p class="quiet" style="text-transform: uppercase; letter-spacing: .12em; font-weight: 800;">Avant</p>
+<p class="say" style="margin-top: 10px;">On sautait d'un bouton à l'autre, comme dans un formulaire. <span class="accent">Tous les tests passaient</span>, mais ce n'était pas un jeu.</p>
+<p class="quiet" style="margin-top: 48px; text-transform: uppercase; letter-spacing: .12em; font-weight: 800;">Après</p>
+<p class="say" style="margin-top: 10px;">Une seule façon de jouer, en pointant le monde, à la souris, au doigt ou à la manette.</p>
+</div>
+<p class="say" style="position: absolute; left: 120px; top: 880px; width: 700px; font-size: 30px; color: #2f2330;">Un test qui passe ne prouve pas que l'expérience est bonne.</p>
+
+</section>
+
+<section class="slide" id="donnees">
+<p class="chapter"><b>07</b> Les données</p>
+<h2 class="title">Le contenu en base,<br>les règles dans le code</h2>
+<img class="shot" src="captures/boutique-articles.png" alt="La boutique : aliments et leurs prix en pièces d'or" style="left: 120px; top: 380px; width: 900px; height: 600px;">
+<div class="step" style="left: 1110px; top: 420px; width: 700px;"><p class="n">6</p><div><h3>Tables de contenu</h3><p>Objets et prix, effets, jouets, décorations, recettes. Un seeder les remplit, et un aliment de plus tient en une entrée.</p></div></div>
+<div class="step" style="left: 1110px; top: 610px; width: 700px;"><p class="n">10</p><div><h3>Tables des joueurs</h3><p>Comptes, compagnons, sacs, souvenirs, reliés au contenu par des clés étrangères.</p></div></div>
+<div class="step" style="left: 1110px; top: 780px; width: 700px;"><p class="n" style="font-size: 26px;">PHP</p><div><h3>Les règles</h3><p>Les formules et l'équilibrage restent dans le code. Eloquent lit la base, chaque table a sa migration.</p></div></div>
+
+</section>
+
+<section class="slide night" id="confiance">
+<p class="chapter"><b>08</b> Sécurité</p>
+<h2 class="title">Ne jamais croire le navigateur</h2>
+<div style="position: absolute; left: 120px; top: 330px; width: 1080px; height: 140px; border-radius: 28px; background: rgba(255,246,234,0.14); display: flex; align-items: center; gap: 30px; padding: 0 40px; box-sizing: border-box;"><p class="step" style="position: static;"><span class="n">1</span></p><div style="flex: 1;"><h3 style="font-size: 38px;">Est-ce bien moi ?</h3><p class="quiet" style="font-size: 25px;">Connexion et jeton CSRF</p></div><p class="quiet" style="font-family: Fredoka, Arial; font-size: 28px; color: #ffb37d;">401 / 403</p></div>
+<div style="position: absolute; left: 180px; top: 500px; width: 960px; height: 140px; border-radius: 28px; background: rgba(255,246,234,0.11000000000000001); display: flex; align-items: center; gap: 30px; padding: 0 40px; box-sizing: border-box;"><p class="step" style="position: static;"><span class="n">2</span></p><div style="flex: 1;"><h3 style="font-size: 38px;">Est-ce bien formé ?</h3><p class="quiet" style="font-size: 25px;">Symfony Validator vérifie la présence, le type, la longueur</p></div><p class="quiet" style="font-family: Fredoka, Arial; font-size: 28px; color: #ffb37d;">422</p></div>
+<div style="position: absolute; left: 240px; top: 670px; width: 840px; height: 140px; border-radius: 28px; background: rgba(255,246,234,0.08000000000000002); display: flex; align-items: center; gap: 30px; padding: 0 40px; box-sizing: border-box;"><p class="step" style="position: static;"><span class="n">3</span></p><div style="flex: 1;"><h3 style="font-size: 38px;">Le jeu le permet-il ?</h3><p class="quiet" style="font-size: 25px;">GameEngine vérifie les pièces, le sommeil du compagnon</p></div><p class="quiet" style="font-family: Fredoka, Arial; font-size: 28px; color: #ffb37d;">422</p></div>
+<img class="shot" src="captures/reglages-compte.png" alt="Les réglages du compte : changer le mot de passe, supprimer son compte" style="left: 1340px; top: 300px; width: 520px; height: 640px; object-position: 50% 0; border-radius: 28px;">
+<p class="say" style="position: absolute; left: 120px; top: 860px; width: 1140px; font-size: 30px;">Mots de passe hachés · requêtes préparées · une pause après cinq essais ratés</p>
+
+</section>
+
+<section class="slide" id="preuves">
+<p class="chapter"><b>09</b> La qualité</p>
+<h2 class="title">Prouver que ça marche</h2>
+<p class="figure" style="left: 120px; top: 290px; width: 380px;"><strong style="color: #c0563f;">88</strong><span>Tests Pest<br><span style="color: #8a7280; margin: 0; font-size: 24px;">Règles du jeu et validation</span></span></p>
+<p class="figure" style="left: 550px; top: 290px; width: 380px;"><strong style="color: #6a55b3;">57</strong><span>Tests Vitest<br><span style="color: #8a7280; margin: 0; font-size: 24px;">Le JavaScript</span></span></p>
+<p class="figure" style="left: 980px; top: 290px; width: 380px;"><strong style="color: #2d7740;">259</strong><span>Vérifications<br><span style="color: #8a7280; margin: 0; font-size: 24px;">Vraies requêtes sur une base de test</span></span></p>
+<p class="figure" style="left: 1410px; top: 290px; width: 380px;"><strong style="color: #2a6f99;">20</strong><span>Parcours joués<br><span style="color: #8a7280; margin: 0; font-size: 24px;">Dans un navigateur piloté</span></span></p>
+<p class="quiet" style="position: absolute; left: 120px; top: 580px; width: 1680px;">Les parcours se jouent à la souris, au toucher, au clavier et avec une manette simulée. Aucun n'a été fait avec une vraie manette ni sur un vrai téléphone.</p>
+<div class="rule" style="left: 120px; top: 660px; width: 1680px;"></div>
+<div style="position: absolute; left: 120px; top: 720px; width: 780px;">
+<p class="quiet" style="text-transform: uppercase; letter-spacing: .12em; font-weight: 800;">L'IA (Claude)</p>
+<p class="say" style="margin-top: 12px;">Elle a écrit une grande partie du code et de la documentation, à partir de mes demandes.</p>
+</div>
+<div style="position: absolute; left: 1000px; top: 720px; width: 800px;">
+<p class="quiet" style="text-transform: uppercase; letter-spacing: .12em; font-weight: 800;">Mon rôle</p>
+<p class="say" style="margin-top: 12px;">Je décidais, je testais le jeu et je refusais ce qui n'allait pas. Tout est noté dans docs/AI_USAGE.md.</p>
+</div>
+
+</section>
+
+<section class="slide night" id="bilan">
+<img class="shot" src="captures/chambre-piece.png" alt="Le chat dans sa chambre" style="left: -60px; top: 160px; width: 980px; height: 734px; border-radius: 0 36px 36px 0; opacity: .95;">
+<p class="chapter" style="left: 1060px;"><b>10</b> Bilan</p>
+<h2 class="title" style="left: 1060px;">Ce que je retiens</h2>
+<div class="step" style="left: 1060px; top: 300px; width: 760px;"><p class="n">1</p><div><h3>Décider où vivent les règles</h3><p>Avant d'écrire le code</p></div></div>
+<div class="step" style="left: 1060px; top: 450px; width: 760px;"><p class="n">2</p><div><h3>Un test qui passe</h3><p>Ne remplace pas un vrai essai</p></div></div>
+<div class="step" style="left: 1060px; top: 600px; width: 760px;"><p class="n">3</p><div><h3>Le JavaScript a beaucoup grandi</h3><p>C'est ce qui m'a pris le plus de temps</p></div></div>
+<p style="position: absolute; left: 1060px; top: 800px; margin: 0; font-family: Fredoka, Arial; font-weight: 600; font-size: 96px; color: #ffb37d;">Merci</p>
+<p class="say" style="position: absolute; left: 1064px; top: 920px; width: 760px; font-size: 28px;">Le serveur PHP décide de tout, et le compagnon vit même sans vous.</p>
+
+</section>
+
+<section class="slide" id="secours-chambre">
+<p class="tag">SECOURS</p>
+<p class="chapter"><b>12</b> Démonstration</p>
+<h2 class="title" style="font-size: 64px;">La chambre et la carte du nom</h2>
+<img class="shot" src="captures/chambre.png" alt="La chambre et le compagnon" style="left: 120px; top: 300px; width: 826px; height: 516px;">
+<img class="shot" src="captures/chambre-carte-du-nom.png" alt="La carte du nom : affection, humeur, caractère, besoins" style="left: 974px; top: 300px; width: 826px; height: 516px;">
+
+</section>
+
+<section class="slide" id="secours-cuisine">
+<p class="tag">SECOURS</p>
+<p class="chapter"><b>13</b> Démonstration</p>
+<h2 class="title" style="font-size: 64px;">La cuisine et le frigo</h2>
+<img class="shot" src="captures/cuisine.png" alt="La cuisine" style="left: 120px; top: 300px; width: 826px; height: 516px;">
+<img class="shot" src="captures/cuisine-frigo.png" alt="Le frigo ouvert" style="left: 974px; top: 300px; width: 826px; height: 516px;">
+
+</section>
+
+<section class="slide" id="secours-bain">
+<p class="tag">SECOURS</p>
+<p class="chapter"><b>14</b> Démonstration</p>
+<h2 class="title" style="font-size: 64px;">Le bain, étape par étape</h2>
+<img class="shot" src="captures/bain.png" alt="Le chat dans la baignoire, frotté à l'éponge" style="left: 460px; top: 250px; width: 1000px; height: 749px;">
+
+</section>
+
+<section class="slide" id="secours-album">
+<p class="tag">SECOURS</p>
+<p class="chapter"><b>15</b> Démonstration</p>
+<h2 class="title" style="font-size: 64px;">L'album</h2>
+<img class="shot" src="captures/album.png" alt="L'album, onglet Votre relation" style="left: 360px; top: 250px; width: 1200px; height: 750px;">
+
+</section>
+
+<section class="slide" id="secours-boutique">
+<p class="tag">SECOURS</p>
+<p class="chapter"><b>16</b> Démonstration</p>
+<h2 class="title" style="font-size: 64px;">La boutique et le sac</h2>
+<img class="shot" src="captures/boutique.png" alt="La boutique" style="left: 120px; top: 300px; width: 826px; height: 516px;">
+<img class="shot" src="captures/sac.png" alt="Le sac" style="left: 974px; top: 300px; width: 826px; height: 516px;">
+
+</section>
+
+<script>
+  // ?all : toutes les diapositives l'une sous l'autre (pour le PDF). Sinon : une à la fois, à la taille de la fenêtre.
+  const slides = [...document.querySelectorAll('.slide')];
+  if (new URLSearchParams(location.search).has('all')) {
+    document.body.classList.add('all');
+  } else {
+    document.body.classList.add('show');
+    let index = 0;
+    const fit = () => {
+      const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+      slides.forEach((slide, position) => {
+        slide.style.display = position === index ? 'block' : 'none';
+        slide.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      });
+    };
+    const go = (step) => {
+      index = Math.max(0, Math.min(slides.length - 1, index + step));
+      fit();
+    };
+    addEventListener('resize', fit);
+    addEventListener('click', () => go(1));
+    addEventListener('keydown', (event) => {
+      if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(event.key)) go(1);
+      if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) go(-1);
+      if (event.key === 'f') document.documentElement.requestFullscreen?.();
+    });
+    fit();
+  }
+</script>
+</body>
+</html>

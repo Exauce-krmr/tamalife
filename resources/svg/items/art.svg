@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<!-- Dessin de TamaLife. Inséré dans la page par svg('items/art'), depuis app/views/components/shop/item-art.blade.php. -->
+    <defs>
+        <symbol id="art-rug_sun" viewBox="0 0 480 112" overflow="visible">
+        <ellipse cx="240" cy="56" rx="240" ry="56" fill="#f2c24f"/>
+        <ellipse cx="240" cy="56" rx="212" ry="46" fill="none" stroke="#fdf3df" stroke-width="4" stroke-dasharray="14 10"/>
+        <ellipse cx="240" cy="56" rx="150" ry="30" fill="#f7d77e"/>
+        </symbol>
+        <symbol id="art-rug_rose" viewBox="0 0 480 112" overflow="visible">
+        <ellipse cx="240" cy="56" rx="240" ry="56" fill="#f0a3b8"/>
+        <ellipse cx="240" cy="56" rx="212" ry="46" fill="none" stroke="#fdf3df" stroke-width="4" stroke-dasharray="14 10"/>
+        <ellipse cx="240" cy="56" rx="150" ry="30" fill="#f6bccb"/>
+        </symbol>
+        <symbol id="art-rug_stars" viewBox="0 0 480 112" overflow="visible">
+        <ellipse cx="240" cy="56" rx="240" ry="56" fill="#4a58a6"/>
+        <ellipse cx="240" cy="56" rx="212" ry="46" fill="none" stroke="#fdf3df" stroke-width="4" stroke-dasharray="14 10"/>
+        <ellipse cx="240" cy="56" rx="150" ry="30" fill="#6674c4"/><g transform="translate(130 56) scale(0.9)"><path d="M0 -9L2.6 -2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6 -2.6Z" fill="#fff3a0"/></g><g transform="translate(190 40) scale(0.7)"><path d="M0 -9L2.6 -2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6 -2.6Z" fill="#fff3a0"/></g><g transform="translate(240 60) scale(1.2)"><path d="M0 -9L2.6 -2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6 -2.6Z" fill="#fff3a0"/></g><g transform="translate(300 46) scale(0.8)"><path d="M0 -9L2.6 -2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6 -2.6Z" fill="#fff3a0"/></g><g transform="translate(350 62) scale(0.7)"><path d="M0 -9L2.6 -2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6 -2.6Z" fill="#fff3a0"/></g><g transform="translate(96 64) scale(0.6)"><path d="M0 -9L2.6 -2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6 -2.6Z" fill="#fff3a0"/></g><g transform="translate(384 52) scale(0.6)"><path d="M0 -9L2.6 -2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6 -2.6Z" fill="#fff3a0"/></g>
+        </symbol>
+        <symbol id="art-bed_sun" viewBox="0 0 188 62" overflow="visible">
+        <rect width="188" height="62" rx="16" fill="#f6c445"/>
+        <rect width="188" height="14" rx="7" fill="#fad775"/>
+        <rect x="54" y="14" width="26" height="48" fill="#e2ab2b"/>
+        </symbol>
+        <symbol id="art-bed_mint" viewBox="0 0 188 62" overflow="visible">
+        <rect width="188" height="62" rx="16" fill="#7fcfae"/>
+        <rect width="188" height="14" rx="7" fill="#a3dfc6"/>
+        <rect x="54" y="14" width="26" height="48" fill="#5bb893"/>
+        </symbol>
+        <symbol id="art-bed_cozy" viewBox="0 0 188 62" overflow="visible">
+        <rect width="188" height="62" rx="16" fill="#f0a46c"/>
+        <rect width="188" height="14" rx="7" fill="#f6c39a"/>
+        <rect x="54" y="14" width="26" height="48" fill="#dd8650"/><path d="M20 14V62" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><path d="M110 14V62" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><path d="M150 14V62" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><path d="M0 36H188M0 52H188" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>
+        </symbol>
+        <symbol id="art-frame_stars" viewBox="0 0 100 76" overflow="visible">
+        <rect x="3" y="3" width="94" height="70" rx="6" fill="#fff" stroke="#c9915e" stroke-width="6"/>
+        <rect x="10" y="10" width="80" height="56" rx="3" fill="#2b3a7a"/><circle cx="68" cy="26" r="9" fill="#f3efd2"/><circle cx="72" cy="23" r="8" fill="#2b3a7a"/><circle cx="24" cy="22" r="1.6" fill="#fff"/><circle cx="38" cy="40" r="1.3" fill="#fff"/><circle cx="50" cy="20" r="1.5" fill="#fff"/><circle cx="78" cy="50" r="1.4" fill="#fff"/><circle cx="22" cy="52" r="1.2" fill="#fff"/><circle cx="56" cy="52" r="1.1" fill="#fff"/>
+        </symbol>
+        <symbol id="art-frame_sea" viewBox="0 0 100 76" overflow="visible">
+        <rect x="3" y="3" width="94" height="70" rx="6" fill="#fff" stroke="#c9915e" stroke-width="6"/>
+        <rect x="10" y="10" width="80" height="56" rx="3" fill="#cfe9f7"/><circle cx="76" cy="22" r="7" fill="#ffe27a"/><path d="M10 46 Q25 40 40 46 T70 46 T90 46 V66 H10Z" fill="#6bbfb0"/><path d="M36 44 L60 44 L54 52 L42 52Z" fill="#c9714b"/><path d="M48 20 L48 42 L61 42Z" fill="#fff"/><path d="M48 18V44" stroke="#8a6a4c" stroke-width="2"/>
+        </symbol>
+        <symbol id="art-frame_paw" viewBox="0 0 100 76" overflow="visible">
+        <rect x="3" y="3" width="94" height="70" rx="6" fill="#fff" stroke="#c9915e" stroke-width="6"/>
+        <rect x="10" y="10" width="80" height="56" rx="3" fill="#fff1d6"/><ellipse cx="50" cy="46" rx="14" ry="11" fill="#ec9a8c"/><ellipse cx="31" cy="32" rx="5" ry="6.5" fill="#ec9a8c"/><ellipse cx="43" cy="23" rx="5" ry="6.5" fill="#ec9a8c"/><ellipse cx="57" cy="23" rx="5" ry="6.5" fill="#ec9a8c"/><ellipse cx="69" cy="32" rx="5" ry="6.5" fill="#ec9a8c"/>
+        </symbol>
+        <symbol id="art-wall_clock" viewBox="0 0 60 60" overflow="visible">
+        <circle cx="30" cy="30" r="28" fill="#fff" stroke="#8a6a4c" stroke-width="4"/><path d="M30 4V11" stroke="#4a3426" stroke-width="3" transform="rotate(0 30 30)"/><path d="M30 5V9" stroke="#4a3426" stroke-width="2" transform="rotate(30 30 30)"/><path d="M30 5V9" stroke="#4a3426" stroke-width="2" transform="rotate(60 30 30)"/><path d="M30 4V11" stroke="#4a3426" stroke-width="3" transform="rotate(90 30 30)"/><path d="M30 5V9" stroke="#4a3426" stroke-width="2" transform="rotate(120 30 30)"/><path d="M30 5V9" stroke="#4a3426" stroke-width="2" transform="rotate(150 30 30)"/><path d="M30 4V11" stroke="#4a3426" stroke-width="3" transform="rotate(180 30 30)"/><path d="M30 5V9" stroke="#4a3426" stroke-width="2" transform="rotate(210 30 30)"/><path d="M30 5V9" stroke="#4a3426" stroke-width="2" transform="rotate(240 30 30)"/><path d="M30 4V11" stroke="#4a3426" stroke-width="3" transform="rotate(270 30 30)"/><path d="M30 5V9" stroke="#4a3426" stroke-width="2" transform="rotate(300 30 30)"/><path d="M30 5V9" stroke="#4a3426" stroke-width="2" transform="rotate(330 30 30)"/><path d="M30 30V17M30 30L41 34" stroke="#4a3426" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="30" r="2.5" fill="#4a3426"/>
+        </symbol>
+        <symbol id="art-wall_pennants" viewBox="0 0 200 50" overflow="visible">
+        <path d="M2 6Q100 40 198 6" fill="none" stroke="#8a6a4c" stroke-width="2"/><path d="M9.3 11.2L27.3 11.2L18.3 32.2Z" fill="#ec9a8c"/><path d="M32.7 17.0L50.7 17.0L41.7 38.0Z" fill="#f6c445"/><path d="M56.0 20.8L74.0 20.8L65.0 41.8Z" fill="#6bbfb0"/><path d="M79.3 22.8L97.3 22.8L88.3 43.8Z" fill="#b3a2ea"/><path d="M102.7 22.8L120.7 22.8L111.7 43.8Z" fill="#7ec3e6"/><path d="M126.0 20.8L144.0 20.8L135.0 41.8Z" fill="#ec9a8c"/><path d="M149.3 17.0L167.3 17.0L158.3 38.0Z" fill="#f6c445"/><path d="M172.7 11.2L190.7 11.2L181.7 32.2Z" fill="#6bbfb0"/>
+        </symbol>
+        <symbol id="art-fairy_lights" viewBox="0 0 200 40" overflow="visible">
+        <path d="M2 6Q100 30 198 6" fill="none" stroke="#8a6a4c" stroke-width="2"/><circle cx="14.8" cy="15.9" r="9" fill="#ffe9a8" opacity=".35"/><circle cx="14.8" cy="15.9" r="4" fill="#ffe9a8" stroke="#e8b960" stroke-width="1.5"/><circle cx="36.1" cy="19.9" r="9" fill="#ffe9a8" opacity=".35"/><circle cx="36.1" cy="19.9" r="4" fill="#ffe9a8" stroke="#e8b960" stroke-width="1.5"/><circle cx="57.4" cy="22.7" r="9" fill="#ffe9a8" opacity=".35"/><circle cx="57.4" cy="22.7" r="4" fill="#ffe9a8" stroke="#e8b960" stroke-width="1.5"/><circle cx="78.7" cy="24.4" r="9" fill="#ffe9a8" opacity=".35"/><circle cx="78.7" cy="24.4" r="4" fill="#ffe9a8" stroke="#e8b960" stroke-width="1.5"/><circle cx="100.0" cy="25.0" r="9" fill="#ffe9a8" opacity=".35"/><circle cx="100.0" cy="25.0" r="4" fill="#ffe9a8" stroke="#e8b960" stroke-width="1.5"/><circle cx="121.3" cy="24.4" r="9" fill="#ffe9a8" opacity=".35"/><circle cx="121.3" cy="24.4" r="4" fill="#ffe9a8" stroke="#e8b960" stroke-width="1.5"/><circle cx="142.6" cy="22.7" r="9" fill="#ffe9a8" opacity=".35"/><circle cx="142.6" cy="22.7" r="4" fill="#ffe9a8" stroke="#e8b960" stroke-width="1.5"/><circle cx="163.9" cy="19.9" r="9" fill="#ffe9a8" opacity=".35"/><circle cx="163.9" cy="19.9" r="4" fill="#ffe9a8" stroke="#e8b960" stroke-width="1.5"/><circle cx="185.2" cy="15.9" r="9" fill="#ffe9a8" opacity=".35"/><circle cx="185.2" cy="15.9" r="4" fill="#ffe9a8" stroke="#e8b960" stroke-width="1.5"/>
+        </symbol>
+        <symbol id="art-pouf" viewBox="0 0 110 80" overflow="visible">
+        <ellipse cx="55" cy="70" rx="46" ry="8" fill="#000" opacity=".14"/>
+        <path d="M14 62C10 36 26 22 55 22C84 22 100 36 96 62C90 72 20 72 14 62Z" fill="#f0b44c"/>
+        <ellipse cx="55" cy="26" rx="34" ry="9" fill="#f6cb78"/>
+        <path d="M55 26V66" stroke="#d9982f" stroke-width="2"/>
+        </symbol>
+        <symbol id="art-crate" viewBox="0 0 110 80" overflow="visible">
+        <ellipse cx="55" cy="70" rx="48" ry="8" fill="#000" opacity=".14"/>
+        <rect x="12" y="30" width="86" height="40" rx="3" fill="#c9915e" stroke="#a9724a" stroke-width="2"/>
+        <path d="M12 43H98M12 56H98" stroke="#a9724a" stroke-width="2"/>
+        <rect x="8" y="24" width="94" height="9" rx="3" fill="#b8805a" stroke="#a9724a" stroke-width="2"/>
+        <rect x="44" y="38" width="22" height="5" rx="2.5" fill="#a9724a"/>
+        </symbol>
+        <symbol id="art-pouf_heart" viewBox="0 0 110 80" overflow="visible">
+        <ellipse cx="55" cy="70" rx="46" ry="8" fill="#000" opacity=".14"/>
+        <path d="M14 62C10 36 26 22 55 22C84 22 100 36 96 62C90 72 20 72 14 62Z" fill="#f2a1b5"/>
+        <ellipse cx="55" cy="26" rx="34" ry="9" fill="#f7bccb"/>
+        <path d="M55 26V66" stroke="#d9809a" stroke-width="2"/><path d="M55 30C38 20 40 5 50 5C54 5 55 9 55 9C55 9 56 5 60 5C70 5 72 20 55 30Z" fill="#e8665d" stroke="#c9483f" stroke-width="1.5"/>
+        </symbol>
+        <symbol id="art-mobile_stars" viewBox="0 0 80 72" overflow="visible">
+        <circle cx="40" cy="4" r="3" fill="#8a6a4c"/><path d="M40 6L18 32M40 6V48M40 6L62 28" stroke="#8a6a4c" stroke-width="1.5"/><g transform="translate(18 40) scale(1.1)"><path d="M0 -9L2.6 -2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6 -2.6Z" fill="#f6c445"/></g><g transform="translate(40 58) scale(1.3)"><path d="M0 -9L2.6 -2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6 -2.6Z" fill="#ec9a8c"/></g><g transform="translate(62 36) scale(1.1)"><path d="M0 -9L2.6 -2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6 -2.6Z" fill="#6bbfb0"/></g>
+        </symbol>
+        <symbol id="art-lantern" viewBox="0 0 80 72" overflow="visible">
+        <circle cx="40" cy="4" r="3" fill="#8a6a4c"/><path d="M40 6V22" stroke="#8a6a4c" stroke-width="1.5"/>
+        <rect x="32" y="20" width="16" height="5" rx="2" fill="#6b4a35"/>
+        <path d="M24 28Q40 20 56 28L60 52Q40 62 20 52Z" fill="#f0875a" stroke="#d9663a" stroke-width="2"/>
+        <path d="M40 22V60M31 24Q27 41 27 56M49 24Q53 41 53 56" fill="none" stroke="#d9663a" stroke-width="1.5"/>
+        <rect x="32" y="56" width="16" height="5" rx="2" fill="#6b4a35"/><path d="M40 61V70" stroke="#e8b960" stroke-width="2"/>
+        </symbol>
+        <symbol id="art-ball" viewBox="0 0 40 40" overflow="visible">
+        <ellipse cx="20" cy="37" rx="17" ry="4" fill="#000" opacity=".14"/><circle cx="20" cy="20" r="17" fill="#6ec6ff"/>
+        <path d="M5 14Q20 27 35 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M9 28Q20 22 31 28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        </symbol>
+        <symbol id="art-console" viewBox="0 0 56 36" overflow="visible">
+        <ellipse cx="28" cy="33" rx="25" ry="3.5" fill="#000" opacity=".14"/>
+        <rect x="2" y="4" width="52" height="26" rx="9" fill="#8d7ae0" stroke="#6b58bf" stroke-width="2"/>
+        <rect x="15" y="9" width="26" height="16" rx="3" fill="#cfe9f7" stroke="#6b58bf" stroke-width="1.5"/>
+        <path d="M8 17H14M11 14V20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="46" cy="14" r="2.6" fill="#ec9a8c"/><circle cx="46" cy="21" r="2.6" fill="#f6c445"/>
+        </symbol>
+        <symbol id="art-top" viewBox="0 0 36 44" overflow="visible">
+        <ellipse cx="18" cy="41" rx="12" ry="3" fill="#000" opacity=".14"/>
+        <rect x="16" y="1" width="4" height="9" rx="2" fill="#8a5a3c"/>
+        <path d="M3 12Q18 8 33 12Q30 28 18 40Q6 28 3 12Z" fill="#ec9a8c"/>
+        <path d="M5 20Q18 24 31 20L28 27Q18 31 8 27Z" fill="#f6c445"/>
+        <ellipse cx="18" cy="12" rx="15" ry="5" fill="#6bbfb0"/>
+        </symbol>
+        <symbol id="art-bear" viewBox="0 0 52 52" overflow="visible">
+        <ellipse cx="26" cy="49" rx="20" ry="3.5" fill="#000" opacity=".14"/>
+        <ellipse cx="26" cy="41" rx="15" ry="10" fill="#b57a50"/>
+        <circle cx="12" cy="11" r="7" fill="#b57a50"/><circle cx="40" cy="11" r="7" fill="#b57a50"/>
+        <circle cx="12" cy="11" r="3.5" fill="#e0b48c"/><circle cx="40" cy="11" r="3.5" fill="#e0b48c"/>
+        <circle cx="26" cy="24" r="17" fill="#c58a5c"/>
+        <ellipse cx="26" cy="30" rx="8" ry="6" fill="#f1d2a8"/><ellipse cx="26" cy="27.5" rx="2.6" ry="1.9" fill="#4a3426"/>
+        <circle cx="20" cy="21" r="2.2" fill="#4a3426"/><circle cx="32" cy="21" r="2.2" fill="#4a3426"/>
+        <path d="M23 33Q26 35.5 29 33" fill="none" stroke="#4a3426" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+    </defs>
+</svg>

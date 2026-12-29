@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 120">
+<!-- Dessin de TamaLife : la guirlande de fanions de l'accueil et de l'adoption. Insérée par svg('ui/scene-garland'), depuis app/views/components/entry/backdrop.blade.php. -->
+<path d="M0 8 Q250 90 500 40 T1000 8" fill="none" stroke="#c9a07a" stroke-width="3"/><g stroke="#fff8ee" stroke-width="2" stroke-linejoin="round"><path d="M70 30 l30 0 l-15 38z" fill="#ffb3c7"/><path d="M170 52 l30 0 l-15 38z" fill="#ffd98a"/><path d="M270 66 l30 0 l-15 38z" fill="#a9e6bd"/><path d="M370 66 l30 0 l-15 38z" fill="#8fd0f4"/><path d="M470 52 l30 0 l-15 38z" fill="#d9c8f5"/><path d="M570 44 l30 0 l-15 38z" fill="#ffb3c7"/><path d="M670 46 l30 0 l-15 38z" fill="#ffd98a"/><path d="M770 40 l30 0 l-15 38z" fill="#a9e6bd"/><path d="M870 28 l30 0 l-15 38z" fill="#8fd0f4"/></g>
+</svg>

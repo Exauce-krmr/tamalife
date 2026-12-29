@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<!-- Dessin de TamaLife. Inséré dans la page par svg('house/bedroom-back'), depuis app/views/components/house/bedroom-back.blade.php. -->
+    <defs>
+        <linearGradient id="room-sky-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="room-sky-top"/>
+            <stop offset=".55" class="room-sky-mid"/>
+            <stop offset="1" class="room-sky-bottom"/>
+        </linearGradient>
+        <radialGradient id="room-light-grad" cx="50%" cy="30%" r="80%">
+            <stop offset="0" class="room-glow-center"/>
+            <stop offset="1" class="room-glow-edge"/>
+        </radialGradient>
+        <radialGradient id="room-lamp-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#ffe6a0" stop-opacity=".85"/>
+            <stop offset=".45" stop-color="#ffd27a" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#ffc060" stop-opacity="0"/>
+        </radialGradient>
+        <!-- The tint covers the whole room except the glass of the window (the sky has its own light) -->
+        <mask id="room-tint-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="600">
+            <rect width="800" height="600" fill="#fff"/>
+            <rect x="316" y="138" width="168" height="164" rx="6" fill="#000"/>
+        </mask>
+        <mask id="room-moon-mask" maskUnits="userSpaceOnUse" x="-24" y="-24" width="48" height="48">
+            <rect x="-24" y="-24" width="48" height="48" fill="#fff"/>
+            <circle cx="8" cy="-5" r="13" fill="#000"/>
+        </mask>
+        <radialGradient id="room-vignette-grad" cx="50%" cy="50%" r="75%">
+            <stop offset=".6" stop-color="#5a2a1a" stop-opacity="0"/>
+            <stop offset="1" stop-color="#5a2a1a" stop-opacity=".26"/>
+        </radialGradient>
+        <pattern id="room-stripe-pattern" width="48" height="8" patternUnits="userSpaceOnUse">
+            <rect width="24" height="8" fill="#fff" opacity=".16"/>
+        </pattern>
+        <clipPath id="room-window-clip"><rect x="316" y="138" width="168" height="164" rx="6"/></clipPath>
+    </defs>
+
+    <!-- Wall, baseboard and wooden floor -->
+    <g id="room-walls">
+        <rect class="room-wall" width="800" height="410"/>
+        <rect width="800" height="410" fill="url(#room-stripe-pattern)"/>
+        <rect class="room-baseboard" y="400" width="800" height="26"/>
+        <rect class="room-floor" y="426" width="800" height="174"/>
+        <path d="M0 462H800M0 506H800M0 556H800" stroke="#000" stroke-opacity=".09" stroke-width="2"/>
+        <path d="M140 426V462M330 426V462M560 426V462M690 426V462M60 462V506M250 462V506M450 462V506M640 462V506M760 462V506M120 506V556M340 506V556M540 506V556M720 506V556M40 556V600M230 556V600M430 556V600M620 556V600" stroke="#000" stroke-opacity=".09" stroke-width="2"/>
+    </g>
+
+    <!-- Window looking outside (sky, sun, clouds, hills and a tree), with curtains and a small plant on the sill -->
+    <g id="room-window">
+        <rect x="300" y="122" width="200" height="196" rx="12" fill="#fff6e8" stroke="#d6b08c" stroke-width="4"/>
+        <g clip-path="url(#room-window-clip)">
+            <rect id="room-window-sky" x="316" y="138" width="168" height="164" fill="url(#room-sky-grad)"/>
+            <!-- Stars (night only). A few of them twinkle very slowly, see .room-star-twinkle in app.css -->
+            <g id="room-stars" class="room-stars" fill="#fff">
+                <circle cx="332" cy="152" r="1.2"/><circle cx="372" cy="150" r="1"/><circle cx="414" cy="160" r="1.5"/><circle cx="432" cy="148" r="1"/>
+                <circle cx="470" cy="158" r="1.6"/><circle cx="344" cy="214" r="1"/><circle cx="426" cy="214" r="1.3"/><circle cx="478" cy="190" r="1.1"/>
+                <circle class="room-star-twinkle" style="--twinkle-dur:5s;--twinkle-delay:0s" cx="352" cy="176" r="1.6"/>
+                <circle class="room-star-twinkle" style="--twinkle-dur:7s;--twinkle-delay:-2s" cx="392" cy="190" r="1.3"/>
+                <circle class="room-star-twinkle" style="--twinkle-dur:6s;--twinkle-delay:-4s" cx="452" cy="182" r="1.2"/>
+                <circle class="room-star-twinkle" style="--twinkle-dur:8s;--twinkle-delay:-1s" cx="380" cy="222" r="1.2"/>
+                <circle class="room-star-twinkle" style="--twinkle-dur:5.5s;--twinkle-delay:-3s" cx="462" cy="206" r="1"/>
+            </g>
+            <!-- Sun and moon travel across the glass (position, opacity and colour come from CSS variables) -->
+            <g id="room-sun" class="room-sun"><circle class="sun-halo" r="34"/><circle class="sun-core" r="22"/></g>
+            <g id="room-moon" class="room-moon"><circle r="30" fill="#cdd8ff" opacity=".12"/><circle r="16" fill="#f3efd2" mask="url(#room-moon-mask)"/></g>
+            <g id="room-clouds" class="room-clouds">
+                <ellipse cx="360" cy="180" rx="26" ry="10" opacity=".9"/>
+                <ellipse cx="378" cy="172" rx="18" ry="10" opacity=".9"/>
+                <ellipse cx="462" cy="216" rx="20" ry="8" opacity=".8"/>
+            </g>
+            <path class="room-hill-far" d="M316 262Q352 226 392 250T484 238V302H316Z"/>
+            <path class="room-hill-near" d="M316 280Q360 252 410 274T484 268V302H316Z"/>
+            <g id="room-tree" class="room-tree"><rect class="room-trunk" x="338" y="246" width="8" height="34"/><circle class="room-tree-crown" cx="342" cy="240" r="20"/></g>
+        </g>
+        <rect class="room-window-bar" x="396" y="138" width="8" height="164" stroke-width="2"/>
+        <rect class="room-window-bar" x="316" y="216" width="168" height="8" stroke-width="2"/>
+        <rect x="290" y="316" width="220" height="14" rx="5" fill="#e6c19c"/>
+        <rect x="250" y="106" width="300" height="9" rx="4" fill="#8a6a4c"/>
+        <circle cx="250" cy="110" r="8" fill="#8a6a4c"/><circle cx="550" cy="110" r="8" fill="#8a6a4c"/>
+        <!-- Soft shadows: under the rod, under the window sill -->
+        <rect x="252" y="115" width="296" height="16" fill="#000" opacity=".05"/>
+        <rect x="292" y="330" width="216" height="8" rx="4" fill="#000" opacity=".07"/>
+        <g class="room-curtain room-curtain-l">
+            <path class="curtain-main" d="M262 112H318V330Q290 318 262 332Z"/>
+            <path class="curtain-fold" d="M280 112V326M298 112V324" stroke-width="3"/>
+        </g>
+        <g class="room-curtain room-curtain-r">
+            <path class="curtain-main" d="M482 112H538V332Q510 318 482 330Z"/>
+            <path class="curtain-fold" d="M500 112V324M518 112V326" stroke-width="3"/>
+        </g>
+        <!-- finalisation: no plant pot on the window sill -->
+    </g>
+
+    <!-- Picture above the bed, shelf with books and a plant on the right -->
+    <g id="room-wall-decor">
+        <rect x="90" y="190" width="100" height="76" rx="6" fill="#fff" stroke="#c9915e" stroke-width="6"/>
+        <rect x="100" y="200" width="80" height="56" rx="3" fill="#cfe9f7"/>
+        <circle cx="152" cy="222" r="9" fill="#ffe27a"/>
+        <path d="M100 256V240Q122 220 144 240T180 236V256Z" fill="#8fcf9a"/>
+
+        <rect x="560" y="216" width="196" height="12" rx="4" fill="#b8805a"/>
+        <path d="M580 228V248L600 228M736 228V248L716 228" fill="#a06b45"/>
+        <rect x="576" y="184" width="14" height="32" rx="2" fill="#e8665d"/>
+        <rect x="592" y="190" width="12" height="26" rx="2" fill="#6ec6ff"/>
+        <rect x="606" y="180" width="16" height="36" rx="2" fill="#ffd166"/>
+        <rect x="640" y="176" width="40" height="40" rx="4" fill="#fff" stroke="#c9915e" stroke-width="4"/>
+        <path d="M646 210V200L660 188L674 200V210Z" fill="#f4a6b8"/>
+        <rect x="702" y="198" width="24" height="18" rx="3" fill="#d27a54"/>
+        <g class="room-leaf" style="--lo:714px 200px;--ld:8s;--ldl:-2s;--la:4.5deg"><ellipse cx="708" cy="192" rx="6" ry="12" transform="rotate(-20 708 192)" fill="#5fae6b"/></g>
+        <g class="room-leaf" style="--lo:714px 200px;--ld:10.5s;--ldl:-6s;--la:-4deg"><ellipse cx="720" cy="192" rx="6" ry="12" transform="rotate(20 720 192)" fill="#5fae6b"/></g>
+        <rect x="562" y="228" width="192" height="6" rx="3" fill="#000" opacity=".07"/>
+    </g>
+
+    <!-- Decorations of the walls (above the bed, on the right wall, hanging) -->
+    <g id="room-decor-wall">
+        <!--slot:decor-frame-->
+        <!--slot:decor-wall_right-->
+        <!--slot:decor-hanging-->
+    </g>
+
+    <!-- Floor lamp: base and pole (its lit shade and its glow are in the light group at the end) -->
+    <g id="room-lamp"><g transform="translate(0 18)"><!-- finalisation: posée sur le sol, plus sur la plinthe -->
+        <ellipse cx="738" cy="424" rx="22" ry="6" fill="#6b4a35"/>
+        <rect x="736" y="300" width="5" height="126" fill="#6b4a35"/>
+    </g></g>
+
+    <!-- Bed -->
+    <g id="room-bed">
+        <ellipse cx="152" cy="440" rx="136" ry="10" fill="#000" opacity=".14"/>
+        <rect x="24" y="300" width="24" height="150" rx="8" fill="#a9724a"/>
+        <rect x="24" y="410" width="258" height="26" rx="6" fill="#b8805a"/>
+        <rect x="34" y="434" width="14" height="16" rx="3" fill="#8f5c3a"/>
+        <rect x="262" y="434" width="14" height="16" rx="3" fill="#8f5c3a"/>
+        <rect x="40" y="372" width="242" height="44" rx="14" fill="#fff4e2"/>
+        <rect x="96" y="358" width="188" height="62" rx="16" fill="#b7a4ea"/>
+        <rect x="96" y="358" width="188" height="14" rx="7" fill="#cdbff3"/>
+        <rect x="150" y="372" width="26" height="48" fill="#9f8ae0"/>
+        <!--slot:decor-bedding-->
+        <rect x="52" y="346" width="82" height="38" rx="18" fill="#fffaf0" stroke="#eadbc2" stroke-width="2"/>
+    </g>
+
+    <!-- Big plant -->
+    <g id="room-plant"><g transform="translate(-42 0)"><!-- finalisation: de l'air entre la plante et la lampe -->
+        <ellipse cx="660" cy="472" rx="40" ry="6" fill="#000" opacity=".14"/>
+        <g fill="#58a865">
+            <g class="room-leaf" style="--lo:660px 410px;--ld:11s;--ldl:-3s;--la:1.8deg"><ellipse cx="640" cy="372" rx="14" ry="34" transform="rotate(-28 640 372)"/></g>
+            <g class="room-leaf" style="--lo:660px 410px;--ld:13s;--ldl:-8s;--la:1.3deg"><ellipse cx="660" cy="356" rx="14" ry="40"/></g>
+            <g class="room-leaf" style="--lo:660px 410px;--ld:12s;--ldl:-1s;--la:-1.8deg"><ellipse cx="682" cy="374" rx="14" ry="34" transform="rotate(28 682 374)"/></g>
+        </g>
+        <g fill="#448f54">
+            <g class="room-leaf" style="--lo:660px 410px;--ld:9s;--ldl:-4s;--la:-2.2deg"><ellipse cx="650" cy="380" rx="10" ry="26" transform="rotate(-12 650 380)"/></g>
+            <g class="room-leaf" style="--lo:660px 410px;--ld:10s;--ldl:-7s;--la:2.2deg"><ellipse cx="672" cy="380" rx="10" ry="26" transform="rotate(12 672 380)"/></g>
+        </g>
+        <path d="M630 412H690L684 470H636Z" fill="#c9714b"/>
+        <rect x="626" y="404" width="68" height="12" rx="4" fill="#b85f3b"/>
+    </g></g>
+
+    <!-- Rug in the middle of the room: this is where the pet stands -->
+    <g id="room-rug">
+        <ellipse cx="400" cy="518" rx="240" ry="56" fill="#6bbfb0"/>
+        <ellipse cx="400" cy="518" rx="212" ry="46" fill="none" stroke="#fdf3df" stroke-width="4" stroke-dasharray="14 10"/>
+        <ellipse cx="400" cy="518" rx="150" ry="30" fill="#7ccdbf"/>
+    </g>
+
+    <!-- Decorations of the floor: another rug over the first one, a piece of furniture in the corner -->
+    <g id="room-decor-floor">
+        <!--slot:decor-rug-->
+        <!--slot:decor-corner-->
+    </g>
+
+    <!-- Light of the room, from the back to the front:
+         tint (colour of the time of day on the furniture), light beam from the window on the floor,
+         soft glow, lamp (lit shade + halo), light vignette -->
+    <rect id="room-tint" class="room-tint" width="800" height="600" mask="url(#room-tint-mask)" pointer-events="none"/>
+    <g id="room-light" pointer-events="none">
+        <g class="room-beam-pass"><polygon class="room-beam" points="330,426 470,426 590,598 250,598"/></g>
+        <rect class="room-glow" width="800" height="600" fill="url(#room-light-grad)"/>
+        <g id="room-lamp-light"><g transform="translate(0 18)"><!-- finalisation: suit la lampe -->
+            <ellipse id="room-lamp-glow" class="room-lamp-glow" cx="738" cy="300" rx="150" ry="130" fill="url(#room-lamp-grad)"/>
+            <path class="room-lamp-shade" d="M710 306L766 306L752 252L724 252Z" stroke="#e8b960" stroke-width="3"/>
+        </g></g>
+        <rect width="800" height="600" fill="url(#room-vignette-grad)"/>
+    </g>
+</svg>

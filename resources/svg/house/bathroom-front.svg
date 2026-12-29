@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<!-- Dessin de TamaLife. Inséré dans la page par svg('house/bathroom-front'), depuis app/views/components/house/bathroom-front.blade.php. -->
+    <g id="bath-mat"><ellipse cx="170" cy="580" rx="86" ry="14" fill="#f4a6b8"/><ellipse cx="170" cy="580" rx="64" ry="9" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 7"/></g>
+    <g id="bath-brush">
+        <ellipse cx="610" cy="574" rx="26" ry="5" fill="#000" opacity=".14"/>
+        <rect x="582" y="552" width="56" height="20" rx="8" fill="#e8b27a" stroke="#c98e56" stroke-width="2"/>
+        <rect x="588" y="538" width="44" height="16" rx="5" fill="#8fd3f4"/><g stroke="#fff" stroke-width="2" opacity=".85"><path d="M596 540V552M604 540V552M612 540V552M620 540V552M628 540V552"/></g>
+        <rect x="628" y="556" width="26" height="8" rx="4" fill="#c98e56"/>
+    </g>
+</svg>

@@ -1,0 +1,1754 @@
+@import "tailwindcss";
+
+/* Tailwind finds the classes used in app/views and resources/js */
+@source "../../app/views";
+@source "../js";
+
+/* ---------- TamaLife theme ----------
+   The bedroom is the visual reference: cream wall, wooden floor, coral curtains, teal rug, lilac bed.
+   Every page uses the same warm and soft colors. The "-deep" colors are the darker versions used for
+   text and icons on a cream background (contrast of at least 4.5:1 for text). */
+@theme {
+  --font-display: "Fredoka", "Nunito", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #fbf3e6;      /* page background */
+  --color-surface: #fffaf1;    /* cards */
+  --color-sand: #f3e4cf;       /* inset areas, hover */
+  --color-line: #e6d2b6;       /* soft borders */
+  --color-line-strong: #d3b78f;
+  --color-ink: #4a3426;        /* main text */
+  --color-muted: #7d6350;      /* secondary text */
+
+  --color-coral: #ef8f7e;      --color-coral-deep: #b8523f;
+  --color-apricot: #f2a65a;    --color-apricot-deep: #a8601a;
+  --color-sun: #f6c445;        --color-sun-deep: #7a5400;
+  --color-leaf: #6fb67a;       --color-leaf-deep: #2d7740;
+  --color-teal: #6bbfb0;       --color-teal-deep: #1f6b60;
+  --color-sky: #7ec3e6;        --color-sky-deep: #2a6f99;
+  --color-lilac: #b3a2ea;      --color-lilac-deep: #6a55b3;
+  --color-berry: #d9594b;      --color-berry-deep: #b03a2b;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body {
+    font-family: var(--font-body);
+    background: var(--color-cream);
+    color: var(--color-ink);
+    min-height: 100vh;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.25; }
+  /* never the ring of the browser: the common selector replaces it (« Le sélecteur », end of this file) */
+  :focus-visible { outline: none; }
+  ::selection { background: var(--color-sun); color: var(--color-ink); }
+}
+
+/* ---------- Reusable components ---------- */
+@layer components {
+  /* Soft card: light surface, thin warm border, small shadow */
+  .card {
+    background: var(--color-surface);
+    border: 2px solid var(--color-line);
+    border-radius: 1.25rem;
+    box-shadow: 0 3px 0 #ecd9bf, 0 12px 24px -14px rgb(122 80 51 / .35);
+  }
+
+  /* Button: pastel fill (--btn), dark text, border and shadow are a darker tone of the same color */
+  .btn {
+    --btn-edge: color-mix(in srgb, var(--btn, var(--color-coral)) 62%, #7a5033);
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    padding: .65rem 1.15rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    background: var(--btn, var(--color-coral));
+    border: 2px solid var(--btn-edge);
+    border-radius: 1rem;
+    box-shadow: 0 3px 0 var(--btn-edge);
+    transition: transform .08s, box-shadow .08s, filter .15s;
+    cursor: pointer;
+  }
+  .btn:hover { filter: brightness(1.05); }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--btn-edge); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; filter: grayscale(.4); }
+  .btn-soft { --btn: var(--color-surface); --btn-edge: var(--color-line-strong); }
+
+  .input {
+    width: 100%;
+    padding: .7rem .9rem;
+    background: #fffdf8;
+    border: 2px solid var(--color-line-strong);
+    border-radius: .85rem;
+    color: var(--color-ink);
+  }
+  .input::placeholder { color: #a8917c; }
+  .input:focus { border-color: #f0c88f; background-color: #fffaf1; outline: none; box-shadow: 0 0 0 4px var(--pick-tint, #fff1d6), 0 6px 14px -10px rgb(74 52 38 / .55); }   /* where one writes: a cream rim, never a ring */
+
+  /* Small display stage: the same wall, baseboard and floor as the bedroom (hard color stops, no gradient) */
+  .stage {
+    background: linear-gradient(#f6dcc3 0 70%, #e2b48c 70% 75%, #cf9a68 75%);
+    border: 2px solid var(--color-line-strong);
+    border-radius: 1.25rem;
+  }
+}
+
+/* ---------- Pet: SVG with one face per mood ---------- */
+.pet-svg { --pet: #8fd0f4; --pet-deep: #6db3dc; animation: float 3s ease-in-out infinite; }   /* the jelly */
+.pet-svg[data-species="flame"]  { --pet: #ffae72; --pet-deep: #f08a4b; }
+.pet-svg[data-species="sprout"] { --pet: #a9e6bd; --pet-deep: #7fcf9c; }
+.pet-svg[data-species="kitty"]  { --pet: #f7a8cf; --pet-deep: #e07fb0; }
+.pet-svg[data-species="rabbit"] { --pet: #e9ddf8; --pet-deep: #cdb9ec; }
+.pet-svg .body { fill: var(--pet); stroke: #120a24; stroke-width: 6; }
+.pet-svg .belly { fill: #ffffff55; }
+.pet-svg .face, .pet-svg .dirt { display: none; }
+
+/* Only one face is shown, depending on data-mood */
+.pet-svg[data-mood="happy"]   .face-happy,
+.pet-svg[data-mood="neutral"] .face-neutral,
+.pet-svg[data-mood="hungry"]  .face-hungry,
+.pet-svg[data-mood="tired"]   .face-tired,
+.pet-svg[data-mood="dirty"]   .face-neutral,
+.pet-svg[data-mood="sad"]     .face-sad,
+.pet-svg[data-mood="sick"]    .face-sick,
+.pet-svg[data-mood="dead"]    .face-dead { display: inline; }
+
+.pet-svg[data-dirty="1"] .dirt { display: inline; }
+
+/* ---------- Pet animation support (the animation itself is in resources/js/pet/) ---------- */
+.pet-svg { overflow: visible; }                    /* tail, ears and effects may go outside the 200x200 box */
+.pet-svg.is-animated { animation: none; }          /* JavaScript drives the movement: the CSS float would override GSAP */
+
+/* ---------- The pet can be touched (resources/js/pet/behaviour/touch.js) ----------
+   Only the drawing itself reacts (body, head, tail), not the empty corners of the picture.
+   touch-action none: a finger sliding ON the pet strokes it; the rest of the page scrolls as usual. */
+.room-pet .pet-svg { touch-action: none; }
+.pet-svg { pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.pet-svg .body, .pet-svg .belly, .pet-svg .pet-head-back, .pet-svg .pet-head-front, .pet-svg .pet-tail, .pet-svg .pet-foot { pointer-events: auto; cursor: pointer; }
+.room-pet .pet-svg:focus { outline: none; }   /* no ring after a mouse click, only for the keyboard: */
+
+/* Touch zones of the objects of the room (invisible until hovered or focused) */
+.room-zones { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+/* a zone only RECEIVES the touch: nothing is ever drawn on it (the object answers by its own light, see « The objects answer ») */
+.room-zone { position: absolute; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+.room-frame.is-occupied .room-zone { cursor: default; }                /* the pet is busy with something it cannot leave (director) */
+
+/* Affection: five hearts and a thin bar towards the next one */
+.bond-heart { color: var(--color-line-strong); }
+.bond-heart svg { fill: none; }
+.bond-heart.is-on { color: var(--color-coral-deep); }
+.bond-heart.is-on svg { fill: var(--color-coral); }
+
+/* ---------- Mini-games (resources/js/minigames/) ---------- */
+/* Memory cards: a card turns over like a real one (no turn with "reduce motion", the picture just appears) */
+.mem-card { perspective: 700px; border-radius: 1rem; -webkit-tap-highlight-color: transparent; }
+.mem-card .inner { position: relative; display: block; width: 100%; height: 100%; transition: transform .28s; transform-style: preserve-3d; }
+.mem-card.is-open .inner { transform: rotateY(180deg); }
+.mem-card .face { position: absolute; inset: 0; display: grid; place-items: center; border: 2px solid var(--color-line-strong); border-radius: 1rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mem-card .back { background: var(--color-surface); box-shadow: 0 3px 0 var(--color-line); }
+.mem-card .front { transform: rotateY(180deg); }
+.mem-card.is-matched .front { box-shadow: 0 0 0 3px var(--color-leaf); }
+@media (prefers-reduced-motion: reduce) { .mem-card .inner { transition: none; } }
+
+/* While an action animation plays (data-pose), only its own face is shown */
+.pet-svg[data-pose] .face { display: none !important; }
+.pet-svg[data-pose="eating"]   .face-eat,
+.pet-svg[data-pose="joy"]      .face-joy,
+.pet-svg[data-pose="cleaning"] .face-clean,
+.pet-svg[data-pose="content"]  .face-clean,   /* serene: eyes closed in a smile (affection, relief, a full belly, a rest) */
+.pet-svg[data-pose="sleeping"] .face-sleep,
+.pet-svg[data-pose="nightmare"] .face-nightmare { display: inline !important; }
+
+/* Effects are invisible until an action animation shows them */
+.fx-bubble, .fx-crumb, .fx-spark, .fx-z { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) { .pet-svg { animation: none; } }
+.pet-svg[data-mood="sick"] .body { filter: hue-rotate(60deg) saturate(.6); }
+.pet-svg[data-mood="dead"] { animation: none; filter: grayscale(1); opacity: .7; }
+.pet-svg[data-mood="tired"] { animation-duration: 6s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ---------- Bedroom (game page) ----------
+   .room-frame is the card; .room-svg is the decor (see components/house/bedroom-back.blade.php).
+   The --room-* variables are written by resources/js/room/daylight.js (day/night cycle).
+   Their values here are the daylight look: it is what you see without JavaScript. */
+.room-frame {
+  --room-wall: #f6dcc3;
+  --room-baseboard: #e2b48c;
+  --room-floor: #cf9a68;
+  --room-sky-top: #8fd3f4;
+  --room-sky-mid: #c4e4f2;
+  --room-sky-bottom: #ffeab8;
+  --room-hill-far: #9ed49a;
+  --room-hill-near: #7cc084;
+  --room-tree: #5fae6b;
+  --room-trunk: #8a5a3c;
+  --room-cloud: #ffffff;
+  --room-cloud-o: 1;
+  --room-sun-color: #ffe27a;
+  --room-sun-o: 1;
+  --room-sun-x: 440px;
+  --room-sun-y: 186px;
+  --room-moon-o: 0;
+  --room-moon-x: 400px;
+  --room-moon-y: 300px;
+  --room-stars-o: 0;
+  --room-tint: #1c2a6b;
+  --room-tint-o: 0;
+  --room-beam: #fff7d6;
+  --room-beam-o: .16;
+  --room-beam-x: 0px;
+  --room-glow: #fff1cf;
+  --room-glow-o: .5;
+  --room-lamp-o: 0;
+  --room-shade: #ffd98a;
+  --room-bar: #fff6e8;
+  --room-actor-brightness: 1;
+
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;          /* phones: short, so the action buttons stay on the first screen */
+  align-self: start;
+  background: var(--room-wall);
+  border: 3px solid var(--color-line-strong);
+  border-radius: 1.25rem;
+  box-shadow: 0 3px 0 #ecd9bf, 0 12px 24px -14px rgb(122 80 51 / .35);
+}
+
+.room-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.room-wall { fill: var(--room-wall); }
+.room-baseboard { fill: var(--room-baseboard); }
+.room-floor { fill: var(--room-floor); }
+.room-sky-top { stop-color: var(--room-sky-top); }
+/* Curtains: the color can be changed by a decoration (variables set on .room-frame by resources/js/room/decor.js) */
+.curtain-main { fill: var(--curtain-main, #ec9a8c); }
+.curtain-fold { stroke: var(--curtain-fold, #d97d6f); }
+.room-sky-mid { stop-color: var(--room-sky-mid); }
+.room-sky-bottom { stop-color: var(--room-sky-bottom); }
+
+/* Day/night: everything below only reads the variables above */
+.room-hill-far { fill: var(--room-hill-far); }
+.room-hill-near { fill: var(--room-hill-near); }
+.room-tree-crown { fill: var(--room-tree); }
+.room-trunk { fill: var(--room-trunk); }
+.room-clouds { fill: var(--room-cloud); opacity: var(--room-cloud-o); }
+.room-window-bar { fill: var(--room-bar); stroke: #d6b08c; }
+.room-sun { transform: translate(var(--room-sun-x), var(--room-sun-y)); opacity: var(--room-sun-o); }
+.room-sun .sun-core { fill: var(--room-sun-color); }
+.room-sun .sun-halo { fill: var(--room-sun-color); opacity: .22; }
+.room-moon { transform: translate(var(--room-moon-x), var(--room-moon-y)); opacity: var(--room-moon-o); }
+.room-stars { opacity: var(--room-stars-o); }
+.room-tint { fill: var(--room-tint); opacity: var(--room-tint-o); }
+.room-beam { fill: var(--room-beam); opacity: var(--room-beam-o); transform: translateX(var(--room-beam-x)); }
+.room-glow-center { stop-color: var(--room-glow); stop-opacity: var(--room-glow-o); }
+.room-glow-edge { stop-color: var(--room-glow); stop-opacity: 0; }
+.room-lamp-glow { opacity: var(--room-lamp-o); }
+.room-lamp-shade { fill: var(--room-shade); }
+
+/* ---------- Ambient life of the room ----------
+   Very slow and small movements so the room feels lived in. Transforms and opacity only, on wrapper groups
+   (never on an element whose transform or opacity is already set by the drawing, by daylight.js or by the pet code).
+   Nothing runs with prefers-reduced-motion: the room is simply still. */
+@media (prefers-reduced-motion: no-preference) {
+  .room-curtain, .room-leaf, .room-tree, .room-clouds, .room-lamp-glow, .room-beam-pass { transform-box: view-box; }
+
+  /* Curtains: a gentle breeze, uneven and different for each curtain (hanging from the rod) */
+  .room-curtain-l { transform-origin: 290px 112px; animation: curtain-l 17s ease-in-out -4s infinite; }
+  .room-curtain-r { transform-origin: 510px 112px; animation: curtain-r 23s ease-in-out -11s infinite; }
+
+  /* Leaves: each one has its own pace, start and amplitude, pivoting around the base of the plant */
+  .room-leaf { transform-origin: var(--lo); animation: leaf-sway var(--ld) ease-in-out var(--ldl) infinite; }
+  /* a flower sniffed or watered: a few quicker sways, on the same foot (resources/js/room/activities.js) */
+  .room-leaf.is-nudged { animation: leaf-nudge .6s ease-in-out var(--nd, 0s) 2; }
+
+  /* Outside: the tree sways a little, the clouds drift very slowly across the glass */
+  .room-tree { transform-origin: 342px 282px; animation: tree-sway 11s ease-in-out -3s infinite; }
+  .room-clouds { animation: cloud-drift 80s ease-in-out -20s infinite alternate; }
+
+  /* The light patch of the window weakens now and then, as if a cloud passed (multiplies the opacity set by daylight.js) */
+  .room-beam-pass { animation: beam-pass 29s ease-in-out -7s infinite; }
+
+  /* Lamp halo: breathes slowly, only when the lamp is lit (sunset and night) */
+  .room-frame[data-period="sunset"] .room-lamp-glow,
+  .room-frame[data-period="night"] .room-lamp-glow { transform-origin: 738px 300px; animation: lamp-breathe 9s ease-in-out infinite; }
+}
+@keyframes curtain-l { 0%, 100% { transform: skewX(0deg); } 20% { transform: skewX(-1deg); } 38% { transform: skewX(-.3deg); } 62% { transform: skewX(.7deg); } 82% { transform: skewX(-.2deg); } }
+@keyframes curtain-r { 0%, 100% { transform: skewX(0deg); } 24% { transform: skewX(.8deg); } 47% { transform: skewX(.15deg); } 71% { transform: skewX(-.9deg); } 88% { transform: skewX(-.3deg); } }
+@keyframes leaf-nudge { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes leaf-sway { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(var(--la)); } 58% { transform: rotate(calc(var(--la) * -.55)); } 82% { transform: rotate(calc(var(--la) * .3)); } }
+@keyframes tree-sway { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(1.8deg); } 70% { transform: rotate(-1.2deg); } }
+@keyframes cloud-drift { from { transform: translateX(-10px); } to { transform: translateX(18px); } }
+@keyframes beam-pass { 0%, 100% { opacity: 1; } 45% { opacity: .7; } 60% { opacity: .85; } }
+@keyframes lamp-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+/* The pet and the foreground objects are dimmed a little at night, to sit in the same light as the room.
+   The class is only set when needed, so there is no filter at all during the day. */
+.room-pet.is-dim, .room-front.is-dim { filter: brightness(var(--room-actor-brightness)); }
+
+/* A few stars twinkle, very slowly (opacity only). Not with reduced motion, not during the day. */
+@media (prefers-reduced-motion: no-preference) {
+  .room-frame.has-stars .room-star-twinkle {
+    animation: star-twinkle var(--twinkle-dur, 6s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  }
+}
+@keyframes star-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* The pet stands in the middle of the floor. The wrapper does the centering so that
+   the animation code can freely move/scale #pet without losing its place. */
+.room-pet {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  width: 36%;
+  transform: translateX(-50%);
+}
+@media (min-width: 64rem) { .room-pet { width: 34%; } }
+.room-pet { z-index: 1; pointer-events: none; }   /* only the drawn body takes a touch (pet/behaviour/touch.js): the empty box around it took
+   the touches meant for the objects behind it, the memory table among them (a caress instead of the game, 21 December) */
+/* With JavaScript the pet is placed with transforms (see resources/js/pet/body/motion.js), from the top-left corner */
+.room-pet.is-driven { left: 0; top: 0; bottom: auto; transform: none; }
+.room-front { z-index: 1; pointer-events: none; }   /* foreground layer: after the pet in the page, so over it */
+.room-shadow {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 0;
+  height: 9%;
+  border-radius: 50%;
+  background: rgb(40 15 10 / .22);
+}
+
+/* ---------- The game screen (pages/game.blade.php): its layout is in "la maison vivante" at the end of this file ----------
+   --stats-h is the height the old needs bar had: the size of the room doors (--door-w, "Phase H") still derives from it. */
+.game-screen { --stats-h: 2.1rem; }
+/* Affection (in the card of the name): five hearts and a thin track */
+.bond { display: flex; align-items: center; gap: .45rem; }
+.bond-track { width: 3.5rem; height: .35rem; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--color-line) 70%, transparent); }
+.bond-tier { font-size: .7rem; font-weight: 800; color: var(--color-muted); white-space: nowrap; }
+
+@media (max-aspect-ratio: 1 / 1) and (max-width: 520px) { .bond-track { width: 4rem; } }
+
+/* Over the room: the choice of an item */
+.room-picker { position: absolute; right: .75rem; top: .75rem; width: max-content; max-width: calc(100% - 1.5rem); flex-direction: column; align-items: stretch; z-index: 4; border-radius: 1.1rem; background: rgb(255 250 241 / .95); border: 2px solid var(--color-line); padding: .5rem; box-shadow: 0 8px 20px -10px rgb(74 52 38 / .5); }
+
+/* Short screens held sideways (phones) */
+@media (orientation: landscape) and (max-height: 520px) {
+  body { padding-bottom: .5rem !important; }
+  .game-screen { --stats-h: 3.05rem; --door-w: 2.6rem; }
+  .bond-tier, .bond-track { display: none; }
+}
+
+/* ---------- Page entrance animation (pure CSS, works without JavaScript) ----------
+   Every element marked with data-anim fades in and rises a little.
+   The delay grows with the position among its siblings, so blocks appear one after the other.
+   If the animation cannot run, the content is simply shown: it is never hidden for good. */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+[data-anim] { animation: fade-up .45s ease-out backwards; }
+[data-anim]:nth-child(2)  { animation-delay: 70ms; }
+[data-anim]:nth-child(3)  { animation-delay: 140ms; }
+[data-anim]:nth-child(4)  { animation-delay: 210ms; }
+[data-anim]:nth-child(5)  { animation-delay: 280ms; }
+[data-anim]:nth-child(6)  { animation-delay: 350ms; }
+[data-anim]:nth-child(7)  { animation-delay: 420ms; }
+[data-anim]:nth-child(8)  { animation-delay: 490ms; }
+[data-anim]:nth-child(n+9) { animation-delay: 560ms; }
+
+/* Respect the system setting "reduce motion": no entrance animation at all */
+@media (prefers-reduced-motion: reduce) {
+  [data-anim] { animation: none; }
+}
+
+/* ---------- Adoption: a full-screen scene (resources/views/pages/pet-create.blade.php, resources/js/pages/pet-create.js) ----------
+   No site interface here: the page is the scene. Pastel wall with a warm glow and floating dust, a wooden floor in
+   perspective with a big round rug (the same rug as the bedroom), five companions standing on it. The three plans give depth:
+   the one in the middle is closer (bigger, lower), the ones on the sides are further away. */
+.scene { touch-action: none; --floor: 42svh; position: fixed; inset: 0; overflow: hidden; background: #f8dcc4; isolation: isolate; color: var(--color-ink); }
+.scene-wall { position: absolute; inset: 0 0 var(--floor) 0; background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .16) 0 44px, transparent 44px 88px),
+    linear-gradient(#fdeee1, #f7d8bf); }
+.scene-window { position: absolute; left: 50%; top: 17svh; width: min(36vw, 56svh); height: calc(100svh - var(--floor) - 17svh - 7svh); translate: -50% 0; border-radius: 50% 50% .6rem .6rem / 38% 38% .6rem .6rem;
+  background: linear-gradient(#bfe3f5, #e8f3ee 60%, #fbefcf); border: 1.1vmin solid rgb(255 250 241 / .85); box-shadow: 0 0 0 .5vmin rgb(214 176 140 / .55), 0 30px 60px -20px rgb(255 214 150 / .8); opacity: .85; overflow: hidden; }
+.scene-window i { position: absolute; inset: 0; background:
+    linear-gradient(90deg, transparent calc(50% - .5vmin), rgb(255 250 241 / .9) calc(50% - .5vmin) calc(50% + .5vmin), transparent calc(50% + .5vmin)),
+    linear-gradient(0deg, transparent 38%, rgb(255 250 241 / .9) 38% calc(38% + 1vmin), transparent calc(38% + 1vmin)),
+    radial-gradient(circle at 70% 28%, rgb(255 240 170 / .95) 0 7%, transparent 8%); }
+.scene-garland { position: absolute; left: 0; top: 0; width: 100%; height: clamp(3rem, 12svh, 7rem); pointer-events: none; opacity: .9; }
+.scene-glow { position: absolute; left: 50%; top: -8%; width: 120vmax; height: 90vmax; translate: -50% 0; z-index: 0; opacity: .8;
+  background: radial-gradient(ellipse at 50% 30%, rgb(255 244 210 / .95), rgb(255 226 188 / .4) 32%, transparent 60%); pointer-events: none; }
+.scene-floor { position: absolute; inset: auto 0 0 0; height: var(--floor); overflow: hidden;
+  background: linear-gradient(#e6b98f 0 3%, #d6a577 3% 100%); box-shadow: inset 0 14px 22px -16px rgb(120 70 40 / .5); }
+.scene-floor::before { content: ""; position: absolute; inset: 0 -60% -30% -60%; transform-origin: 50% 0; transform: perspective(520px) rotateX(48deg);
+  background:
+    repeating-linear-gradient(90deg, rgb(110 62 34 / .13) 0 2px, transparent 2px 120px),
+    repeating-linear-gradient(0deg, rgb(110 62 34 / .1) 0 2px, transparent 2px 70px); }
+.scene-rug { position: absolute; left: 50%; bottom: 6%; width: 86vw; height: 70%; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, #86c7c2, #5fa9a6 70%); box-shadow: 0 18px 30px -18px rgb(60 40 30 / .6), inset 0 0 0 .8vmin rgb(255 255 255 / .18); opacity: .92; }
+.scene-rug::after { content: ""; position: absolute; inset: 6%; border-radius: 50%; border: .5vmin dashed rgb(255 255 255 / .75); }
+.scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(120 70 40 / .2) 100%); }
+
+/* Floating dust in the light (only with motion allowed) */
+.scene-motes i { position: absolute; width: .9vmin; height: .9vmin; border-radius: 50%; background: rgb(255 255 255 / .8); opacity: .0; }
+.scene-motes i:nth-child(1) { left: 12%; top: 38%; } .scene-motes i:nth-child(2) { left: 24%; top: 22%; } .scene-motes i:nth-child(3) { left: 38%; top: 46%; }
+.scene-motes i:nth-child(4) { left: 52%; top: 18%; } .scene-motes i:nth-child(5) { left: 64%; top: 40%; } .scene-motes i:nth-child(6) { left: 76%; top: 26%; }
+.scene-motes i:nth-child(7) { left: 88%; top: 44%; } .scene-motes i:nth-child(8) { left: 45%; top: 32%; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene-motes i { animation: mote 9s ease-in-out infinite; }
+  .scene-motes i:nth-child(2n) { animation-duration: 12s; animation-delay: -4s; } .scene-motes i:nth-child(3n) { animation-delay: -7s; }
+}
+@keyframes mote { 0%, 100% { opacity: 0; transform: translateY(10px); } 50% { opacity: .85; transform: translateY(-18px); } }
+
+.scene-title { position: absolute; z-index: 6; top: clamp(2.6rem, 10svh, 5.5rem); left: 0; right: 0; margin: 0; padding-inline: 1rem; text-align: center;
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 5.4vw, 4.6rem); line-height: 1.05; color: var(--color-coral-deep);
+  text-shadow: 0 3px 0 rgb(255 255 255 / .75), 0 12px 34px rgb(240 160 120 / .5); pointer-events: none; }
+.scene-sub { position: absolute; z-index: 6; top: calc(clamp(2.6rem, 10svh, 5.5rem) + clamp(2.4rem, 6vw, 5rem)); left: 0; right: 0; text-align: center; font-weight: 700; color: var(--color-muted); }
+.scene-error { position: absolute; z-index: 7; left: 50%; bottom: 2rem; translate: -50% 0; margin: 0; padding: .4rem 1rem; border-radius: 999px; background: rgb(255 250 241 / .95); color: var(--color-berry-deep); font-weight: 800; }
+.scene-form { position: absolute; inset: 0; }
+.scene-plain { position: absolute; z-index: 8; left: 50%; top: 40%; translate: -50% 0; display: grid; gap: .5rem; background: #fff8ee; padding: 1rem; border-radius: 1rem; }
+
+/* ---- The casting of the adoption (docs/conception/historique-des-decisions.md, maquette 1_selection): the one in front steps forward in a soft light, the
+   others step back and pale; a plate says its name, what it is like, its place (five dots) and one action ---- */
+.scene-stage { position: absolute; left: 0; right: 0; bottom: max(14.5rem, calc(var(--floor) * .42 + 8svh)); z-index: 2; display: flex; align-items: flex-end; justify-content: center; gap: 2vw; padding-inline: 2vw; }
+.creature { --s: .84; position: relative; width: min(15vw, 28svh); padding: 0; border: 0; background: none; cursor: pointer; scale: var(--s); transform-origin: 50% 100%; opacity: .9;
+  transition: scale .35s cubic-bezier(.3, 1.4, .5, 1), opacity .3s, filter .3s, translate .35s; -webkit-tap-highlight-color: transparent; }
+.creature.is-current { --s: 1.24; opacity: 1; z-index: 1; }   /* (the others keep their colours: waiting, never « disabled ») */
+.creature[hidden] { display: none; }
+.creature-glow { position: absolute; left: -25%; right: -25%; bottom: -8%; height: 45%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 238 196 / .9), rgb(255 238 196 / 0)); opacity: 0; transition: opacity .35s; pointer-events: none; }
+.creature.is-current .creature-glow, .creature.is-chosen .creature-glow { opacity: 1; }
+.creature-art { position: relative; display: block; }
+.creature .pet-svg { width: 100%; height: auto; pointer-events: none; filter: drop-shadow(0 .6vmin 0 rgb(90 50 30 / .08)); }
+.creature-shadow { position: absolute; left: 10%; right: 10%; bottom: -1%; height: 8%; border-radius: 50%; background: rgb(80 45 28 / .28); filter: blur(4px); }
+.creature:focus-visible { outline: none; }
+.creature:focus-visible .creature-art { filter: var(--glow); }   /* a companion of the casting is an object of a scene: the light, not a ring */
+.creature.is-chosen { --s: 1.3; opacity: 1; filter: none; translate: 0 0; }
+.casting[data-step="name"] .scene-stage { bottom: max(16rem, calc(var(--floor) * .42 + 12svh)); }
+.casting[data-step="name"] .scene-sub, html.has-vkb .casting .scene-sub { visibility: hidden; }
+/* the steps of the adoption, under the title (the same element as on the screen of the account) */
+.casting-steps { position: absolute; z-index: 6; left: 0; right: 0; top: calc(clamp(2.6rem, 10svh, 5.5rem) + clamp(2.6rem, 6vw, 5.2rem)); display: flex; justify-content: center; transition: opacity .25s ease-out; }
+.scene-sub ~ .casting-steps { top: calc(clamp(2.6rem, 10svh, 5.5rem) + clamp(2.4rem, 6vw, 5rem) + 2rem); }
+html.has-vkb .casting .casting-steps { opacity: 0; }
+@media (max-height: 520px) { .casting-steps { top: 3.2rem; } }
+
+.casting-plate { --tint: var(--color-coral-deep); position: absolute; z-index: 6; left: 50%; bottom: max(2.5svh, .8rem); translate: -50% 0; width: min(560px, calc(100vw - 1.5rem)); box-sizing: border-box;
+  padding: 1rem 1.4rem 1.1rem; border-radius: 1.6rem; background: #fffaf1; box-shadow: 0 24px 48px -24px rgb(74 52 38 / .7); text-align: center; }
+.plate-choose, .plate-name-step { display: flex; flex-direction: column; gap: .5rem; }
+.plate-name-step { display: none; text-align: left; }
+.casting[data-step="name"] .plate-choose { display: none; }
+.casting[data-step="name"] .plate-name-step { display: flex; }
+.plate-name { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; color: var(--tint); }
+.plate-name-step .plate-name { text-align: center; }
+/* its name, as it is written: big, and its species under it */
+.plate-kind-sub { margin: -.35rem 0 0; text-align: center; font-weight: 800; font-size: .86rem; color: #8a6a55; min-height: 0; }
+.plate-kind-sub:empty { display: none; }
+.plate-desc { margin: 0; min-height: 2.7em; font-weight: 700; font-size: .98rem; line-height: 1.35; color: #6b4b38; }
+.plate-dots { display: flex; justify-content: center; gap: .45rem; margin: .1rem 0 .2rem; padding: 0; list-style: none; }
+.plate-dots li { width: .55rem; height: .55rem; border-radius: 50%; background: #e8d6c0; transition: background-color .2s, scale .2s; }
+.plate-dots li.is-on { background: var(--tint); scale: 1.3; }
+.casting-plate .scene-btn { align-self: center; }
+.plate-actions { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; }
+.plate-actions .scene-btn { padding-inline: 1.6rem; }
+#creator-pick, #creator-adopt { color: #fff; }
+/* writing its name with the keyboard of the game: the plate goes above it, the companion watches from the top */
+/* writing its name with the keyboard of the game (resources/js/ui/text-entry.js): the plate glides up above the keyboard, the companion
+   steps back and up a little to watch, the title fades (all by transforms and opacity: nothing reflows) */
+.casting .scene-title, .casting .scene-stage { transition: opacity .25s ease-out, transform .3s cubic-bezier(.33, 1, .68, 1); }
+html.has-vkb .casting .scene-title { opacity: 0; }
+html.has-vkb .casting .scene-stage { transform: translateY(-40svh) scale(.62); transform-origin: 50% 0; }   /* (above the plate, watching) */
+
+/* Phones: the one in front is big, its two neighbours peek from the edges (a swipe or a touch on them changes) */
+.casting.is-mobile { --floor: 34svh; }
+.casting.is-mobile .scene-title { font-size: clamp(1.8rem, 8.5vw, 2.8rem); }
+.casting.is-mobile[data-step="name"] .scene-title { font-size: clamp(1.45rem, 7vw, 2.3rem); }   /* (the longer question fits on a phone) */
+.casting.is-mobile .scene-window { width: 78vw; top: 20svh; }
+.casting.is-mobile .scene-rug { width: 130vw; }
+.casting.is-mobile .scene-stage { display: block; left: 0; right: 0; bottom: calc(17rem + 2svh); height: 38svh; padding: 0; }
+.casting.is-mobile .creature { position: absolute; left: 50%; bottom: 0; width: min(56vw, 30svh); translate: calc(-50% + var(--dx, 0px)) 0; --s: .66; opacity: 0; pointer-events: none; }
+.casting.is-mobile .creature[data-side="-1"] { --dx: -52vw; opacity: .9; pointer-events: auto; }
+.casting.is-mobile .creature[data-side="1"] { --dx: 52vw; opacity: .9; pointer-events: auto; }
+.casting.is-mobile .creature.is-current, .casting.is-mobile .creature.is-chosen { --dx: 0px; --s: 1; opacity: 1; pointer-events: auto; }
+.casting.is-mobile[data-step="name"] .scene-stage { bottom: calc(17rem + 4svh); }
+@media (max-height: 520px) {
+  .scene { --floor: 36svh; }
+  .scene-title { font-size: 1.5rem; top: 1rem; }
+  .scene-garland { display: none; }
+  .casting-plate { left: auto; right: max(1rem, env(safe-area-inset-right)); translate: none; width: min(48vw, 420px); bottom: .7rem; padding: .7rem 1rem .8rem; }
+  .plate-desc { font-size: .85rem; min-height: 0; }
+  .casting .scene-stage, .casting.is-mobile .scene-stage { right: 50vw; bottom: 3rem; height: 60svh; }
+  .casting.is-mobile .creature { width: min(26vw, 48svh); }
+  .casting.is-mobile .creature[data-side="-1"] { --dx: -22vw; } .casting.is-mobile .creature[data-side="1"] { --dx: 22vw; }
+  /* a short screen: a small title, the steps under it, and the companion stays on screen at the step of its name */
+  .casting.is-mobile .scene-title, .casting.is-mobile[data-step="name"] .scene-title { font-size: 1.45rem; top: .7rem; }
+  .casting-steps { top: 2.9rem; }
+  .casting[data-step="name"] .scene-stage, .casting.is-mobile[data-step="name"] .scene-stage { bottom: 3rem; }
+}
+.scene-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.3rem; padding: .75rem 2.4rem; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--color-coral); color: var(--color-ink); font-family: var(--font-body, inherit); font-weight: 900; font-size: 1.05rem; box-shadow: 0 4px 0 var(--color-coral-deep), 0 14px 24px -12px rgb(90 50 30 / .6); }
+.scene-btn:active { translate: 0 2px; box-shadow: 0 2px 0 var(--color-coral-deep); }
+.scene-btn svg { width: 1.3rem; height: 1.3rem; }
+.scene-back { position: absolute; z-index: 7; left: max(1rem, env(safe-area-inset-left)); top: max(1rem, env(safe-area-inset-top)); display: none; width: 2.9rem; height: 2.9rem; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgb(255 250 241 / .8); color: var(--color-ink); box-shadow: 0 6px 16px -8px rgb(90 50 30 / .6); }
+
+/* ---------- Dreams and nightmares (resources/js/pet/bubbles/dreams.js): three dots, then a small illustrated bubble above the pet ---------- */
+.dream { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.dream-dot { position: absolute; border-radius: 50%; background: rgb(255 250 255 / .95); border: 2px solid #cdbcf0; opacity: 0; box-shadow: 0 3px 6px -3px rgb(90 70 140 / .5); }
+.dream-dot:nth-child(1) { left: 56%; top: -2%; width: 5%; aspect-ratio: 1; min-width: 7px; }
+.dream-dot:nth-child(2) { left: 61%; top: -11%; width: 7.5%; aspect-ratio: 1; min-width: 10px; }
+.dream-dot:nth-child(3) { left: 67%; top: -23%; width: 10%; aspect-ratio: 1; min-width: 14px; }
+.dream-bubble { position: absolute; left: 66%; top: -78%; width: 52%; min-width: 5.6rem; max-width: 9rem; aspect-ratio: 1; display: grid; place-items: center; padding: 0; opacity: 0;
+  border-radius: 50% 50% 50% 50% / 56% 56% 44% 44%; background: radial-gradient(circle at 35% 30%, #fff, #f4eeff 70%); border: 3px solid #cdbcf0; box-shadow: 0 10px 20px -10px rgb(90 70 140 / .6); pointer-events: none; }
+.dream-bubble svg { width: 78%; height: 78%; overflow: visible; }
+.dream[data-kind="nightmare"] .dream-dot { background: #e3dcf3; border-color: #9b87e0; }
+.dream[data-kind="nightmare"] .dream-bubble { background: radial-gradient(circle at 35% 30%, #f0ebfa, #d4cbe8 75%); border-color: #9b87e0; pointer-events: auto; cursor: pointer; }
+.dream[data-kind="nightmare"] .dream-bubble::after { content: ""; position: absolute; inset: -1.2rem; border-radius: 50%; }   /* the touch zone is bigger than the bubble */
+.dream[data-kind="nightmare"] .dream-bubble:focus-visible { filter: var(--glow); }
+.dream.is-leaving .dream-bubble, .dream.is-leaving .dream-dot { transition: opacity .7s; opacity: 0 !important; }
+/* Without animation (reduced motion): the picture is simply there, then gone */
+.dream .dream-dot, .dream .dream-bubble { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .dream .dream-dot { opacity: 0; animation: dream-dot .5s ease-out forwards; }
+  .dream .dream-dot:nth-child(2) { animation-delay: .5s; } .dream .dream-dot:nth-child(3) { animation-delay: 1s; }
+  .dream .dream-bubble { opacity: 0; animation: dream-pop .7s cubic-bezier(.3, 1.5, .5, 1) 1.6s forwards, dream-bob 4.5s ease-in-out 2.4s infinite; }
+  .dream[data-kind="nightmare"] .dream-bubble { animation: dream-pop .7s cubic-bezier(.3, 1.5, .5, 1) 1.6s forwards, dream-shake 1.6s ease-in-out 2.4s infinite; }
+  .dream.is-popping .dream-bubble { animation: dream-burst .45s ease-out forwards; }
+  .dream.is-popping .dream-dot { animation: dream-burst .3s ease-out forwards; }
+  .dream.is-leaving .dream-bubble { animation: none; }
+}
+.dream.is-popping .dream-bubble, .dream.is-popping .dream-dot { pointer-events: none; }
+@keyframes dream-dot { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes dream-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes dream-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.35rem); } }
+@keyframes dream-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg) translateY(-.15rem); } 75% { transform: rotate(3deg) translateY(-.15rem); } }
+@keyframes dream-burst { 0% { opacity: 1; transform: scale(1); } 40% { opacity: 1; transform: scale(1.18); } 100% { opacity: 0; transform: scale(1.5); } }
+
+/* ---------- Direct interactions (phase C) ---------- */
+/* The pet: a hand can rest on it (press and hold) and stroke it (slide). The cursor says so. */
+.room-pet .pet-svg .body, .room-pet .pet-svg .belly, .room-pet .pet-svg .pet-head-back, .room-pet .pet-svg .pet-head-front, .room-pet .pet-svg .pet-tail { cursor: grab; }
+.room-frame.is-caressing, .room-frame.is-caressing .pet-svg * { cursor: grabbing !important; }
+/* A soft ring where the hand rests on the pet; it fades away (no animation with reduced motion: it simply shows briefly) */
+.touch-ring { position: absolute; z-index: 4; width: 3.2rem; height: 3.2rem; margin: -1.6rem 0 0 -1.6rem; border-radius: 50%; pointer-events: none;
+  border: 3px solid rgb(255 250 241 / .9); background: rgb(255 250 241 / .25); box-shadow: 0 0 0 2px rgb(240 160 120 / .4); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .touch-ring { animation: touch-ring .7s ease-out forwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .touch-ring { opacity: .9; animation: none; }
+}
+@keyframes touch-ring { 0% { opacity: .95; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.5); } }
+
+/* ---------- Phase D: pouring the food, brushing the pet ---------- */
+.food-token { position: absolute; z-index: 5; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; margin: -1.4rem 0 0 -1.4rem; border-radius: 50%; pointer-events: none;
+  background: #fffaf1; border: 2px solid var(--color-line-strong); color: var(--color-coral-deep); box-shadow: 0 8px 14px -8px rgb(74 52 38 / .6); }
+.food-token svg { width: 1.5rem; height: 1.5rem; }
+.groom-layer { position: absolute; z-index: 4; touch-action: none; cursor: none; border-radius: 1.5rem; }
+.groom-brush { position: absolute; left: 0; top: 0; z-index: 6; width: 3rem; height: 3rem; pointer-events: none; filter: drop-shadow(0 5px 4px rgb(74 52 38 / .35)); will-change: transform; }
+.groom-brush svg { width: 100%; height: 100%; }
+.groom-exit { position: absolute; z-index: 7; left: 50%; top: .6rem; translate: -50% 0; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; cursor: pointer; background: rgb(255 250 241 / .92); color: var(--color-ink); box-shadow: 0 6px 14px -8px rgb(74 52 38 / .6); }
+.groom-exit svg, .kitchen-exit svg { width: 1.3rem; height: 1.3rem; }
+.groom-bubble { position: absolute; z-index: 5; border-radius: 50%; pointer-events: none; background: rgb(255 255 255 / .55); border: 2px solid rgb(255 255 255 / .9); box-shadow: inset -2px -2px 0 rgb(143 208 244 / .5); opacity: .9; }
+@media (prefers-reduced-motion: no-preference) { .groom-bubble { animation: groom-bubble .9s ease-out forwards; } }
+@keyframes groom-bubble { from { transform: translateY(0) scale(.6); opacity: .95; } to { transform: translateY(-3.2rem) scale(1.1); opacity: 0; } }
+
+/* ---------- Phase E: the ball game in the room (resources/js/pet/ball/fetch.js) ---------- */
+.play-ball { position: absolute; z-index: 5; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; will-change: transform, left, top; }
+.play-ball svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 2px rgb(74 52 38 / .3)); }
+.play-ball.is-held { cursor: grabbing; }
+.play-ball::after { content: ""; position: absolute; inset: -.9rem; border-radius: 50%; }          /* the touch zone is bigger than the ball */
+.play-ball.is-ready::before { content: ""; position: absolute; inset: -.5rem; border-radius: 50%; border: 3px solid rgb(255 250 241 / .9); box-shadow: 0 0 0 2px rgb(240 160 120 / .45); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .play-ball.is-ready::before { animation: ball-ready 1.6s ease-in-out infinite; } }
+@keyframes ball-ready { 0%, 100% { transform: scale(.9); opacity: .9; } 50% { transform: scale(1.25); opacity: .35; } }
+.play-ball-shadow { position: absolute; z-index: 4; border-radius: 50%; background: rgb(60 35 20 / .28); pointer-events: none; }
+.fetch-layer { position: absolute; left: 0; right: 0; bottom: 0; height: 48%; z-index: 3; touch-action: manipulation; cursor: crosshair; }
+
+/* ---------- Phase E: the memory game (resources/js/minigames/memory.js), in the arena ---------- */
+.mem-wrap { position: absolute; inset: 0; display: flex; gap: 1rem; padding: 3.2rem 1rem 1rem; align-items: stretch; justify-content: center; }
+.mem-pet { position: relative; flex: 0 0 auto; width: var(--pet, 120px); height: var(--pet, 120px); align-self: flex-end; margin-bottom: 4%; }
+.mem-board { flex: 1 1 0; min-width: 0; min-height: 0; display: grid; place-items: center; }
+.mem-grid { display: grid; justify-content: center; align-content: center; }
+.mem-chip { border-radius: 999px; border: 2px solid var(--color-line); background: rgb(255 250 241 / .92); padding: .2rem .8rem; font-weight: 800; }
+@media (max-aspect-ratio: 21 / 20) {                       /* portrait: the pet above, the cards below */
+  .mem-wrap { flex-direction: column; gap: .5rem; align-items: center; }
+  .mem-pet { align-self: center; margin-bottom: 0; }
+  .mem-board { width: 100%; flex: 1 1 0; }
+}
+.mem-card { width: 100%; aspect-ratio: 1; }
+.mem-card .front { border-color: #fff; box-shadow: inset 0 0 0 3px rgb(255 255 255 / .6), 0 4px 0 var(--color-line); }
+.mem-card .back { background: linear-gradient(#f3ecff, #e4d9fb); border-color: #b3a2ea; box-shadow: 0 4px 0 #cdbcf0; }
+.mem-card .face svg { width: 74%; height: 74%; }
+.mem-card.is-matched .front { box-shadow: inset 0 0 0 3px rgb(255 255 255 / .6), 0 0 0 3px var(--color-leaf); }
+.mem-card:not(.is-open):hover .back { filter: brightness(1.04); }
+@media (prefers-reduced-motion: no-preference) {
+  .mem-card.is-matched { animation: mem-pop .5s ease-out; }
+  .mem-card:not(.is-open):hover { transform: translateY(-3px); transition: transform .15s; }
+}
+@keyframes mem-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.arena { z-index: 50; --floor: 34svh; }
+.arena-back { display: grid; z-index: 8; }
+.arena-title { position: absolute; z-index: 7; top: .9rem; left: 0; right: 0; margin: 0; text-align: center; pointer-events: none; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 3.4vw, 2rem); color: var(--color-lilac-deep); text-shadow: 0 2px 0 rgb(255 255 255 / .7); }
+.arena-menu { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; padding: 4rem 1rem 1rem; }
+.arena-levels { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.6rem, 2vw, 1.4rem); width: min(100%, 52rem); }
+.arena-level { flex: 1 1 9rem; max-width: 15rem; display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 1rem .8rem; border-radius: 1.4rem; cursor: pointer; background: #fffaf1; border: 2px solid var(--color-line-strong); box-shadow: 0 5px 0 var(--color-line-strong); }
+.arena-level:disabled { opacity: .55; cursor: not-allowed; }
+.arena-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: .25rem; width: 5.2rem; }
+.arena-cards i { aspect-ratio: 1; border-radius: .35rem; background: linear-gradient(#f3ecff, #e4d9fb); border: 2px solid #b3a2ea; }
+.arena-level-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--color-ink); }
+.arena-level-pairs { font-size: .8rem; font-weight: 800; color: var(--color-muted); }
+.arena-note { margin: 0; padding: .3rem .9rem; border-radius: 999px; background: rgb(255 250 241 / .9); font-weight: 700; font-size: .85rem; color: var(--color-muted); text-align: center; }
+.arena-warn { color: var(--color-berry-deep); }
+.arena-menu-pet { position: relative !important; z-index: 2; }
+.arena-result { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; padding: 3.5rem 1rem 1rem; text-align: center; overflow-y: auto; }
+
+/* While the ball game runs on a screen held upright the room gets taller (square): a bigger pet, more floor to throw on */
+.arena.is-playing .arena-title { display: none; }
+
+/* ---------- Final pass: comfortable touch targets (screens with a finger) ---------- */
+@media (pointer: coarse) {
+  .btn { min-height: 2.75rem; }
+  .chip-link { display: inline-flex; align-items: center; min-height: 2.6rem; }
+}
+
+/* A message on the game screen floats over the room and fades away (it never pushes the room down) */
+.flash-float { position: fixed; z-index: 45; top: 4.2rem; left: 50%; translate: -50% 0; max-width: min(92vw, 34rem); padding: .6rem 1.1rem; border-radius: 999px; background: rgb(255 250 241 / .97); border: 2px solid var(--color-line-strong); box-shadow: 0 10px 24px -12px rgb(74 52 38 / .55); text-align: center; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .flash-float { animation: flash-away 5s ease-in forwards; } }
+@keyframes flash-away { 0%, 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+
+/* ---------- Phase G: game cursors (soft SVG hands, pastel like the rest). Only with a fine pointer: touch screens show none.
+   Every use is `cursor: var(--cur-x, <system cursor>)`, so without a fine pointer the plain system cursor stays. ---------- */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --cur-arrow: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path fill='%23fffaf1' stroke='%234a3426' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M6 3.5 L6 25 L11.2 20.2 L14.6 27.6 L18 26 L14.6 18.8 L21.6 18.8 Z'/></svg>") 6 3, default;
+    --cur-hand: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='%23fffaf1' stroke='%234a3426' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><rect x='9' y='7' width='4.2' height='13' rx='2.1'/><rect x='13.6' y='4' width='4.2' height='15' rx='2.1'/><rect x='18.2' y='5' width='4.2' height='14' rx='2.1'/><rect x='22.8' y='8' width='4' height='11' rx='2'/><rect x='3.6' y='15' width='4.2' height='10' rx='2.1' transform='rotate(-28 5.7 20)'/><rect x='8.5' y='15' width='18.3' height='13' rx='6.2'/></g></svg>") 14 4, grab;
+    --cur-caress: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='%23fffaf1' stroke='%234a3426' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' transform='translate(-1 3) rotate(-12 16 20) scale(.9)'><rect x='9' y='7' width='4.2' height='13' rx='2.1'/><rect x='13.6' y='4' width='4.2' height='15' rx='2.1'/><rect x='18.2' y='5' width='4.2' height='14' rx='2.1'/><rect x='22.8' y='8' width='4' height='11' rx='2'/><rect x='3.6' y='15' width='4.2' height='10' rx='2.1' transform='rotate(-28 5.7 20)'/><rect x='8.5' y='15' width='18.3' height='13' rx='6.2'/></g><path fill='%23f08a8a' stroke='%234a3426' stroke-width='1.4' stroke-linejoin='round' d='M29 5 C29 2.8 25.7 2.4 25.7 4.8 C25.7 2.4 22.4 2.8 22.4 5 C22.4 7 25.7 9 25.7 9 C25.7 9 29 7 29 5 Z'/></svg>") 14 18, grabbing;
+    --cur-point: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='%23fffaf1' stroke='%234a3426' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><rect x='11' y='3' width='4.6' height='15' rx='2.3'/><rect x='15.4' y='13' width='4' height='7' rx='2'/><rect x='19.2' y='14' width='4' height='7' rx='2'/><rect x='7.5' y='14.5' width='4' height='8' rx='2' transform='rotate(-22 9.5 18.5)'/><rect x='9' y='14' width='16' height='13' rx='6'/></g></svg>") 13 3, pointer;
+    --cur-grab: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='%23fffaf1' stroke='%234a3426' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><rect x='7' y='9' width='4.4' height='9' rx='2.2'/><rect x='11.6' y='7' width='4.4' height='11' rx='2.2'/><rect x='16.2' y='7.5' width='4.4' height='10' rx='2.2'/><rect x='20.8' y='10' width='4' height='8' rx='2'/><rect x='6' y='14' width='20' height='13' rx='6.5'/></g></svg>") 16 16, grab;
+    --cur-grabbing: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='%23fffaf1' stroke='%234a3426' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><rect x='6.5' y='12' width='19' height='14' rx='6.5'/><path d='M11.5 12.5v4M16 12v4.5M20.5 12.5v4' fill='none'/><rect x='3.5' y='15' width='5' height='7' rx='2.5'/></g></svg>") 16 16, grabbing;
+    --cur-aim: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='none' stroke='%234a3426' stroke-width='2' stroke-linecap='round'><circle cx='16' cy='16' r='9' fill='%23fffaf1' fill-opacity='.55'/><circle cx='16' cy='16' r='2.2' fill='%23f08a8a' stroke-width='1.4'/><path d='M16 3v4M16 25v4M3 16h4M25 16h4'/></g></svg>") 16 16, crosshair;
+  }
+}
+/* Where each cursor applies:
+   arrow = anywhere in the game, point = anything that can be pressed, hand = the pet can be touched, caress = a hand is stroking it,
+   grab / grabbing = the ball, aim = the floor where the ball can be thrown. A brush replaces the cursor while grooming (groom.js). */
+body { cursor: var(--cur-arrow, auto); }
+a, button, [role="button"], summary, label[for], select, .btn, .chip-link, .room-zone, .creature, .thumb, .scene-btn, .scene-back, .scene-arrow, .arena-level, .picker-close, .groom-exit, .kitchen-exit {
+  cursor: var(--cur-point, pointer);
+}
+.btn:disabled, button:disabled { cursor: not-allowed; }
+.room-pet .pet-svg .body, .room-pet .pet-svg .belly, .room-pet .pet-svg .pet-head-back, .room-pet .pet-svg .pet-head-front, .room-pet .pet-svg .pet-tail, .room-pet .pet-svg .pet-foot { cursor: var(--cur-hand, grab); }
+.room-frame.is-caressing, .room-frame.is-caressing .pet-svg *, .room-frame.is-caressing .room-zone { cursor: var(--cur-caress, grabbing) !important; }
+.play-ball { cursor: var(--cur-grab, grab); }
+.play-ball.is-held, .play-ball.is-held * { cursor: var(--cur-grabbing, grabbing); }
+.fetch-layer { cursor: var(--cur-aim, crosshair); }
+.dream[data-kind="nightmare"] .dream-bubble { cursor: var(--cur-point, pointer); }
+
+/* ---------- Phase G: a game is not a document (no accidental text selection while playing) ----------
+   Fields, selects and anything marked .selectable keep the normal selection; the keyboard and screen readers are untouched. */
+.game-screen, .scene, .arena, .place-body, .btn, button, [role="button"], .chip-link {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+input, textarea, select, [contenteditable], .selectable, .game-screen input, .scene input, .arena input { -webkit-user-select: text; user-select: text; }
+img, svg { -webkit-user-drag: none; user-drag: none; }
+.room-frame { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Phase G: Back, Cancel, Close (one look, one place) ----------
+   A dark pill with an icon AND a word, top-left of whatever is on screen (adoption, memory game, grooming, ball game);
+   dark on cream, because leaving must be easy to find but never look like the pastel "do it" buttons. */
+.scene-back, .groom-exit, .kitchen-exit, .place-home {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  width: auto; height: auto; min-width: 2.75rem; min-height: 2.75rem; padding: .45rem 1.05rem .45rem .8rem;
+  border: 2px solid #fffaf1; border-radius: 999px; background: var(--color-ink); color: #fffaf1;
+  font: 800 .95rem/1 var(--font-body, inherit); letter-spacing: .01em; box-shadow: 0 6px 16px -6px rgb(74 52 38 / .7);
+  transition: transform .12s, filter .15s;
+}
+.scene-back svg, .groom-exit svg, .kitchen-exit svg, .place-home svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.scene-back:hover, .groom-exit:hover, .kitchen-exit:hover, .place-home:hover { filter: brightness(1.25); }
+.scene-back:active, .groom-exit:active, .kitchen-exit:active, .place-home:active { transform: translateY(1px); }
+.scene[data-step="name"] .scene-back { display: inline-flex; }
+.groom-exit { left: max(.75rem, 2%); top: .75rem; translate: none; }
+.arena-back { display: inline-flex; }
+/* The list of choices: a plain "Fermer" first (nothing is used), a hairline apart from the choices that do something */
+.picker-close { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.4rem; padding: .35rem .8rem; border: 2px dashed var(--color-line-strong); border-radius: .9rem; background: transparent; color: var(--color-ink); font-weight: 800; font-size: .85rem; }
+
+/* ---------- Phase G: bigger controls on a big screen ----------
+   The dock, the needs bar, the lists and the top bar grow with the window (height first, since the room is limited by it);
+   tablets get a middle size, phones keep their compact controls (the rules above). --dock is the one number that drives the dock. */
+@media (min-width: 900px) and (min-aspect-ratio: 1 / 1) and (min-height: 560px) {
+  .game-screen { --stats-h: clamp(2.8rem, 4.8vh, 3.4rem); --door-w: calc(var(--stats-h) * .8); }
+  .bond-track { width: 5rem; height: .45rem; }
+  .bond-heart svg { width: 1.2rem; height: 1.2rem; }
+  .bond-tier { font-size: .85rem; }
+  .room-picker { gap: .5rem; padding: .7rem; }
+  .room-picker .btn { min-height: 3rem; padding: .6rem 1.2rem; font-size: 1rem; }
+  .room-picker .btn svg { width: 1.2rem; height: 1.2rem; }
+  .picker-close { min-height: 2.7rem; font-size: .95rem; }
+.scene-back, .groom-exit, .kitchen-exit, .place-home { min-height: 3.2rem; padding-inline: 1.2rem 1.4rem; font-size: 1.05rem; }
+.scene-back svg, .groom-exit svg, .kitchen-exit svg, .place-home svg { width: 1.35rem; height: 1.35rem; }
+}
+
+/* ---------- Phase G: objects answer the pointer ---------- */
+.zone-ping { position: absolute; z-index: 2; width: 2.4rem; height: 2.4rem; margin: -1.2rem 0 0 -1.2rem; border-radius: 50%; pointer-events: none; border: 3px solid rgb(255 250 241 / .95); box-shadow: 0 0 0 2px rgb(240 160 120 / .5); animation: zone-ping .6s ease-out forwards; }
+@keyframes zone-ping { from { transform: scale(.5); opacity: .95; } to { transform: scale(1.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .zone-ping { display: none; } }
+@media (pointer: coarse) { .picker-close { min-height: 2.75rem; } .scene-back, .groom-exit { min-height: 2.9rem; } }
+/* ---------- Phase H: the house (five rooms in the same frame) ----------
+   Each room is a layer (an SVG with data-room-layer, and the zones of its objects). Only the layers of the room named by the
+   frame's data-room are shown. The floor is the same everywhere: the pet code does not know which room it is in. */
+[data-room-layer] { display: none; }
+.room-frame[data-room="bedroom"] [data-room-layer="bedroom"],
+.room-frame[data-room="kitchen"] [data-room-layer="kitchen"],
+.room-frame[data-room="bathroom"] [data-room-layer="bathroom"],
+.room-frame[data-room="playroom"] [data-room-layer="playroom"],
+.room-frame[data-room="garden"] [data-room-layer="garden"] { display: block; }
+.house-fade { position: absolute; inset: 0; z-index: 30; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 60%, #fff6e8, #f6dcc3); }
+
+/* The plan of the house: five small doors at the right end of the needs bar, OUTSIDE the room, so it never hides an object of the decor.
+   The current door is lit (its name is in the chip next to the pet's name). */
+.game-screen { --door-w: clamp(2.2rem, calc(var(--stats-h) * .74), 3.4rem); }
+.house-plan { display: flex; flex: none; align-items: flex-end; gap: .35rem; margin-left: auto; padding-top: .15rem; }
+.house-door-btn { position: relative; display: grid; place-items: center; width: var(--door-w); height: calc(var(--door-w) * 1.15); padding: 0; color: var(--color-ink);
+  border: 2px solid color-mix(in srgb, var(--door) 55%, #7a5033); border-bottom-width: 4px; border-radius: 999px 999px .5rem .5rem;
+  background: color-mix(in srgb, var(--door) 55%, #fffaf1); box-shadow: 0 5px 10px -8px rgb(74 52 38 / .6); transition: transform .12s, background-color .15s, filter .15s; }
+.house-door-btn:hover { filter: brightness(1.06); transform: translateY(-2px); }
+.house-door-btn:active { transform: translateY(1px); }
+.house-door-btn.is-current { background: var(--door); box-shadow: 0 0 0 2px #fffaf1, 0 0 0 4px rgb(74 52 38 / .5); transform: translateY(-2px); cursor: default; }
+.house-plan[data-locked] .house-door-btn:not(.is-current) { opacity: .45; filter: grayscale(.5); }
+.house-door-btn.is-refused { animation: door-refuse .35s; }
+@keyframes door-refuse { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .house-door-btn.is-refused { animation: none; background-color: #f8d6d2; } }   /* (no shake: a short rosy tint) */
+
+/* the swing: each rope turns around its own knot (also when the pet rides it, resources/js/pet/view.js swing) */
+.gar-rope, .gar-seat { transform-box: view-box; }
+.gar-rope-l { transform-origin: 186px 224px; } .gar-rope-r { transform-origin: 256px 222px; }
+/* Ambient life of the new rooms (nothing with reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .kitchen-steam { transform-box: fill-box; animation: steam-rise 4.6s ease-in-out infinite; }
+  .kitchen-steam.steam-b { animation-delay: -2.2s; animation-duration: 5.4s; }
+  .bath-drip { animation: tap-drip 3.4s ease-in infinite; }
+  .gar-flit { transform-box: view-box; animation: flit 14s ease-in-out infinite; }
+  /* the swing at rest: each rope sways around its own knot, the seat follows their ends, level (± 2.5 deg on a rope of 206) */
+  .gar-rope { animation: gar-rope 6.5s ease-in-out infinite; }
+  .gar-seat { animation: gar-seat 6.5s ease-in-out infinite; }
+  .gar-lily { transform-box: fill-box; animation: lily 7s ease-in-out infinite alternate; }
+  /* the fish is animated by resources/js/room/pond.js (inside the water only) */
+  .play-horse-body { transform-box: fill-box; transform-origin: 50% 100%; animation: horse-rock 6s ease-in-out infinite; }
+  .room-frame[data-room="garden"] .room-tree { animation-duration: 9s; }
+}
+@keyframes steam-rise { 0% { transform: translateY(4px); opacity: 0; } 30% { opacity: .85; } 100% { transform: translateY(-16px); opacity: 0; } }
+@keyframes tap-drip { 0%, 55% { transform: translateY(0) scale(.6); opacity: 0; } 62% { opacity: 1; transform: translateY(0) scale(1); } 100% { transform: translateY(26px) scale(.9); opacity: 0; } }
+@keyframes flit { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(60px, -22px); } 45% { transform: translate(-30px, -48px); } 70% { transform: translate(40px, -10px); } }
+@keyframes gar-rope { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes gar-seat { 0%, 100% { transform: translate(9px, -.2px); } 25%, 75% { transform: translate(0, 0); } 50% { transform: translate(-9px, -.2px); } }
+@keyframes lily { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+@keyframes fish { 0% { transform: translateX(0); } 40% { transform: translateX(26px) scaleX(-1); } 100% { transform: translateX(-4px); } }
+@keyframes horse-rock { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+/* ---------- Phase H: the memory game is played in the playroom ---------- */
+.arena.is-embedded { position: absolute; inset: 0; z-index: 40; border-radius: inherit; overflow: hidden; background: transparent; }
+.arena.is-embedded .arena-backdrop { position: absolute; inset: 0; background: rgb(255 246 232 / .35); }
+.arena.is-full { z-index: 50; background: #fdeab4; }
+.arena-backdrop { position: absolute; inset: 0; overflow: hidden; }
+.arena-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block !important; }
+.arena-backdrop::after { content: ""; position: absolute; inset: 0; background: rgb(255 246 232 / .3); }
+/* The tabletop: a soft lilac surface under the cards, like the table of the playroom seen from above */
+.arena-table { position: absolute; inset: 14% 4% 4%; border-radius: 2.4rem; background: linear-gradient(#e6dcfa, #d7c9f5); border: 4px solid #9786d6; box-shadow: 0 10px 0 #b3a2ea, 0 28px 40px -20px rgb(74 52 38 / .55); }
+.arena.is-full .arena-table { inset: 11% 2.5% 2.5%; border-radius: 1.8rem; }
+.arena.is-embedded .arena-title, .arena.is-full .arena-title { color: #6a57b8; }
+.room-frame.is-gaming .room-pet, .room-frame.is-gaming .room-front, .room-frame.is-gaming .room-zones, .room-frame.is-gaming .house-plan { visibility: hidden; }
+.arena.is-embedded .scene-back { left: .8rem; top: .8rem; }
+.arena-area { position: absolute; inset: 15% 5% 6%; }                /* the cards stay on the tabletop */
+.arena.is-full .arena-area { inset: 12% 3.5% 3.5%; }
+.arena .arena-menu { padding-top: 1rem; }
+@media (max-width: 400px) { .game-screen { --door-w: 2.3rem; } .house-plan { gap: .25rem; } }
+
+/* ---------- Phase I: the kitchen as an activity (resources/js/kitchen/kitchen.js) ---------- */
+.kitchen-ui { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.room-frame { --food: clamp(3.6rem, 8.5vw, 5.6rem); --ghost: clamp(4.2rem, 8vw, 5.6rem); }
+.kitchen-ui > .fridge-panel, .kitchen-ui > .prep-panel { pointer-events: auto; }
+/* Drop zones: lit while a food is in hand; green when it is above one */
+.drop-ring { position: absolute; border-radius: 1.2rem; border: 3px dashed #fffaf1; box-shadow: 0 0 0 3px rgb(240 138 138 / .6); background: rgb(255 250 241 / .2); opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s, background-color .15s; }
+.drop-ring.is-on { opacity: 1; }
+.drop-ring.is-hot { background: rgb(168 214 114 / .5); border-style: solid; box-shadow: 0 0 0 4px rgb(95 174 107 / .85); transform: scale(1.06); }
+@media (prefers-reduced-motion: no-preference) { .drop-ring.is-on:not(.is-hot) { animation: ring-pulse 1.3s ease-in-out infinite; } }
+@keyframes ring-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+/* The fridge, opened over the left of the room */
+.fridge-panel { position: absolute; left: 2.5%; top: 3%; width: clamp(14.5rem, 42%, 30rem); display: flex; perspective: 900px; padding: .55rem; border-radius: 1.5rem; background: #bfe6d3; border: 4px solid #98cdb6; box-shadow: 0 10px 0 #98cdb6, 0 26px 36px -18px rgb(60 40 30 / .55); transition: box-shadow .15s, background-color .15s; }
+.fridge-panel.is-short .fridge-shelf { grid-template-columns: repeat(4, 1fr); }      /* lower so that the board stays free (kitchen.js) */
+/* narrowed for the same reason: « Refermer » becomes a round button with its cross, the title keeps its place */
+.fridge-panel.is-narrow .kitchen-exit { width: 2.5rem; min-height: 2.5rem; padding: 0; justify-content: center; border-radius: 50%; }
+.fridge-panel.is-narrow .kitchen-exit span { display: none; }
+.fridge-panel.is-hot { background: #d3f0e1; box-shadow: 0 10px 0 #98cdb6, 0 0 0 5px rgb(95 174 107 / .85); }
+.fridge-door { position: absolute; left: .55rem; top: .55rem; bottom: .55rem; width: 34%; border-radius: 1rem 0 0 1rem; border: 3px solid #98cdb6; background: linear-gradient(#cdeedd, #b2dcc7); transform-origin: 0 50%; transform: rotateY(-100deg); z-index: 2; pointer-events: none; }
+.fridge-door i { position: absolute; right: .5rem; top: 28%; width: .45rem; height: 28%; border-radius: .3rem; background: #8fb8a4; }
+.fridge-inside { flex: 1; min-width: 0; padding: .6rem .7rem .9rem; border-radius: 1rem; background: linear-gradient(#fffef8, #eefaf3); box-shadow: inset 0 0 0 3px #d8efe3, inset 0 10px 20px -10px rgb(120 180 160 / .55); }
+.fridge-title { margin: 0 0 .2rem; font-family: var(--font-display); font-weight: 600; font-size: .95rem; color: #5b9a82; text-align: center; }
+.fridge-shelf { display: grid; grid-template-columns: repeat(2, 1fr); gap: .35rem .5rem; }
+.food-chip { position: relative; display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .35rem .2rem .5rem; border: 0; border-bottom: 6px solid #cfe9df; border-radius: .7rem .7rem .3rem .3rem; background: transparent; color: var(--color-ink); touch-action: none; transition: transform .12s, background-color .15s, opacity .15s; }
+.food-chip:hover:not(.is-out) { background: rgb(168 214 114 / .22); transform: translateY(-2px); }
+.food-chip.is-out { opacity: .42; filter: grayscale(.6); }
+.food-chip.is-lifted { opacity: .3; }
+.food-chip.is-refused { border-bottom-color: var(--color-berry); animation: door-refuse .35s; }   /* a refusal: a small shake and the word of the game, never a ring */
+@media (prefers-reduced-motion: reduce) { .food-chip.is-refused { animation: none; background-color: #f8d6d2; } }
+.food-pic { display: block; line-height: 0; }
+.food-pic .food-svg { width: var(--food); height: var(--food); display: block; filter: drop-shadow(0 3px 2px rgb(74 52 38 / .25)); }
+.food-qty { position: absolute; top: .15rem; right: .25rem; min-width: 1.7rem; padding: 0 .4rem; border-radius: 999px; border: 2px solid var(--color-line-strong); background: #fffaf1; font-weight: 900; font-size: .95rem; line-height: 1.5rem; text-align: center; }
+.food-name { font-weight: 800; font-size: .85rem; }
+.fridge-panel .kitchen-exit, .prep-panel .kitchen-exit { position: absolute; left: auto; right: .9rem; bottom: auto; top: .85rem; translate: none; z-index: 3; min-height: 2.5rem; padding: .3rem .9rem .3rem .65rem; font-size: .9rem; }
+/* The food in hand */
+.food-ghost { position: absolute; left: 0; top: 0; z-index: 12; width: var(--ghost); height: var(--ghost); margin: calc(var(--ghost) / -2) 0 0 calc(var(--ghost) / -2); pointer-events: none; line-height: 0; filter: drop-shadow(0 10px 8px rgb(74 52 38 / .35)); transition: filter .12s; }
+.food-ghost .food-svg { width: 100%; height: 100%; }
+.food-ghost.is-over { filter: drop-shadow(0 0 10px rgb(168 214 114 / .95)) drop-shadow(0 10px 8px rgb(74 52 38 / .3)); }
+.food-ghost.is-dropped { opacity: .85; }
+html.is-carrying-food, html.is-carrying-food * { cursor: var(--cur-grabbing, grabbing) !important; }
+.food-chip, .prep-plate, #kitchen-kibble, .room-zone[data-zone="kibble"] { cursor: var(--cur-grab, grab); }
+/* Preparation: the board */
+.prep-panel { position: absolute; left: 2.5%; top: 3%; width: clamp(14.5rem, 42%, 30rem); padding: .8rem; border-radius: 1.6rem; background: #fff6e8; border: 4px solid #e3b98e; box-shadow: 0 10px 0 #d9a46a, 0 26px 36px -18px rgb(60 40 30 / .55); }
+.prep-stage { position: relative; width: 100%; aspect-ratio: 4 / 3; display: grid; place-items: center; border-radius: 1rem; overflow: hidden; touch-action: none; user-select: none;
+  background: repeating-linear-gradient(90deg, #f1d3ad 0 22px, #ecc8a0 22px 44px); box-shadow: inset 0 0 0 4px #d9a46a; cursor: var(--cur-point, pointer); }
+.prep-stage .food-pic.big .food-svg { width: min(62%, 11rem); height: auto; aspect-ratio: 1; margin: auto; }
+.prep-stage .food-pic.big { position: absolute; inset: 0; display: grid; place-items: center; }
+.cut-lines { position: absolute; inset: 0; pointer-events: none; }
+.cut-lines i { position: absolute; left: 20%; width: 60%; height: 4px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 2px #4a3426; transform-origin: 0 50%; }
+.knife { position: absolute; left: 0; top: 0; width: 3.4rem; margin: -2.8rem 0 0 -1.7rem; pointer-events: none; z-index: 2; line-height: 0; }
+.knife .food-svg { width: 100%; }
+.prep-dots { display: flex; justify-content: center; gap: .5rem; margin-top: .6rem; }
+.prep-dots i { width: .8rem; height: .8rem; border-radius: 50%; background: #e7d3b5; border: 2px solid #c9a679; transition: background-color .2s, transform .2s; }
+.prep-dots i.is-on { background: #8fd09a; border-color: #5fae6b; transform: scale(1.15); }
+.stack-plate { position: absolute; inset: auto 12% 8% 12%; line-height: 0; }
+.stack-plate .food-svg { width: 100%; }
+.stack-layers { position: absolute; inset: 0; }
+.stack-layer { position: absolute; left: 22%; right: 22%; bottom: 12%; line-height: 0; }
+.stack-layer .food-svg { width: 100%; }
+.deco { position: absolute; left: 50%; top: 50%; width: min(62%, 11rem); aspect-ratio: 1; translate: -50% -50%; opacity: 0; line-height: 0; pointer-events: none; }
+.deco.is-on { opacity: 1; }
+.deco .food-svg { width: 100%; height: 100%; }
+.prep-stage.is-done { cursor: default; background: repeating-linear-gradient(90deg, #f6e1c3 0 22px, #f1d6b2 22px 44px); }
+.prep-plate { border: 0; background: transparent; padding: 0; touch-action: none; border-radius: 1rem; }
+.prep-plate .food-svg { width: min(70%, 12rem); height: auto; aspect-ratio: 1; display: block; margin: auto; }
+.prep-plate.is-lifted { opacity: .3; }
+@media (max-width: 520px) and (max-aspect-ratio: 1 / 1) { .fridge-panel, .prep-panel { width: 66%; } .room-frame { --food: 3.2rem; --ghost: 4.2rem; } }
+@media (orientation: landscape) and (max-height: 520px) { .fridge-panel, .prep-panel { width: 52%; top: 2%; padding: .35rem; } .room-frame { --food: 2.6rem; --ghost: 3.4rem; } .food-name { display: none; } .fridge-title { display: none; } .food-qty { font-size: .75rem; min-width: 1.4rem; line-height: 1.2rem; } .fridge-inside { padding: .35rem; } }
+.food-token.food-token-art { width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; border: 0; border-radius: 0; background: none; box-shadow: none; line-height: 0; filter: drop-shadow(0 8px 6px rgb(74 52 38 / .3)); }
+.food-token.food-token-art svg { width: 100%; height: 100%; }
+.room-zone[data-zone="kibble"], .food-chip, .prep-plate { touch-action: none; }
+/* The exit pill has its own row at the top of the panels (it never covers a food) */
+.fridge-inside { padding-top: 3rem; }
+.fridge-title { position: absolute; left: 4.4rem; top: 1.25rem; margin: 0; font-size: 1rem; }
+.prep-panel { padding-top: 3.4rem; }
+@media (orientation: landscape) and (max-height: 520px) { .fridge-inside { padding-top: 2.7rem; } .prep-panel { padding-top: 3rem; } .fridge-title { display: none; } }
+@media (orientation: landscape) and (max-height: 520px) {
+  .fridge-panel .kitchen-exit, .prep-panel .kitchen-exit { min-height: 2.1rem; padding: .15rem .65rem .15rem .5rem; font-size: .78rem; top: .4rem; right: .5rem; }
+  .fridge-panel .kitchen-exit svg, .prep-panel .kitchen-exit svg { width: 1rem; height: 1rem; }
+  .fridge-inside { padding-top: 2.6rem; } .prep-panel { padding-top: 2.8rem; }
+}
+/* Touch screens: the doors of the plan are at least 2.6rem wide; on the smallest phones the foods lose their names (the pictures and the quantities stay) */
+@media (pointer: coarse) { .game-screen { --door-w: max(2.6rem, var(--door-w-base, 2.6rem)); } }
+@media (max-width: 400px) and (max-aspect-ratio: 1 / 1) { .room-frame { --food: 2.9rem; } .food-name { display: none; } .fridge-title { display: none; } .fridge-inside { padding-top: 3.5rem; } .prep-panel { padding-top: 3.6rem; } }
+/* Small phones held upright: the fridge is a strip along the top of the room (the pet and the bowl stay in sight), the board is narrower */
+@media (max-width: 520px) and (max-aspect-ratio: 1 / 1) {
+  .fridge-panel { left: 2%; right: 2%; width: auto; top: 2.5%; padding: .3rem; }
+  .fridge-door { display: none; }
+  .fridge-inside { padding: .25rem .3rem .3rem; padding-right: 3.4rem; }
+  .fridge-title, .food-name { display: none; }
+  .fridge-shelf { grid-template-columns: repeat(4, 1fr); gap: .15rem; }
+  .food-chip { padding: .35rem .1rem .2rem; border-bottom-width: 4px; }
+  .food-pic .food-svg { width: 2.9rem; height: 2.9rem; }
+  .food-qty { top: -.05rem; right: -.1rem; min-width: 1.4rem; padding: 0 .3rem; font-size: .78rem; line-height: 1.15rem; }
+  .fridge-panel .kitchen-exit { top: 50%; right: .45rem; translate: 0 -50%; width: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; border-radius: 50%; }
+  .fridge-panel .kitchen-exit span { display: none; }
+  .prep-panel { width: 58%; padding: 3rem .5rem .5rem; }
+}
+
+/* ---------- Phase J: brushing tools, progress, bathroom activities (resources/js/bathroom/) ---------- */
+.groom-brush .care-svg, .groom-brush svg { width: 100%; height: 100%; }
+.groom-progress { position: absolute; z-index: 7; left: max(.75rem, 2%); top: calc(.75rem + 3.3rem); width: 7.2rem; height: .55rem; border-radius: 999px; background: rgb(255 250 241 / .85); border: 2px solid #fffaf1; box-shadow: 0 4px 8px -4px rgb(74 52 38 / .5); overflow: hidden; }
+.groom-progress i { display: block; width: 0; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #8fd3f4, #8fd09a); transition: width .2s; }
+@media (orientation: landscape) and (max-height: 520px) { .groom-progress { top: calc(.75rem + 2.7rem); width: 5rem; } }
+
+/* ----- bathroom panels (shelf, medicine cabinet) ----- */
+.bathroom-ui, .bath-ui { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.bathroom-ui[hidden], .bath-ui[hidden], .care-panel[hidden], .bath-temp[hidden] { display: none !important; }
+.bathroom-ui > .care-panel { pointer-events: auto; }
+.care-panel { position: absolute; left: 2.5%; top: 3%; width: clamp(15rem, 48%, 34rem); padding: 3.7rem .8rem .9rem; border-radius: 1.5rem; background: #fff6e8; border: 4px solid #e3b98e; box-shadow: 0 10px 0 #d9a46a, 0 26px 36px -18px rgb(60 40 30 / .55); }
+.cabinet-panel { background: #f6fbf8; border-color: #bfe6d3; box-shadow: 0 10px 0 #98cdb6, 0 26px 36px -18px rgb(60 40 30 / .55); }
+.care-title { position: absolute; left: 1.2rem; top: 1.05rem; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1rem; color: #a9724a; }
+.cabinet-panel .care-title { color: #5b9a82; }
+.care-row { display: grid; gap: .3rem .5rem; margin-bottom: .5rem; }
+.care-row.tools { grid-template-columns: repeat(4, 1fr); }
+.care-row.products, .care-row.cures { grid-template-columns: repeat(2, 1fr); }
+.care-row.cures { grid-template-columns: repeat(3, 1fr); }
+.tool-chip, .product-chip, .cure-chip { position: relative; display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .35rem .2rem .45rem; border: 0; border-bottom: 5px solid #e8d3b2; border-radius: .7rem .7rem .3rem .3rem; background: transparent; color: var(--color-ink); touch-action: none; cursor: var(--cur-grab, grab); transition: transform .12s, background-color .15s, opacity .15s; }
+.cure-chip { border-bottom-color: #cfe9df; }
+.tool-chip:hover:not(.is-out), .cure-chip:hover:not(.is-out) { background: rgb(168 214 114 / .22); transform: translateY(-2px); }
+.product-chip { cursor: var(--cur-point, pointer); flex-direction: row; gap: .3rem; padding: .25rem .5rem; border: 2px solid #e8d3b2; border-radius: 999px; }
+.product-chip.is-on { background: rgb(143 208 244 / .35); border-color: #6db3dc; }
+.tool-chip.is-out, .product-chip.is-out, .cure-chip.is-out { opacity: .42; filter: grayscale(.6); }
+.tool-chip.is-lifted, .cure-chip.is-lifted { opacity: .3; }
+.care-pic { display: block; line-height: 0; }
+.care-pic .care-svg { width: var(--food); height: var(--food); display: block; filter: drop-shadow(0 3px 2px rgb(74 52 38 / .25)); }
+.product-chip .care-pic .care-svg { width: 1.9rem; height: 1.9rem; }
+.care-name { font-weight: 800; font-size: .8rem; line-height: 1.1; text-align: center; }
+.care-hint { font-size: .72rem; font-weight: 700; color: #6b8a7a; text-align: center; line-height: 1.1; }
+.care-qty { font-weight: 900; font-size: .85rem; }
+.care-note { margin: .2rem 0 0; font-size: .82rem; font-weight: 700; color: #6b8a7a; text-align: center; }
+.care-panel .kitchen-exit { position: absolute; right: .9rem; top: .85rem; bottom: auto; left: auto; translate: none; min-height: 2.5rem; padding: .3rem .9rem .3rem .65rem; font-size: .9rem; }
+.care-ghost { width: var(--ghost); height: var(--ghost); }
+.care-ghost .care-svg { width: 100%; height: 100%; }
+.drop-ring[data-ring="pet"] { border-radius: 1.6rem; }
+@media (max-width: 520px) and (max-aspect-ratio: 1 / 1) {
+  .care-panel { left: 2%; right: 2%; width: auto; top: 2.5%; padding: .4rem .4rem .5rem; }
+  .care-title { display: none; }
+  .care-row { margin-bottom: .2rem; }
+  .care-panel .kitchen-exit { top: .35rem; right: .35rem; width: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; border-radius: 50%; }
+  .care-panel .kitchen-exit span { display: none; }
+  .care-row.tools { padding-right: 3.2rem; }
+  .care-pic .care-svg { width: 2.3rem; height: 2.3rem; }
+  .care-name { font-size: .68rem; }
+  .care-hint { font-size: .62rem; }
+  .care-row.products .care-name { display: none; }
+  .care-note { display: none; }
+  .care-row.cures { padding-right: 3.2rem; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .care-panel { width: 62%; top: 2%; padding: 2.8rem .4rem .4rem; }
+  .care-title, .care-hint, .care-note { display: none; }
+  .care-pic .care-svg { width: 2.3rem; height: 2.3rem; }
+  .care-name { font-size: .65rem; }
+  .care-panel .kitchen-exit { min-height: 2.1rem; padding: .15rem .65rem .15rem .5rem; font-size: .78rem; top: .4rem; right: .5rem; }
+}
+/* ----- the bath ----- */
+.bath-exit { position: absolute; left: max(.75rem, 2%); top: .75rem; right: auto; bottom: auto; pointer-events: auto; z-index: 7; }
+.bath-steps { position: absolute; left: 50%; top: .75rem; translate: -50% 0; display: flex; gap: .4rem; margin: 0; padding: .3rem .6rem; list-style: none; border-radius: 999px; background: rgb(255 250 241 / .94); border: 2px solid var(--color-line); counter-reset: st; }
+.bath-steps li { counter-increment: st; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; border: 2px solid #e3b98e; background: #fff6e8; font-weight: 900; font-size: .8rem; }
+.bath-steps li i::before { content: counter(st); font-style: normal; }
+.bath-steps li.is-now { background: var(--color-coral); border-color: var(--color-coral-deep); transform: scale(1.12); }
+.bath-steps li.is-done { background: #8fd09a; border-color: #5fae6b; }
+.bath-caption { position: absolute; left: 50%; top: 3.6rem; translate: -50% 0; margin: 0; max-width: 88%; padding: .3rem .9rem; border-radius: 999px; background: rgb(255 250 241 / .94); border: 2px solid var(--color-line); font-weight: 800; font-size: .9rem; text-align: center; }
+.bath-caption:empty { display: none; }
+.bath-drop { border-radius: 50%; }
+.bath-token { position: absolute; z-index: 3; padding: 0; border: 0; background: none; line-height: 0; touch-action: none; pointer-events: auto; cursor: var(--cur-grab, grab); filter: drop-shadow(0 6px 5px rgb(74 52 38 / .3)); }
+.bath-token .care-svg { width: 100%; height: 100%; }
+.bath-token.is-held { z-index: 9; cursor: var(--cur-grabbing, grabbing); }
+.bath-qty { position: absolute; right: -.3rem; top: -.3rem; padding: 0 .35rem; border-radius: 999px; border: 2px solid var(--color-line-strong); background: #fffaf1; font-weight: 900; font-size: .8rem; line-height: 1.2rem; }
+.bath-temp { position: absolute; z-index: 4; translate: -50% 0; display: flex; align-items: center; gap: .6rem; padding: .45rem .7rem; border-radius: 1rem; background: rgb(255 250 241 / .95); border: 2px solid var(--color-line); pointer-events: auto; }
+.bath-temp-track { position: relative; width: clamp(8rem, 28vw, 13rem); height: 1.1rem; border-radius: 999px; background: linear-gradient(90deg, #6ec6ff, #bfe6d3 40%, #ffe27a 60%, #f08a8a); border: 2px solid #4a3426; touch-action: none; }
+.is-ash .bath-temp-track { background: linear-gradient(90deg, #cdbfa8, #f1d3ad 40%, #ffae72 65%, #e8665d); }
+.bath-temp-ok { position: absolute; top: -.35rem; bottom: -.35rem; border-radius: 999px; border: 3px solid #5fae6b; background: rgb(95 174 107 / .18); pointer-events: none; }
+.bath-knob { position: absolute; top: 50%; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; padding: 0; border-radius: 50%; border: 3px solid #4a3426; background: #fffaf1; box-shadow: 0 4px 0 #d9c5a6; touch-action: none; cursor: var(--cur-grab, grab); }
+.bath-knob[data-t="cold"] { background: #bfe6f5; } .bath-knob[data-t="hot"] { background: #f9c4c0; } .bath-knob[data-t="ok"] { background: #d3f0e1; }
+.bath-level { width: .7rem; height: 3rem; border-radius: 999px; background: #e7d3b5; border: 2px solid #c9a679; overflow: hidden; display: flex; align-items: flex-end; }
+.bath-level i { display: block; width: 100%; height: 0; background: var(--bath-water, #8fd3f4); }
+.bath-stream { position: absolute; z-index: 2; width: .35rem; margin-left: -.175rem; border-radius: .2rem; background: var(--bath-water, #8fd3f4); opacity: 0; pointer-events: none; }
+.bath-stream.is-on { opacity: .85; }
+@media (prefers-reduced-motion: no-preference) { .bath-stream.is-on { animation: stream 0.5s linear infinite; background-image: repeating-linear-gradient(180deg, rgb(255 255 255 / .6) 0 .4rem, transparent .4rem .8rem); background-size: 100% 1.6rem; } }
+@keyframes stream { to { background-position: 0 1.6rem; } }
+.bath-foam { position: absolute; z-index: 2; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff 0 22%, rgb(255 255 255 / .9) 48%, rgb(214 243 246 / .9)); border: 2px solid #fff; box-shadow: inset -2px -3px 0 rgb(111 214 218 / .45); pointer-events: none; }
+/* the flame: no foam but golden sand that it shakes off, with a glint */
+.is-ash .bath-foam { border-radius: 46% 54% 50% 50%; background: radial-gradient(circle at 36% 32%, #fff6d4 0 18%, #f9d27a 52%, #e8a944); border-color: #fff0bf; box-shadow: 0 0 6px 1px rgb(255 214 110 / .7); }
+.is-ash .bath-foam:nth-child(3n)::after { content: ""; position: absolute; right: -18%; top: -22%; width: 46%; height: 46%; background: #fffbe6; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+@media (prefers-reduced-motion: no-preference) { .is-ash .bath-foam:nth-child(3n)::after { animation: bath-twinkle 1.6s ease-in-out infinite; } }
+
+/* The tub (bathroom-back / bathroom-front .blade.php): turquoise water, or warm golden sand for the flame. The front of the tub is drawn
+   over the pet only while it sits in the tub (.is-in-tub, bath.js). */
+#bath-water, .bath-water-fill { fill: url(#bath-water-grad); }
+.bath-water-front .bath-water-fill { opacity: .72; }
+.is-ash #bath-water, .is-ash .bath-water-fill { fill: url(#bath-sand-grad); opacity: 1; }
+.bath-sparks, .bath-grains { display: none; }
+.is-ash .bath-sparks, .is-ash .bath-grains { display: inline; }
+.bath-sparks { fill: #fffbe6; }
+.is-ash .bath-shine { display: none; }
+.is-ash #bath-water-top { stroke: #fff3c4; }
+.room-tub-front { z-index: 1; pointer-events: none; visibility: hidden; }
+.room-frame.is-in-tub .room-tub-front { visibility: visible; }
+.bath-ripples { transform-box: view-box; }
+.bath-ring { transform-box: fill-box; transform-origin: 50% 0; }
+.bath-ring-1, .bath-ring-2 { opacity: 0; }
+.is-ash .bath-ripples { stroke: #fff3c4; }
+@media (prefers-reduced-motion: no-preference) {
+  .bath-shine { animation: bath-shine 5s ease-in-out infinite alternate; }
+  .room-frame.is-in-tub .bath-ring-1 { animation: bath-ring 3.2s ease-out infinite; }
+  .room-frame.is-in-tub .bath-ring-2 { animation: bath-ring 3.2s ease-out 1.6s infinite; }
+  .is-ash .bath-ring-1, .is-ash .bath-ring-2 { animation: none !important; }
+  .bath-sparks use { transform-box: fill-box; transform-origin: center; animation: bath-twinkle 2.2s ease-in-out infinite; }
+  .bath-sparks use:nth-child(2n) { animation-delay: .7s; } .bath-sparks use:nth-child(3n) { animation-delay: 1.4s; }
+}
+@keyframes bath-shine { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
+@keyframes bath-ring { from { transform: scale(1, 1); opacity: .7; } to { transform: scale(1.45, 1.6); opacity: 0; } }
+@keyframes bath-twinkle { 0%, 100% { opacity: .25; transform: scale(.55); } 50% { opacity: 1; transform: scale(1); } }
+.room-frame.is-bath .room-zones { visibility: hidden; }              /* no ring nor label of the tub over the bath itself */
+.room-frame.is-bath #bath-tub, .room-frame.is-in-tub #bath-tub { filter: none !important; animation: none !important; }   /* nor its glow of a need: the tub is in use */
+.room-frame.is-bathing #bath-duck { display: none; }                /* the duck rests on the rim, it leaves while the tub is used */
+.room-frame.is-bathing .room-pet .pet-svg .body { cursor: var(--cur-grab, grab); }
+.room-pet.is-carried .pet-svg { filter: drop-shadow(0 14px 8px rgb(74 52 38 / .35)); }
+.house-door-btn[data-need]::after { content: ""; position: absolute; right: -.2rem; top: -.2rem; width: .8rem; height: .8rem; border-radius: 50%; background: #e8665d; border: 2px solid #fffaf1; }
+@media (max-width: 520px) and (max-aspect-ratio: 1 / 1) { .bath-steps li { width: 1.45rem; height: 1.45rem; font-size: .7rem; } .bath-steps { gap: .25rem; padding: .25rem .4rem; } .bath-caption { font-size: .78rem; top: 3.2rem; } .bath-temp-track { width: 7rem; } }
+
+/* Small phones held upright: the bath's exit is a round button, the steps go to the right so that nothing overlaps */
+@media (max-width: 520px) and (max-aspect-ratio: 1 / 1) {
+  .bath-exit { width: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; border-radius: 50%; }
+  .bath-exit span { display: none; }
+  .bath-steps { left: auto; right: .5rem; translate: none; top: .7rem; }
+  .bath-caption { top: 3.7rem; max-width: 92%; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .bath-exit { width: 2.1rem; min-height: 2.1rem; padding: 0; justify-content: center; border-radius: 50%; top: .4rem; }
+  .bath-exit span { display: none; }
+  .bath-steps { top: .4rem; left: auto; right: .4rem; translate: none; } .bath-caption { top: 2.7rem; font-size: .75rem; padding: .15rem .6rem; }
+  .bath-steps li { width: 1.4rem; height: 1.4rem; font-size: .68rem; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .shelf-panel .care-row.products .care-name { display: none; }
+  .shelf-panel .product-chip { padding: .15rem .4rem; }
+  .shelf-panel .product-chip .care-svg { width: 1.5rem; height: 1.5rem; }
+  .care-pic .care-svg { width: 2rem; height: 2rem; }
+  .tool-chip, .cure-chip { padding: .2rem .1rem .25rem; }
+  .care-row { margin-bottom: .25rem; }
+}
+
+/* ---------- Phase K: coherence ---------- */
+/* "Changer de compagnon" only makes sense once a companion is chosen (the name step), never while choosing */
+.scene:not([data-step="name"]) .scene-back:not(.arena-back) { display: none; }
+/* The doors: the leaf turns on its hinge (resources/js/house/doors.js); the pointer says which doors can be used */
+.house-door .door-leaf, .hinged { transform-box: view-box; }
+/* While an ACTIVITY runs (bath, brushing, ball) the list of the rooms is dimmed: it does nothing now. A panel (fridge, shelf, cabinet) closes by itself when the room changes. */
+.game-screen:has(.bath-ui:not([hidden]), .groom-layer, .fetch-layer) .house-plan { opacity: .45; filter: grayscale(.5); pointer-events: none; }
+/* The cabinet panel opens to the right of the cabinet, so its door can be seen turning on the wall (phones keep their strip) */
+.cabinet-panel { left: auto; right: 2.5%; }
+@media (orientation: landscape) and (max-height: 520px) { .cabinet-panel { left: 2.5%; right: auto; } }
+@media (max-width: 520px) and (max-aspect-ratio: 1 / 1) { .cabinet-panel { left: 2%; right: 2%; } }
+
+/* ---------- Tooltips (resources/js/ui/tips.js) ---------- */
+.tip { position: fixed; z-index: 60; max-width: min(15rem, calc(100vw - 16px)); width: max-content; padding: .4rem .7rem; border-radius: .75rem; background: rgb(74 52 38 / .94); color: #fff7ea; font-size: .78rem; font-weight: 700; line-height: 1.25; pointer-events: none; box-shadow: 0 8px 18px -8px rgb(74 52 38 / .7); opacity: 0; transform: translateY(3px); transition: opacity .16s ease, transform .16s ease; }
+.tip.is-on { opacity: 1; transform: none; }
+.tip.is-hint { background: var(--color-cream, #fff7ea); color: var(--color-ink, #4a3426); border: 2px solid var(--color-line-strong, #d9c3a5); }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; transform: none; } }
+
+/* ---------- Messages: one column, never overlapping (resources/js/shared/ui.js) ---------- */
+.toast-stack { position: fixed; left: 50%; bottom: 6rem; z-index: 50; translate: -50% 0; display: flex; flex-direction: column; gap: .5rem; align-items: center; width: max-content; max-width: min(92vw, 34rem); pointer-events: none; }
+@media (min-width: 1024px) { .toast-stack { bottom: 2rem; } }
+.toast { display: flex; align-items: center; gap: .5rem; padding: .65rem 1.1rem; font-weight: 700; font-size: .92rem; max-width: 100%; }
+@media (max-width: 520px) { .toast { font-size: .82rem; padding: .5rem .85rem; } }
+/* A phone on its side: the column of messages stays on the left, clear of the dock on the right */
+@media (max-height: 430px) and (orientation: landscape) { .toast-stack { left: 1rem; translate: none; align-items: flex-start; max-width: calc(100vw - 8rem); bottom: 1rem; } }
+@media (max-width: 1023px) { .toast-stack { gap: .35rem; bottom: 5.2rem; } .toast { padding: .4rem .85rem; font-size: .85rem; } }
+
+/* ---------- Wishes of an awake pet (resources/js/pet/bubbles/wishes.js): a smaller picture bubble, quick to come and go ---------- */
+.dream.wish .dream-dot:nth-child(1) { left: 60%; top: 4%; }
+.dream.wish .dream-dot:nth-child(2) { left: 65%; top: -4%; }
+.dream.wish .dream-dot:nth-child(3) { left: 70%; top: -14%; }
+.dream.wish .dream-bubble { left: 68%; top: -58%; width: 40%; min-width: 4.2rem; max-width: 7rem; }
+.dream[data-wish="food"] .dream-bubble { background: radial-gradient(circle at 35% 30%, #fff, #fff1dc 72%); border-color: #f2c48f; }
+.dream[data-wish="food"] .dream-dot { border-color: #f2c48f; }
+@media (prefers-reduced-motion: no-preference) {
+  .dream.wish .dream-dot { animation-duration: .3s; }
+  .dream.wish .dream-dot:nth-child(2) { animation-delay: .15s; } .dream.wish .dream-dot:nth-child(3) { animation-delay: .3s; }
+  .dream.wish .dream-bubble { animation: dream-pop .5s cubic-bezier(.3, 1.5, .5, 1) .45s forwards, dream-bob 3s ease-in-out 1s infinite; }
+  .dream.wish.is-leaving .dream-bubble { animation: none; }
+}
+/* Short poses of the idle pet: a yawn, dozing off (the face of the sleep) */
+.pet-svg[data-pose="yawn"] .face-yawn,
+.pet-svg[data-pose="doze"] .face-sleep { display: inline !important; }
+
+/* Dream bubbles: compact and close to the head (they used to float far above, at the end of a long trail of dots, and could
+   reach the chips of the room on small screens). The bubble is anchored by its BOTTOM just above and to the right of the head,
+   whatever its size; two dots, from the top of the head to the bubble, point at the pet. On a short screen (a phone on its
+   side) there is no room above: the bubble goes beside the head. */
+.dream:not(.wish) .dream-dot:nth-child(1) { left: 74%; top: 22%; width: 4.5%; min-width: 6px; }
+.dream:not(.wish) .dream-dot:nth-child(2) { left: 78%; top: 11%; width: 6.5%; min-width: 9px; }
+.dream:not(.wish) .dream-dot:nth-child(3) { display: none; }
+.dream:not(.wish) .dream-bubble { left: 74%; top: auto; bottom: 92%; width: 46%; min-width: 5.2rem; max-width: 8rem; }
+@media (max-height: 430px) {
+  .dream:not(.wish) .dream-dot:nth-child(1) { left: 80%; top: 30%; }
+  .dream:not(.wish) .dream-dot:nth-child(2) { left: 87%; top: 24%; }
+  .dream:not(.wish) .dream-bubble { left: 94%; bottom: 42%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dream:not(.wish) .dream-dot:nth-child(2) { animation-delay: .35s; }
+  .dream:not(.wish) .dream-bubble { animation-delay: .8s, 1.6s; }
+  .dream[data-kind="nightmare"] .dream-bubble { animation-delay: .8s, 1.6s; }
+}
+
+/* =====================================================================================================================
+   Game screen: "la maison vivante" (pages/game.blade.php). Validated from the preview, see docs/conception/audit-qualite.md (5b).
+   ONE grid built around the room: the interface lives in its own cells (top bar, needs), never over the pet or the floor.
+   The room is the biggest 4:3 that fits; the board is centred. 8 px rhythm, pills of 44 px, one cream surface, one shadow.
+   ===================================================================================================================== */
+.house-body { overflow: hidden; background: #fbefdf; }
+.house-scene {
+  --cream: #fffaf1; --glass: rgb(255 250 241 / .94); --ink-soft: #7a5a44; --hud-shadow: 0 8px 20px -12px rgb(74 52 38 / .55);
+  --top: 48px; --gap: 12px; --needs-w: 64px;
+  position: fixed; inset: 0; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: grid; place-items: center; container-type: size;
+  background: radial-gradient(120% 90% at 50% 45%, #fdf1e2, #f1dcc2);
+}
+.house-board {
+  --room-h: min(100cqh - var(--top) - var(--gap), (100cqw - 2 * (var(--needs-w) + var(--gap))) * .75);
+  --room-w: calc(var(--room-h) * 4 / 3);
+  display: grid;
+  grid-template-columns: var(--needs-w) var(--room-w) var(--needs-w);
+  grid-template-rows: var(--top) var(--room-h);
+  grid-template-areas: ". top ." "needs room .";
+  gap: var(--gap);
+}
+.hud-top { grid-area: top; position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.hud-needs { grid-area: needs; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.room-cell { grid-area: room; position: relative; min-width: 0; min-height: 0; }
+.room-cell .room-frame { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 22px; }
+.house-board .room-pet { width: 28%; }
+
+/* ---- top bar ---- */
+.hud-who, .hud-room, .hud-coins, .hud-menu { height: 44px; border: 0; border-radius: 999px; background: var(--glass); box-shadow: var(--hud-shadow); color: var(--color-ink); }
+.hud-who { position: relative; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 6px; font-weight: 800; flex: none; cursor: pointer; }
+.hud-who-mood { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff1d6; }
+.hud-who-mood svg { width: 18px !important; height: 18px !important; }
+.hud-who-mood span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }      /* the word is in the card */
+.hud-who-name { font-family: var(--font-display, Fredoka, sans-serif); font-weight: 600; font-size: 1.05rem; max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-who.has-alert::after { content: ""; position: absolute; left: 30px; top: 4px; width: 11px; height: 11px; border-radius: 50%; background: #e8665d; box-shadow: 0 0 0 2px #fff; }
+.hud-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hud-place { position: relative; }
+.hud-room { display: flex; align-items: center; gap: 8px; padding: 0 12px 0 6px; font-weight: 800; color: var(--ink-soft); cursor: pointer; }
+.hud-room-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--room-c, #b7a4ea); color: #fff; }
+.hud-room-icon svg, .hud-room-chev { width: 18px; height: 18px; }
+.hud-room-chev { transition: rotate .2s; }
+.hud-room[aria-expanded="true"] .hud-room-chev { rotate: 180deg; }
+.hud-coins { display: flex; align-items: center; gap: 6px; padding: 0 14px; font-weight: 900; color: #b9822c; }
+.hud-menu { display: grid; place-items: center; width: 44px; padding: 0; flex: none; cursor: pointer; }
+.hud-menu svg { width: 20px; height: 20px; }
+
+/* popovers: the room list, the site menu, the card of the name (one at a time; outside touch or Escape closes them) */
+.room-menu, .site-menu, .who-card { position: absolute; z-index: 40; top: calc(100% + 8px); padding: 6px; border-radius: 18px; background: var(--cream); box-shadow: 0 18px 36px -16px rgb(74 52 38 / .6); }
+.room-menu[hidden], .site-menu[hidden], .who-card[hidden] { display: none; }
+.room-menu { right: 0; width: 210px; display: grid; gap: 2px; }
+.room-menu .house-door-btn { display: flex; align-items: center; gap: 10px; width: 100%; height: auto; min-height: 44px; padding: 0 10px 0 6px; border: 0; border-radius: 12px; background: transparent; font-weight: 800; text-align: left; color: var(--color-ink); transform: none; box-shadow: none; filter: none; cursor: pointer; }
+.room-menu .house-door-btn:hover { filter: none; transform: none; }   /* (the hover of a panel is the pastille: resources/js/ui/selection.js) */
+.room-menu-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: color-mix(in srgb, var(--c) 35%, #fff); flex: none; }
+.room-menu-icon svg { width: 18px; height: 18px; }
+.room-menu-name { flex: 1; }
+.room-menu-check { width: 18px; height: 18px; opacity: 0; color: #c2704b; }
+.room-menu .house-door-btn.is-current { background: color-mix(in srgb, var(--c) 22%, #fff); box-shadow: none; }
+.room-menu .house-door-btn.is-current .room-menu-check { opacity: 1; }
+.room-menu .house-door-btn[data-need] .room-menu-icon, .room-menu .house-door-btn.is-calling .room-menu-icon { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #e8665d; }
+.room-menu .house-door-btn[data-need]::after { display: none; }
+.house-plan[data-locked] .house-door-btn:not(.is-current) { opacity: .45; }
+.site-menu { right: 0; width: 248px; display: grid; gap: 2px; }
+.site-menu a, .site-menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: transparent; font-weight: 800; color: var(--color-ink); text-decoration: none; cursor: pointer; font-size: .95rem; }
+.site-menu svg { width: 18px; height: 18px; color: var(--ink-soft); }
+.site-menu form { margin: 0; border-top: 2px dashed #eadccb; padding-top: 2px; }
+.who-card { left: 0; width: 270px; max-width: calc(100vw - 32px); padding: 12px 12px 8px; }
+.who-card-title { margin: 0 0 4px; font-family: var(--font-display, Fredoka, sans-serif); font-weight: 600; font-size: 1.15rem; }
+.who-card-bond { gap: .5rem; }
+.who-card-phrase { margin: 6px 0 8px; color: #8a6f58; font-weight: 700; font-size: .85rem; }
+.who-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.who-card li button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 6px; border: 0; border-radius: 12px; background: transparent; font-weight: 800; text-align: left; color: var(--color-ink); cursor: pointer; }
+.who-card-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--c) 30%, #fff); color: color-mix(in srgb, var(--c) 70%, #4a3426); }
+.who-card-icon svg { width: 16px; height: 16px; }
+.who-card-label { flex: 1; }
+.who-card .is-low .who-card-label { color: #c2453b; }
+.dots { display: flex; gap: 4px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: #eadccb; }
+.dots i.is-on { background: var(--c); }
+
+/* ---- the needs: a ring (how full), the icon, the name; the one that matters calls; an unavailable one is dimmed ---- */
+.need { position: relative; display: grid; justify-items: center; gap: 2px; padding: 0; border: 0; background: transparent; cursor: pointer; color: var(--color-ink); }
+.need-gauge { width: 48px; height: 48px; border-radius: 50%; background: var(--glass); box-shadow: var(--hud-shadow); rotate: -90deg; transition: transform .3s; }
+.need-track { fill: none; stroke: rgb(74 52 38 / .1); stroke-width: 3.5; }
+.need-fill { fill: none; stroke: var(--c); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: var(--v, 80) 100; }
+.need-icon { position: absolute; top: 14px; width: 20px; height: 20px; color: color-mix(in srgb, var(--c) 75%, #4a3426); }
+.need-label { font-size: .7rem; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+.need.is-low .need-gauge { background: #fff; animation: need-call 1.8s ease-in-out infinite; }
+.need.is-low .need-label { color: #c2453b; }
+.need:hover .need-gauge { transform: scale(1.06); }
+.need.is-unavailable { opacity: .55; }
+.need:disabled { cursor: default; opacity: .45; }
+@keyframes need-call { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 60%, transparent), var(--hud-shadow); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 0%, transparent), var(--hud-shadow); } }
+@media (prefers-reduced-motion: reduce) { .need.is-low .need-gauge { animation: none; } }
+
+/* ---- inside the room: the sleep tag near the bed ---- */
+.sleep-tag { position: absolute; z-index: 6; left: 8%; top: 34%; display: flex; align-items: center; gap: 6px; max-width: 60%; padding: 4px 4px 4px 10px; border-radius: 999px; background: var(--glass); box-shadow: var(--hud-shadow); font-size: .8rem; font-weight: 800; color: #6e5aa8; }
+.sleep-tag.hidden { display: none; }
+.sleep-tag svg { width: 16px; height: 16px; flex: none; }
+.sleep-tag-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sleep-tag-wake { flex: none; min-height: 32px; border: 0; border-radius: 999px; padding: 0 12px; background: #b3a2ea; color: #fff; font-weight: 800; font-size: .78rem; cursor: pointer; }
+
+/* ---- phones (portrait): [top bar] [room, pans] [needs, in reach of the thumb] ---- */
+@media (max-width: 700px) and (orientation: portrait), (max-width: 560px) {
+  .house-scene { padding: max(10px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom)); }
+  .house-board {
+    --room-h: calc(100cqh - var(--top) - 2 * var(--gap) - 72px);
+    grid-template-columns: 100cqw;
+    grid-template-rows: var(--top) var(--room-h) 72px;
+    grid-template-areas: "top" "room" "needs";
+  }
+  .hud-top { padding: 0 10px; }
+  .hud-needs { flex-direction: row; justify-content: center; gap: clamp(8px, 4vw, 20px); }
+  .room-cell { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .room-cell::-webkit-scrollbar { display: none; }
+  .room-cell .room-frame { width: auto; height: 100%; aspect-ratio: 4 / 3; border-radius: 0; border-inline: 0; }
+  .who-card { left: 10px; }
+}
+@media (max-width: 420px) {
+  .hud-room { padding-right: 8px; }
+  .hud-room-name { display: none; }
+  .hud-coins { padding: 0 10px; }
+  .hud-who-name { max-width: 6em; }
+}
+/* ---- a phone on its side: [who, needs | room | where, coins, menu] ---- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .house-scene { --top: 0px; --needs-w: 52px; padding: 6px max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left)); }
+  .house-board {
+    --room-h: min(100cqh, (100cqw - 2 * (var(--needs-w) + var(--gap))) * .75);
+    grid-template-rows: var(--room-h);
+    grid-template-areas: "needs room side";
+    position: relative;
+  }
+  .hud-top { display: contents; }
+  .hud-who { grid-area: needs; align-self: start; justify-self: center; width: 44px; padding: 0; justify-content: center; }
+  .hud-who-name { display: none; }
+  .hud-needs { align-self: center; gap: 4px; }
+  .need-gauge { width: 40px; height: 40px; }
+  .need-icon { top: 10px; width: 18px; height: 18px; }
+  .need-label { display: none; }
+  .hud-right { grid-area: side; flex-direction: column; align-self: stretch; justify-content: space-between; }
+  .hud-room { width: 44px; padding: 0; justify-content: center; }
+  .hud-room-name, .hud-room-chev { display: none; }
+  .hud-coins { flex-direction: column; justify-content: center; height: auto; padding: 6px 0; width: 44px; gap: 0; font-size: .75rem; }
+  .room-menu, .site-menu { top: 0; right: calc(100% + 8px); }
+  .site-menu { top: auto; bottom: 0; }
+  .room-menu { width: auto; padding: 4px; }
+  .room-menu .house-door-btn { width: 44px; padding: 0; justify-content: center; }
+  .room-menu-name, .room-menu-check { display: none; }
+  .room-menu .house-door-btn.is-current .room-menu-icon { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c); }
+  .who-card { top: 0; left: calc(var(--needs-w) + var(--gap)); z-index: 45; }
+}
+/* a wish bubble can be touched (it leads to what it asks for) */
+.dream.wish .dream-bubble { pointer-events: auto; cursor: pointer; padding: 0; font: inherit; }
+.dream.wish .dream-bubble:focus-visible { filter: var(--glow); }
+/* phones: during an activity that uses the whole room (fridge -> bowl, bath, brushing, ball, a game), the room no longer pans:
+   it fits the width, centred in its cell, so every place of the activity is on screen (.is-focused: game.js focusRoom) */
+@media (max-width: 700px) and (orientation: portrait), (max-width: 560px) {
+  .room-cell.is-focused { display: grid; align-content: center; overflow: hidden; }
+  .room-cell.is-focused .room-frame { width: 100%; height: auto; border-radius: 0; }
+}
+/* busy (bath, brushing, ball): the place chip is dimmed (the house cannot be left meanwhile) */
+.house-scene:has(.bath-ui:not([hidden]), .groom-layer, .fetch-layer) .hud-room { opacity: .45; pointer-events: none; }
+/* messages: at the top, between the name and the place (wide screens), above the needs (phones) */
+@media (min-width: 701px) and (min-height: 501px) { .house-body .toast-stack { top: max(14px, env(safe-area-inset-top)); bottom: auto; } }
+@media (max-width: 700px) and (orientation: portrait), (max-width: 560px) { .house-body .toast-stack { bottom: 96px; } }
+@media (max-height: 500px) and (orientation: landscape) { .house-body .toast-stack { left: 50%; translate: -50% 0; top: 8px; bottom: auto; max-width: 60vw; align-items: center; } }
+/* the care panels in a room that is smaller (the interface is beside it now): the chips shrink with the panel, never out of it */
+.care-row.tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.care-row.products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.care-row.cures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tool-chip, .product-chip, .cure-chip { min-width: 0; }
+.tool-chip .care-name, .cure-chip .care-name { max-width: 100%; text-align: center; overflow-wrap: anywhere; line-height: 1.1; }
+.product-chip .care-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.care-pic svg, .care-pic img { max-width: 100%; height: auto; }
+/* tablets held upright: [top bar] [room, the whole width] [needs under it], centred: no wasted bands above and below */
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) {
+  .house-board {
+    --room-w: min(100cqw, (100cqh - var(--top) - 2 * var(--gap) - 80px) * 4 / 3);
+    --room-h: calc(var(--room-w) * .75);
+    grid-template-columns: var(--room-w);
+    grid-template-rows: var(--top) var(--room-h) 80px;
+    grid-template-areas: "top" "room" "needs";
+  }
+  .hud-needs { flex-direction: row; justify-content: center; gap: 24px; }
+}
+
+/* ---- sizes of the interface as variables: bigger on big screens (the needs and the top bar must not look tiny next to a large room) ---- */
+.house-scene { --g: 48px; --gi: 20px; --pill: 44px; --pill-icon: 32px; --hud-font: 1.05rem; --need-font: .7rem; }
+.need-gauge { width: var(--g); height: var(--g); }
+.need-icon { top: calc((var(--g) - var(--gi)) / 2); width: var(--gi); height: var(--gi); }
+.need-label { font-size: var(--need-font); }
+.hud-who, .hud-room, .hud-coins, .hud-menu { height: var(--pill); }
+.hud-menu { width: var(--pill); }
+.hud-who-mood, .hud-room-icon { width: var(--pill-icon); height: var(--pill-icon); }
+.hud-who-name { font-size: var(--hud-font); }
+.hud-room, .hud-coins { font-size: calc(var(--hud-font) * .92); }
+@media (min-width: 1300px) and (min-height: 860px) {
+  .house-scene { --g: 64px; --gi: 26px; --pill: 54px; --pill-icon: 40px; --hud-font: 1.2rem; --need-font: .85rem; --needs-w: 86px; --top: 58px; --gap: 16px; }
+  .hud-who-mood svg, .hud-room-icon svg, .hud-room-chev, .hud-menu svg { width: 22px !important; height: 22px !important; }
+}
+@media (min-width: 1800px) and (min-height: 1040px) {
+  .house-scene { --g: 78px; --gi: 32px; --pill: 62px; --pill-icon: 46px; --hud-font: 1.35rem; --need-font: .95rem; --needs-w: 104px; --top: 66px; --gap: 20px; }
+  .hud-needs { gap: 16px; }
+  .hud-who-mood svg, .hud-room-icon svg, .hud-room-chev, .hud-menu svg { width: 26px !important; height: 26px !important; }
+}
+@media (max-height: 500px) and (orientation: landscape) { .house-scene { --g: 40px; --gi: 18px; } }
+
+/* =====================================================================================================================
+   Controller (resources/js/pad/). What is seen follows the device that POINTS (resources/js/pad/devices.js, presence in index.js):
+     html.pad-active   the controller points: the selection ring of the windows and pages is shown
+     html.pad-cursor   a pointer of the controller (the paw, the hand) is on screen: the system cursor is hidden (one pointer only)
+   There is no bar of controls and no sign of the device: a player with a mouse, a keyboard or a finger sees nothing new.
+   ===================================================================================================================== */
+/* the selection in a panel or a page: the common selector (« Le sélecteur », end of this file) */
+html.pad-cursor, html.pad-cursor body, html.pad-cursor * { cursor: none !important; }
+
+/* the pointer drawn by hand.js (the paw, below, is the only one) */
+/* (the element is placed by its transform: a scale on it would scale its position too, the drawing inside is scaled instead) */
+.pad-hand { position: fixed; left: 0; top: 0; z-index: 80; width: 34px; height: 34px; pointer-events: none; filter: drop-shadow(0 3px 4px rgb(74 52 38 / .4)); }
+.pad-hand svg { width: 100%; height: 100%; transition: scale .1s; }
+.pad-hand.is-pressed svg { scale: .86; }
+.pad-hand[hidden] { display: none; }
+
+/* symbols of the buttons: they follow the size of the text they sit in */
+.pad-glyph { display: inline-block; width: 1.35em; height: 1.35em; vertical-align: -.32em; flex: none; }
+
+/* « Manette prête »: the one note about devices, when a controller is plugged in (top centre, above the room, 1.5 s) */
+.pad-note { position: fixed; z-index: 90; left: 50%; top: 18px; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 6px; border-radius: 999px;
+  background: rgb(255 250 241 / .97); box-shadow: 0 8px 20px -12px rgb(74 52 38 / .6); color: var(--color-ink); font-weight: 800; font-size: .85rem; white-space: nowrap;
+  pointer-events: none; opacity: 0; translate: -50% -6px; transition: opacity .2s, translate .2s; }
+.pad-note.is-on { opacity: 1; translate: -50% 0; }
+.pad-note-icon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff1d6; }
+.pad-note-icon svg { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .pad-note { transition: none; translate: -50% 0; } }
+
+/* the window of the controls (opened on purpose: « Commandes » in the menu, or the button View) */
+.pad-help { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: rgb(74 52 38 / .28); }
+.pad-help[hidden] { display: none; }
+.pad-help-card { width: min(520px, 100%); max-height: calc(100svh - 32px); overflow: auto; padding: 16px 18px; border-radius: 22px; background: #fffaf1; box-shadow: 0 24px 48px -20px rgb(74 52 38 / .7); color: var(--color-ink); }
+.pad-help-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; }
+.pad-help-title svg { width: 28px; height: 28px; }
+.pad-help ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.pad-help li { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: .92rem; }
+.pad-help-keys { display: inline-flex; gap: 3px; min-width: 64px; font-size: 1.1rem; }
+.pad-help-close { margin-left: auto; display: flex; }
+/* the entry « Commandes » of the menu of the game: only once a controller has been seen */
+html:not(.has-pad) [data-pad-help] { display: none !important; }
+
+/* ---- The objects answer: in every room, the object under the pointer (mouse, paw) or reached by Tab lights up itself -------------
+   A soft light that follows its drawing; no box around it. Calling (hint) = the same light, breathing slowly. */
+.is-lit, .is-lit-hint, .is-lit-reveal { transition: filter .18s; }
+/* Tab (accessibility) in the scene: the same light, never the ring of a form */
+.room-frame :focus-visible { outline: none; }
+/* (not the panels drawn inside the frame: the memory game, the choice, the screen of a pet gone have the pastille, never the glow) */
+.room-frame :is(button, [role="button"], [tabindex]:not([tabindex="-1"])):not(.room-zone):not(:is(.arena, .room-picker, #dead-overlay) *):focus-visible, #pet:focus-visible .pet-rig { filter: var(--glow); }
+/* a cream rim, an amber line, then a warm halo: seen on a light wall (the fridge, the tub) as well as on a dark floor */
+.is-lit { filter: brightness(1.05) drop-shadow(0 0 1.2px #fffaf1) drop-shadow(0 0 1.2px #fffaf1) drop-shadow(0 0 2.4px #f0a253) drop-shadow(0 0 10px rgb(255 205 120 / .95)); }
+@media (prefers-reduced-motion: no-preference) {
+  .is-lit-hint:not(.is-lit) { animation: lit-breathe 2.4s ease-in-out infinite; }
+  .is-lit-reveal:not(.is-lit) { animation: lit-once 1.4s ease-in-out; }
+}
+@media (prefers-reduced-motion: reduce) { .is-lit-hint:not(.is-lit), .is-lit-reveal:not(.is-lit) { filter: drop-shadow(0 0 1.2px #fffaf1) drop-shadow(0 0 2px rgb(240 162 83 / .8)) drop-shadow(0 0 9px rgb(255 205 120 / .85)); } }
+@keyframes lit-breathe { 0%, 100% { filter: drop-shadow(0 0 0 rgb(255 226 160 / 0)); } 50% { filter: drop-shadow(0 0 1.2px #fffaf1) drop-shadow(0 0 2px rgb(240 162 83 / .8)) drop-shadow(0 0 9px rgb(255 205 120 / .85)); } }
+@keyframes lit-once { 0%, 100% { filter: drop-shadow(0 0 0 rgb(255 226 160 / 0)); } 45% { filter: drop-shadow(0 0 1.2px #fffaf1) drop-shadow(0 0 2px rgb(240 162 83 / .8)) drop-shadow(0 0 9px rgb(255 205 120 / .85)); } }
+
+/* ---- The paw (bedroom, resources/js/pad/paw.js): the pointer of the controller ----
+   The point that touches is the tip of its toes (top left of the drawing): the paw sits below the thing it points at and never
+   hides it. Its size follows the room (--paw, set by paw.js: 54 px for a room of 949 px). */
+.pad-paw { width: var(--paw, 54px); height: var(--paw, 54px); margin: calc(var(--paw, 54px) * -.2) 0 0 calc(var(--paw, 54px) * -.36); z-index: 81;
+  filter: drop-shadow(0 4px 3px rgb(74 52 38 / .32)); transition: opacity .4s; }
+.pad-paw .paw-art { width: 100%; height: 100%; overflow: visible; transition: scale .12s; transform-origin: 36% 20%; }
+/* near the right edge or the bottom of the screen the drawing turns around its point (the tip of the toes stays where it touches),
+   so the paw can reach every object and is always seen whole */
+.pad-paw.is-flip-x .paw-art { transform: scaleX(-1); }
+.pad-paw.is-flip-y .paw-art { transform: scaleY(-1); }
+.pad-paw.is-flip-x.is-flip-y .paw-art { transform: scale(-1, -1); }
+.pad-paw .paw-toes { transition: transform .15s; transform-origin: 0 4px; }
+.pad-paw .paw-pad { transition: fill .12s; }
+.pad-paw.is-over .paw-art { scale: .8; }                  /* over a thing: lighter around its point, the thing stays visible */
+.pad-paw.is-over .paw-toes { transform: scale(1.1); }
+.pad-paw.is-over.is-pressed .paw-art { scale: .72; }
+.pad-paw.is-pressed .paw-art { scale: .88; }
+.pad-paw.is-pressed .paw-pad { fill: #e9907d; }
+.pad-paw.is-faded { opacity: .5; }
+.pad-paw.is-leaving { opacity: 0; transition: opacity .28s; }
+.pad-paw.is-leaving .paw-art { scale: .8; transition: scale .28s; }
+.pad-paw.is-arriving .paw-art { animation: paw-arrive .3s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes paw-arrive { 0% { scale: .3; opacity: 0; } 70% { scale: 1.1; opacity: 1; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .pad-paw, .pad-paw .paw-art, .pad-paw .paw-toes, .pad-paw .paw-pad { transition: none; } .pad-paw.is-arriving .paw-art { animation: none; } }
+/* the word near the paw: [button] + verb, only over something that answers */
+.paw-word { position: fixed; left: 0; top: 0; z-index: 82; display: flex; align-items: center; gap: 6px; height: clamp(28px, calc(var(--paw, 54px) * .56), 40px); padding: 0 .8em 0 .35em; border-radius: 999px;
+  background: rgb(255 250 241 / .96); box-shadow: 0 6px 14px -8px rgb(74 52 38 / .6); color: var(--color-ink); font-weight: 800; font-size: clamp(.82rem, calc(var(--paw, 54px) * .26), 1.1rem); white-space: nowrap;
+  pointer-events: none; opacity: 0; transition: opacity .12s; }
+.paw-word.is-on { opacity: 1; }
+.paw-word[hidden] { display: none; }
+.paw-word .pad-glyph { width: 1.45em; height: 1.45em; vertical-align: 0; }
+/* the buttons of the interface the paw is on answer like under the mouse */
+.need[data-paw-over] .need-gauge { transform: scale(1.06); }
+.hud-top button[data-paw-over] { filter: brightness(1.04); box-shadow: 0 0 0 3px #fffaf1, 0 0 0 5px rgb(74 52 38 / .3); }
+
+/* =====================================================================================================================
+   Le sélecteur (docs/conception/refonte-experience.md §3.2 and §4, replacing the tint of block C): in a PANEL, what is about to be chosen shows
+   ONE sun pastille, whatever the device, and its element is lifted by 2 px. Never a ring, never a repainted button. The mouse moves it
+   by hovering, the keyboard (arrows, Tab) and the controller by moving the selection; a finger shows nothing.
+   In a SCENE (the rooms and their activities: fridge, shelf, cabinet, bath...) the object pointed at lights up instead (--glow).
+   ===================================================================================================================== */
+:root {
+  --pick-tint: #fff1d6;
+  --glow: brightness(1.05) drop-shadow(0 0 1.2px #fffaf1) drop-shadow(0 0 1.2px #fffaf1) drop-shadow(0 0 2.4px #f0a253) drop-shadow(0 0 10px rgb(255 205 120 / .95));
+  /* the paw of the game, small (the same drawing as the paw of the controller) */
+  --pick-paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'%3E%3Cg transform='translate(0 -4) rotate(-12)' stroke='%234a3426' stroke-width='3.4' fill='%23fffaf1'%3E%3Cellipse cx='0' cy='9' rx='16' ry='13.5'/%3E%3Cellipse cx='-15' cy='-8' rx='6.2' ry='7.4' transform='rotate(-24 -15 -8)'/%3E%3Cellipse cx='-5.4' cy='-16.5' rx='6.4' ry='7.8' transform='rotate(-8 -5.4 -16.5)'/%3E%3Cellipse cx='5.4' cy='-16.5' rx='6.4' ry='7.8' transform='rotate(8 5.4 -16.5)'/%3E%3Cellipse cx='15' cy='-8' rx='6.2' ry='7.4' transform='rotate(24 15 -8)'/%3E%3Cellipse cx='0' cy='10' rx='9' ry='7' fill='%23f4b6a6' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* ---- The pastille (resources/js/ui/selection.js): ONE element, under the element chosen, inside the panel that holds it ----
+   It lies below the content of the panel (the elements of a panel are raised above it), takes the shape of the element, glides to the
+   next one, and carries the paw. It never repaints anything: under an opaque button or card it shows as a soft sun halo around it. */
+:where(.pick-host) :where(a[href], button, [role="button"], input, select, textarea, .field) { position: relative; z-index: 1; }
+.pick { position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none; box-sizing: border-box; opacity: 0;
+  background: #ffe7b3; box-shadow: inset 0 0 0 2px #fff6df, 0 10px 18px -10px rgb(168 96 26 / .75);
+  transition: opacity .15s ease-out; will-change: transform; }
+.pick.is-on { opacity: 1; }
+/* in a panel the hover IS the pastille: the buttons do not brighten on their own (they would look changed, and a second sign) */
+:is(.room-menu, .site-menu, .who-card, .room-picker, .arena, .pad-help-card, #dead-overlay, .casting-plate) :is(.btn, .scene-btn, .scene-back):hover { filter: none; }
+.pick.is-gliding { transition: opacity .15s ease-out, transform .16s cubic-bezier(.33, 1, .68, 1), width .16s cubic-bezier(.33, 1, .68, 1), height .16s cubic-bezier(.33, 1, .68, 1), border-radius .16s; }
+/* the paw of the game, 30 px, beside the element on its left (on a key of the game keyboard: at its bottom right) */
+.pick-paw { position: absolute; left: 0; top: 50%; width: 30px; height: 30px; translate: -62% -50%; rotate: -18deg;
+  background: var(--pick-paw) center / contain no-repeat; filter: drop-shadow(0 2px 2px rgb(74 52 38 / .35)); }
+/* on the keys of the game keyboard (cream keys on a sand tray) the sun is a little warmer, so that it reads at once */
+.pick.is-key { background: #ffd98a; box-shadow: inset 0 0 0 2px #ffe7b3, 0 8px 14px -8px rgb(168 96 26 / .75); }
+.pick.is-right .pick-paw { left: auto; right: 0; translate: 62% -50%; rotate: 18deg; }
+.pick.is-key .pick-paw { left: auto; right: -4px; top: auto; bottom: -6px; translate: 40% 30%; width: 26px; height: 26px; }
+/* the element chosen is lifted by 2 px (its colours never change) */
+.is-picked { translate: 0 -2px; transition: translate .16s cubic-bezier(.33, 1, .68, 1); }
+.pick-host :is(a[href], button, [role="button"]) { transition: translate .16s cubic-bezier(.33, 1, .68, 1); }
+@media (prefers-reduced-motion: reduce) { .pick, .pick.is-gliding, .is-picked, .pick-host :is(a[href], button, [role="button"]) { transition: none; } }
+
+/* =====================================================================================================================
+   L'entrée (docs/conception/historique-des-decisions.md): the home, « Entrer », « Adopter ». The room of the adoption, a companion who lives there, two
+   choices in the scene; the login and the registration are panels over the blurred scene.
+   ===================================================================================================================== */
+.entry .entry-logo { position: absolute; z-index: 6; top: clamp(2.4rem, 9svh, 5rem); left: 0; right: 0; margin: 0; display: flex; justify-content: center; align-items: center; gap: .6rem;
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 6vw, 4.2rem); color: var(--color-coral-deep); text-shadow: 0 3px 0 #fff8ee; }
+.entry .entry-logo svg { width: .85em; height: .85em; }
+.entry-pet { position: absolute; z-index: 2; left: 50%; bottom: calc(max(4svh, 1rem) + 11.2rem); width: min(24vw, 32svh); translate: -50% 0; transition: opacity .3s ease-out; }
+.entry-pet .pet-svg { width: 100%; height: auto; overflow: visible; }
+.scene-btn.is-soft { background: #fffaf1; box-shadow: 0 4px 0 #d9c3a5, 0 14px 24px -12px rgb(90 50 30 / .5); }
+.entry-tagline { position: absolute; z-index: 6; left: 0; right: 0; top: calc(clamp(2.4rem, 9svh, 5rem) + clamp(3.2rem, 8vw, 5.6rem)); margin: 0; padding-inline: 1.5rem; text-align: center;
+  font-weight: 800; color: #6b4b38; font-size: clamp(.95rem, 1.6vw, 1.15rem); }
+/* the two paths: each one says what it does (a title, and one line that tells what happens) */
+.entry-paths { position: absolute; z-index: 6; left: 50%; bottom: max(4svh, 1rem); translate: -50% 0; width: min(540px, calc(100vw - 1.5rem)); display: grid; gap: .7rem;
+  transition: opacity .25s ease-out, translate .3s cubic-bezier(.33, 1, .68, 1); }
+.entry-path { display: grid; grid-template-columns: 3.1rem 1fr auto; align-items: center; gap: .9rem; min-height: 4.6rem; box-sizing: border-box; padding: .7rem 1rem .7rem .8rem;
+  border-radius: 1.4rem; text-decoration: none; color: var(--color-ink); background: #fffaf1; box-shadow: 0 4px 0 #d9c3a5, 0 18px 30px -18px rgb(74 52 38 / .6); }
+.entry-path.is-main { background: var(--color-coral); color: #fff; box-shadow: 0 4px 0 var(--color-coral-deep), 0 18px 30px -16px rgb(184 82 63 / .7); }
+.entry-path-icon { display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 50%; background: #f3e4d1; color: var(--color-ink); }
+.entry-path.is-main .entry-path-icon { background: rgb(255 250 241 / .9); }
+.entry-path-icon svg { width: 1.6rem; height: 1.6rem; }
+.entry-path-icon .path-paw { width: 2rem; height: 2rem; }
+.entry-path-text b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.22rem; line-height: 1.15; }
+.entry-path-text span { display: block; margin-top: .15rem; font-weight: 700; font-size: .86rem; line-height: 1.3; opacity: .92; }
+.entry-path-go { width: 1.4rem; height: 1.4rem; opacity: .75; }
+.entry-path:active { translate: 0 2px; }
+/* a panel open: the paths and the companion step back under the veil */
+.entry.has-panel .entry-paths { opacity: 0; translate: -50% 12px; pointer-events: none; }
+.entry-about { position: absolute; z-index: 6; right: max(1rem, env(safe-area-inset-right)); bottom: max(.8rem, env(safe-area-inset-bottom)); font-weight: 800; font-size: .85rem; color: #6b4b38; text-decoration: underline; text-underline-offset: 3px; }
+.entry-veil { position: fixed; inset: 0; z-index: 20; background: rgb(250 235 215 / .35); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); opacity: 0; pointer-events: none; }
+.entry.has-panel ~ .entry-veil { opacity: 1; pointer-events: auto; }
+/* the card of the panels: ONE card; its height glides when it changes from one form to the other (resources/js/pages/entry.js) */
+.entry-stack { position: fixed; z-index: 21; left: 50%; top: 50%; translate: -50% -50%; width: min(460px, calc(100vw - 1.5rem)); max-height: calc(100svh - 1.5rem); overflow: hidden auto; overscroll-behavior: contain; box-sizing: border-box;
+  border-radius: 1.6rem; background: #fffaf1; box-shadow: 0 30px 60px -28px rgb(74 52 38 / .7), 0 0 0 1px rgb(74 52 38 / .06); color: var(--color-ink);
+  opacity: 0; visibility: hidden; scale: .97; }
+.entry.has-panel ~ .entry-stack { opacity: 1; visibility: visible; scale: 1; }
+.entry.is-ready ~ .entry-veil { transition: opacity .25s ease-out; }
+.entry.is-ready ~ .entry-stack { transition: opacity .22s ease-out, scale .28s cubic-bezier(.33, 1, .68, 1), visibility 0s linear .22s, height .28s cubic-bezier(.33, 1, .68, 1), transform .28s cubic-bezier(.33, 1, .68, 1); }
+.entry.is-ready.has-panel ~ .entry-stack { transition: opacity .22s ease-out, scale .28s cubic-bezier(.33, 1, .68, 1), visibility 0s, height .28s cubic-bezier(.33, 1, .68, 1), transform .28s cubic-bezier(.33, 1, .68, 1); }
+.entry-stack.is-switching { overflow: hidden; }
+.entry-panel { position: relative; display: flex; flex-direction: column; gap: .8rem; padding: 1.4rem 1.5rem 1.2rem; box-sizing: border-box; }
+.entry-panel[hidden] { display: none; }
+/* switching from one form to the other: the old one fades out on top of the new one, which fades in (the card's height glides) */
+/* (one after the other: the old one has gone before the new one comes, never two texts read on top of each other) */
+.entry-panel.is-going { position: absolute; inset: 0 0 auto 0; animation: entry-out .12s ease-in forwards; pointer-events: none; }
+.entry-panel.is-coming { animation: entry-in .22s ease-out .12s backwards; }
+@keyframes entry-out { to { opacity: 0; } }
+@keyframes entry-in { from { opacity: 0; translate: 0 6px; } }
+/* the steps of an adoption: seen from the first one, the same on the three screens */
+.adopt-steps { display: flex; justify-content: center; gap: .4rem; margin: -.2rem 0 0; padding: 0; list-style: none; font: 800 .8rem/1 var(--font-body); color: #9b806b; view-transition-name: adopt-steps; }
+.adopt-steps li { display: flex; align-items: center; gap: .38rem; padding: .3rem .65rem .3rem .3rem; border-radius: 999px; background: #f3e4d1; white-space: nowrap; }
+.adopt-steps li.is-now { background: #ffe7b3; color: var(--color-ink); box-shadow: inset 0 0 0 2px #fff6df; }
+.adopt-steps li.is-done { color: #6f8f5e; }
+.adopt-steps b { display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fffaf1; font-size: .72rem; }
+.adopt-steps b svg { width: .8rem; height: .8rem; }
+.adopt-step-short { display: none; }
+@media (max-width: 480px) { .adopt-step-long { display: none; } .adopt-step-short { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .entry-paths, .entry-pet, .entry.is-ready ~ .entry-veil, .entry.is-ready ~ .entry-stack { transition: none !important; } .entry-panel.is-going, .entry-panel.is-coming { animation: none; } }
+.entry-title { margin: 0; padding-inline: 2.6rem; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 1.9rem; }
+.entry-lead { margin: -.4rem 0 0; text-align: center; font-weight: 700; font-size: .92rem; color: #7a604e; }
+.entry-close { position: absolute; left: .8rem; top: .8rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #f3e4d1; color: var(--color-ink); }
+.entry-close svg { width: 1.3rem; height: 1.3rem; }
+.entry-error { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .55rem .8rem; border-radius: .9rem; background: #fbe1dc; color: #8f2f2a; font-weight: 800; font-size: .92rem; }
+.entry-error svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.entry-go { align-self: stretch; margin-top: .2rem; color: #fff; }
+.entry-switch { margin: 0; text-align: center; font-weight: 700; font-size: .92rem; color: #7a604e; }
+.entry-switch a { color: var(--color-coral-deep); font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
+/* while the keyboard of the game is open, the panel goes up and leaves the bottom to it */
+/* the form and the keyboard of the game as ONE block (resources/js/ui/text-entry.js): the form glides by a transform (--lift), the page
+   never reflows, nothing jumps */
+.casting-plate { transform: translateY(var(--lift, 0px)); transition: transform .28s cubic-bezier(.33, 1, .68, 1); }
+.entry-stack { transform: translateY(var(--lift, 0px)); }
+@media (prefers-reduced-motion: reduce) { .entry-stack, .casting-plate, .casting .scene-title, .casting .scene-stage { transition: none; } }
+/* a phone: the ONE discreet choice of the keyboard of the game (never a key in each field) */
+.vkb-optin { display: none; justify-self: center; align-self: center; margin: 0 auto; padding: .35rem .6rem; border: 0; background: none; color: #8a6a55;
+  font: 800 .82rem/1.2 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (pointer: coarse) { .vkb-optin { display: block; } }
+html:is([data-input="pad"], [data-input="mouse"], [data-input="keys"], [data-input="tab"]) .vkb-optin { display: none; }
+
+/* ---- the fields: a sand box, its label above, never a ring; the field in use is warm cream with a cream halo (§4.3) ---- */
+.field { display: flex; flex-direction: column; gap: .15rem; padding: .45rem .7rem .5rem 1rem; border-radius: 1.1rem; background: #f3e4d1; transition: background-color .2s ease-out, box-shadow .2s ease-out; }
+.field-label { font-size: .74rem; font-weight: 800; color: #7a604e; }
+.field-box { display: flex; align-items: center; gap: .3rem; }
+.field-input { flex: 1; min-width: 0; padding: .15rem 0; border: 0; background: transparent; font: inherit; font-size: 1.12rem; font-weight: 800; color: var(--color-ink); caret-color: var(--color-coral-deep); }
+.field-input:focus, .field-input:focus-visible { outline: none; box-shadow: none; background: transparent; }
+.field:focus-within, .field.is-writing, .field:has([data-pad-focus]) { background: var(--pick-tint); box-shadow: 0 0 0 4px rgb(255 241 214 / .9), 0 8px 18px -12px rgb(74 52 38 / .6); }
+.field-eye { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #7a604e; cursor: pointer; }
+.field-eye svg { width: 1.3rem; height: 1.3rem; }
+.field-eye:hover { background: rgb(255 250 241 / .9); color: var(--color-ink); }
+
+/* =====================================================================================================================
+   Le clavier du jeu (resources/js/ui/vkeyboard.js, maquette 2_connexion_clavier): cream pebbles, sand special keys, Valider in coral;
+   the key chosen takes the common selector; the shortcuts of the controller as small pills on their keys, only when it points.
+   ===================================================================================================================== */
+.vkb { position: fixed; z-index: 60; left: 50%; top: var(--vkb-top, calc(100svh - var(--vkb-h, 300px) - .6rem)); translate: -50% 0; width: min(760px, calc(100vw - 1rem)); box-sizing: border-box;
+  display: flex; flex-direction: column; gap: .5rem; padding: .7rem; border-radius: 1.5rem; background: #f1e0cb; box-shadow: 0 24px 48px -22px rgb(74 52 38 / .75); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.vkb[hidden] { display: none; }
+.vkb-row { display: flex; gap: .45rem; justify-content: center; }
+.vkb-key { position: relative; flex: var(--w) 1 0; min-width: 0; height: clamp(2.6rem, 6.4svh, 3.2rem); padding: 0; border: 0; border-radius: .8rem; background: #fffaf1; color: var(--color-ink);
+  font-family: var(--font-body); font-weight: 800; font-size: clamp(1rem, 2.2vw, 1.15rem); box-shadow: 0 3px 0 #d9c3a5; cursor: pointer; transition: translate .1s, background-color .1s; }
+.vkb-key.is-special { background: #eadccb; font-size: clamp(.95rem, 2vw, 1.05rem); }
+.vkb-key.is-enter { background: var(--color-coral); color: #fff; font-family: var(--font-display); font-weight: 600; box-shadow: 0 3px 0 var(--color-coral-deep); }
+.vkb-key.is-on { background: #fff1d6; box-shadow: 0 3px 0 #e2a96b; }
+.vkb-key:active { transform: scale(.95); }
+.vkb-key.is-pressed { animation: vkb-press .16s ease-out; }
+@keyframes vkb-press { 0% { transform: scale(.92); } 100% { transform: scale(1); } }
+.vkb-key.is-quiet { opacity: .4; }
+.vkb-label { pointer-events: none; }
+/* it slides up when it comes, down when it goes (the end of the slide hides it: resources/js/ui/vkeyboard.js) */
+.vkb { opacity: 0; transform: translateY(28px); transition: opacity .2s ease-out, transform .26s cubic-bezier(.33, 1, .68, 1), top .28s cubic-bezier(.33, 1, .68, 1); }
+.vkb.is-shown { opacity: 1; transform: none; }
+.vkb-pill { position: absolute; right: -.35rem; top: -.45rem; display: none; font-size: .9rem; line-height: 0; }
+html[data-input="pad"] .vkb-pill { display: block; }
+@media (max-width: 520px) { .vkb { gap: .4rem; padding: .5rem .35rem; border-radius: 1.2rem 1.2rem 0 0; width: 100vw; } .vkb-row { gap: .25rem; } .vkb-key { border-radius: .6rem; } }
+@media (prefers-reduced-motion: reduce) { .vkb, .vkb-key { transition: none; } .vkb-key.is-pressed { animation-duration: .01s; } }
+
+@media (max-width: 767px) {
+  .entry-pet { width: min(52vw, 28svh); bottom: calc(max(4svh, 1rem) + 10.8rem); }
+  .entry-path-text b { font-size: 1.08rem; } .entry-path-text span { font-size: .8rem; }
+}
+@media (max-height: 520px) {
+  .entry-pet { width: min(26vw, 40svh); bottom: auto; top: 22svh; left: 24%; }
+  .entry-paths { left: auto; right: max(1rem, env(safe-area-inset-right)); translate: none; width: min(46vw, 440px); bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .entry.has-panel .entry-paths { translate: 0 12px; }
+  .entry .entry-logo { font-size: 2rem; top: 1rem; } .entry-tagline { top: 4rem; font-size: .9rem; }
+  /* a short screen: a more compact card (it scrolls if it still does not fit) */
+  .entry-panel { gap: .5rem; padding: .9rem 1.2rem .8rem; } .entry-title { font-size: 1.4rem; } .entry-lead { font-size: .82rem; }
+  .field { padding-block: .3rem .35rem; }
+}
+
+/* ---- Téléphone : paysage seulement (21 décembre) ----
+   A touch screen held upright and narrower than 600 px is a phone in portrait: the game is not shown there, only this screen
+   (components/ui/rotate-gate.blade.php). The page stays laid out underneath, hidden (visibility, not display: nothing measures a zero
+   size, nothing has to be rebuilt), and cannot be reached (hidden elements take no pointer and no focus). Turned to landscape, the
+   page is simply shown again. Computers (fine pointer) and tablets (600 px and wider) are never concerned. */
+.rotate-gate { display: none; }
+@media (orientation: portrait) and (max-width: 599px) and (pointer: coarse) {
+  .rotate-gate { position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem;
+    padding: 2rem; background: radial-gradient(circle at 50% 42%, #fffaf1 0, #fbf3e6 55%, #f3e4cf 100%); color: var(--color-ink); text-align: center; }
+  body > :not(.rotate-gate) { visibility: hidden !important; }
+  html, body { overflow: hidden !important; }
+}
+.rotate-gate-art { width: min(66vw, 16rem); height: auto; overflow: visible; }
+.rotate-gate-phone { transform-box: view-box; transform-origin: 100px 104px; animation: rotate-gate-turn 3.2s ease-in-out infinite; }
+.rotate-gate-arrow { animation: rotate-gate-arrow 3.2s ease-in-out infinite; }
+.rotate-gate-text { margin: 0; max-width: 16rem; font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+@keyframes rotate-gate-turn { 0%, 18% { transform: rotate(0deg); } 45%, 78% { transform: rotate(90deg); } 100% { transform: rotate(0deg); } }
+@keyframes rotate-gate-arrow { 0%, 12% { opacity: 1; } 40%, 85% { opacity: .25; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .rotate-gate-phone { animation: none; transform: rotate(90deg); }   /* still: the phone already lying down, the arrow says how */
+  .rotate-gate-arrow { animation: none; }
+}
+
+/* A phone lying (landscape, less than 450 px high): the card of the account must fit without scrolling, its button in sight.
+   The two passwords side by side; the TamaLife keyboard link and the switch to the other card on one line; the sentence under the
+   title of the registration goes (the step « Mon compte » already says it). */
+@media (orientation: landscape) and (max-height: 450px) {
+  .entry-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .4rem .6rem; padding: .7rem 1.1rem .6rem; }
+  .entry-panel > * { grid-column: 1 / -1; }
+  #panel-register > .field.is-secret { grid-column: auto; }
+  #panel-register > .entry-lead { display: none; }
+  .entry-stack { width: min(600px, calc(100vw - 1.5rem)); }   /* wider: the steps clear the back button, one line per label and link */
+  .entry-title { font-size: 1.3rem; }
+  .field { padding-block: .25rem .3rem; }
+  .field-input { font-size: 1.05rem; }
+  .entry-go { min-height: 0; padding-block: .55rem; }
+}
+@media (orientation: landscape) and (max-height: 450px) and (pointer: coarse) {
+  html:not([data-input="pad"]):not([data-input="mouse"]):not([data-input="keys"]):not([data-input="tab"]) .entry-panel > .vkb-optin { grid-column: 1; justify-self: end; margin: 0; white-space: nowrap; font-size: .82rem; }
+  html:not([data-input="pad"]):not([data-input="mouse"]):not([data-input="keys"]):not([data-input="tab"]) .entry-panel > .entry-switch { grid-column: 2; justify-self: start; align-self: center; text-align: left; white-space: nowrap; font-size: .82rem; }
+}
+
+/* ---- Places of the game: the shop, the bag, the album (layouts/place.blade.php) ----
+   Not pages of a site: the soft room of the entrance behind (blurred), the bar of the game on top, ONE panel dressed as the place.
+   Same glass, same shadow, same pills as the house; the dress of each place is a small drawn detail, never a new style of controls. */
+.place-body { margin: 0; min-height: 100svh; overflow: hidden; background: #f8dcc4; color: var(--color-ink); font-family: var(--font-body, Nunito, sans-serif); }
+.place-scene { pointer-events: none; filter: blur(5px) saturate(.9); transform: scale(1.04); }
+.place-scene::after { content: ""; position: absolute; inset: 0; background: rgb(255 246 232 / .35); }
+.place-bar { position: fixed; z-index: 10; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); pointer-events: none; }
+.place-bar > * { pointer-events: auto; }
+.place-title { display: flex; align-items: center; gap: 10px; height: 48px; margin: 0; padding: 0 20px 0 7px; border-radius: 999px; background: rgb(255 250 241 / .94);
+  box-shadow: 0 8px 20px -12px rgb(74 52 38 / .55); font: 600 1.35rem/1 var(--font-display); color: var(--color-ink); white-space: nowrap; }
+.place-title-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--place-c, #ef8f7e); color: #fff; }
+.place-title-icon svg { width: 20px; height: 20px; }
+.place-coins { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 999px; background: rgb(255 250 241 / .94);
+  box-shadow: 0 8px 20px -12px rgb(74 52 38 / .55); font-weight: 900; color: #b9822c; }
+body[data-place-kind="shop"] { --place-c: #ef8f7e; }
+body[data-place-kind="bag"] { --place-c: #c89464; }
+body[data-place-kind="album"] { --place-c: #b3a2ea; }
+
+.place-panel { position: fixed; z-index: 5; top: calc(max(12px, env(safe-area-inset-top)) + 60px); bottom: max(16px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0;
+  width: min(1040px, calc(100vw - 32px)); box-sizing: border-box; overflow: hidden auto; overscroll-behavior: contain;
+  padding: 1.6rem 1.6rem 1.4rem; border-radius: 26px; background: #fffaf1; box-shadow: 0 24px 48px -24px rgb(74 52 38 / .55), 0 0 0 2px rgb(255 255 255 / .6) inset; }
+.place-flash { margin-bottom: .8rem; padding: .6rem 1rem; border-radius: 14px; background: #e9f5ea; font-weight: 800; color: #2d7740; }
+.place-lead { margin: 0 0 1rem; color: var(--color-muted); }
+/* the dress of each place */
+body[data-place-kind="shop"] .place-panel { padding-top: 2.6rem; }
+body[data-place-kind="shop"] .place-panel::before { content: ""; position: sticky; display: block; top: -2.6rem; height: 26px; margin: -2.6rem -1.6rem 1.2rem; z-index: 2;
+  background: repeating-linear-gradient(90deg, #ef8f7e 0 34px, #fff6e8 34px 68px);
+  -webkit-mask: radial-gradient(17px 12px at 17px 14px, #000 98%, transparent) 0 0 / 34px 100% repeat-x, linear-gradient(#000 0 0) top / 100% 14px no-repeat;
+          mask: radial-gradient(17px 12px at 17px 14px, #000 98%, transparent) 0 0 / 34px 100% repeat-x, linear-gradient(#000 0 0) top / 100% 14px no-repeat; }
+body[data-place-kind="bag"] .place-panel { background: #fff6e8; border-top: 18px solid #c89464; }
+body[data-place-kind="bag"] .place-panel::before { content: ""; position: absolute; left: 50%; top: -2px; translate: -50% 0; width: 46px; height: 26px; border-radius: 0 0 10px 10px;
+  background: #a8774b; box-shadow: inset 0 0 0 5px #c89464, inset 0 0 0 7px #f2d6a8; }
+body[data-place-kind="album"] .place-panel { border-left: 16px solid #b3a2ea; border-radius: 12px 26px 26px 12px;
+  background: linear-gradient(90deg, rgb(106 85 179 / .08), transparent 3rem), #fffaf1; }
+body[data-place-kind="album"] .place-panel::after { content: ""; position: absolute; top: 0; right: 2.2rem; width: 16px; height: 46px; background: #ef8f7e;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+
+/* tabs: the sections of a place, one at a time */
+.place-tabs { position: sticky; top: -1.6rem; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin: -.2rem 0 1.2rem; padding: .4rem 0 .6rem;
+  background: linear-gradient(#fffaf1 80%, rgb(255 250 241 / 0)); }
+body[data-place-kind="shop"] .place-tabs { top: calc(-2.6rem + 26px); }
+body[data-place-kind="bag"] .place-tabs { background: linear-gradient(#fff6e8 80%, rgb(255 246 232 / 0)); }
+.place-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px 0 12px; border: 0; border-radius: 999px; background: #f3e4cf;
+  font: 800 .95rem/1 var(--font-body, inherit); color: var(--color-muted); cursor: pointer; transition: background-color .15s, color .15s, transform .12s; }
+.place-tab svg { width: 18px; height: 18px; }
+.place-tab:hover { background: #fff1d6; color: var(--color-ink); }
+.place-tab[aria-selected="true"] { background: var(--place-c, #ef8f7e); color: #fff; box-shadow: 0 6px 14px -8px rgb(74 52 38 / .6); }
+.place-section[hidden] { display: none; }
+.place-section > h2 { margin: 0 0 .25rem; font-size: 1.35rem; color: var(--color-ink); }
+.place-section > h2:not(:first-child) { margin-top: 1.6rem; }
+.place-section > h3 { margin: 1.1rem 0 .5rem; font-size: 1.05rem; color: var(--color-muted); }
+.place-section > p { margin: 0 0 .8rem; font-size: .92rem; color: var(--color-muted); }
+
+/* a phone lying: everything a little smaller, the panel takes the height */
+@media (max-height: 500px) and (orientation: landscape) {
+  .place-bar { padding-top: max(6px, env(safe-area-inset-top)); }
+  .place-title { height: 40px; font-size: 1.1rem; padding-right: 14px; }
+  .place-title-icon { width: 30px; height: 30px; }
+  .place-coins { height: 40px; }
+  .place-panel { top: calc(max(6px, env(safe-area-inset-top)) + 48px); bottom: max(6px, env(safe-area-inset-bottom)); padding: 1rem 1.1rem; border-radius: 20px; }
+  body[data-place-kind="shop"] .place-panel { padding-top: 2.2rem; }
+  body[data-place-kind="shop"] .place-panel::before { top: -2.2rem; margin: -2.2rem -1.1rem .8rem; }
+  body[data-place-kind="shop"] .place-tabs { top: calc(-2.2rem + 26px); }
+  .place-tabs { top: -1rem; margin-bottom: .8rem; }
+  .place-tab { min-height: 36px; font-size: .88rem; }
+}
+@media (prefers-reduced-motion: reduce) { .place-tab { transition: none; } }
+/* the album: memories like pictures stuck in a book, the tiers of the relationship, the thread of the days */
+.album-empty { padding: 2rem 1rem; text-align: center; color: var(--color-muted); }
+.album-empty p { margin: 0 0 1rem; }
+.album-memories { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.album-memory { position: relative; display: flex; align-items: flex-start; gap: .9rem; padding: 1rem 1rem .9rem; border-radius: 6px; background: #fff;
+  box-shadow: 0 10px 22px -16px rgb(74 52 38 / .55), 0 0 0 1px #ecdcc4; rotate: -.6deg; }
+.album-memory:nth-child(even) { rotate: .7deg; }
+.album-memory::before { content: ""; position: absolute; top: -8px; left: 50%; translate: -50% 0; width: 54px; height: 16px; background: rgb(246 196 69 / .55); rotate: -3deg; }
+.album-memory-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff1d6; color: #b8523f; }
+.album-memory-icon svg { width: 22px; height: 22px; }
+.album-memory-title { margin: 0; font: 600 1.08rem/1.2 var(--font-display); }
+.album-memory-text { margin: .2rem 0 0; font-size: .9rem; color: rgb(74 52 38 / .85); }
+.album-memory-when { margin: .35rem 0 0; font-size: .75rem; font-weight: 800; color: var(--color-muted); }
+.album-bond-sentence { font-weight: 800; color: var(--color-ink) !important; font-size: 1rem !important; }
+.album-bond-sentence strong { color: #b8523f; }
+.album-tiers { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.album-tiers li { display: inline-flex; align-items: center; gap: 6px; padding: .35rem .8rem; border-radius: 999px; background: #f3e4cf; font-size: .88rem; font-weight: 800; color: var(--color-muted); }
+.album-tiers li.is-reached { background: rgb(239 143 126 / .25); color: var(--color-ink); }
+.album-tiers svg { width: 15px; height: 15px; }
+.album-traits { display: grid; gap: .7rem; margin: 0; padding: 0; list-style: none; }
+.album-thread { margin: 0 0 .6rem; padding: 0 0 0 .4rem; list-style: none; border-left: 3px dotted #e6d2b6; }
+.album-thread li { display: flex; align-items: flex-start; gap: .7rem; padding: .45rem 0 .45rem .7rem; }
+.album-thread-time { flex: none; width: 3rem; font-weight: 900; font-size: .85rem; color: var(--color-muted); padding-top: .2rem; }
+.album-thread-icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #f3e4cf; color: #6a55b3; }
+.album-thread-icon svg { width: 16px; height: 16px; }
+.album-thread-text { display: block; font-weight: 800; }
+.album-thread-needs { display: block; font-size: .75rem; color: var(--color-muted); }
+@media (prefers-reduced-motion: reduce) { .album-memory, .album-memory:nth-child(even) { rotate: none; } }
+body[data-place-kind="about"] { --place-c: #6bbfb0; }
+body[data-place-kind="lost"] { --place-c: #d3b78f; }
+
+/* ===== The farewell (the pet has left, very rare): a light veil so the pet stays visible, a card in the upper part of the room ===== */
+.farewell { position: absolute; inset: 0; z-index: 10; display: flex; justify-content: center; align-items: flex-start; padding: clamp(12px, 6%, 48px) 16px;
+  background: linear-gradient(to bottom, rgb(251 243 230 / .82), rgb(251 243 230 / .45) 60%, rgb(251 243 230 / .3)); }
+.farewell.hidden { display: none; }
+.farewell-card { width: min(380px, 100%); padding: 18px 20px 16px; border-radius: 22px; background: var(--color-surface); text-align: center;
+  box-shadow: 0 8px 20px -12px rgb(74 52 38 / .55), 0 0 0 2px var(--color-line); }
+.farewell-icon { margin: 0 auto 4px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f7dcd6; color: var(--color-berry-deep); }
+.farewell-icon svg { width: 22px; height: 22px; }
+.farewell-title { margin: 0 0 10px; font-family: var(--font-display, Fredoka, sans-serif); font-weight: 600; font-size: 1.35rem; color: var(--color-berry-deep); }
+.farewell-facts { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; font-weight: 800; color: var(--color-ink); font-size: .95rem; }
+.farewell-facts li { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.farewell-facts svg { width: 18px; height: 18px; color: var(--color-coral-deep, #b8523f); }
+.farewell-actions { display: grid; gap: 8px; }
+.farewell-actions .btn { justify-content: center; }
+@media (max-height: 520px) { .farewell { padding-top: 8px; } .farewell-card { padding: 10px 14px; } .farewell-facts { gap: 2px; margin-bottom: 8px; } .farewell-icon { display: none; } }
+.who-card-traits { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 6px 8px; border-radius: 12px; background: #fbf0dc; color: var(--color-ink); font-weight: 800; font-size: .85rem; text-decoration: none; }
+.who-card-traits svg { flex: none; width: 16px; height: 16px; color: #7a5400; }
+.who-card-traits:hover, .who-card-traits:focus-visible { background: #f6e5c6; }
+
+/* ===== "Réduire les animations" chosen in the Réglages (resources/js/shared/motion.js): the same stillness as the system setting. The animations
+   of this file are declared for (prefers-reduced-motion: no-preference) only, so turning them all off gives the still version. ===== */
+html[data-calm] *, html[data-calm] *::before, html[data-calm] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html[data-calm] .zone-ping { display: none; }
+.menu-switch { position: relative; flex: none; margin-left: auto; width: 34px; height: 20px; border-radius: 999px; background: #e6d2b6; }
+.menu-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fffaf1; box-shadow: 0 1px 2px rgb(74 52 38 / .35); transition: translate .18s ease-out; }
+[aria-checked="true"] > .menu-switch { background: var(--color-leaf, #6fb67a); }
+[aria-checked="true"] > .menu-switch::after { translate: 14px 0; }
+.site-menu [aria-disabled] { opacity: .75; cursor: default; }
+.site-menu [data-setting-calm] > span:not(.menu-switch) { white-space: nowrap; text-align: left; }
+
+/* ===== The scene (PixiJS, resources/js/scene/): two canvases around the pet; the drawings of a room it shows stay as invisible assets ===== */
+.stage-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; pointer-events: none; }
+.room-frame .stage-back { z-index: 0; }
+.room-frame .stage-front { z-index: 1; }
+.room-frame:not(.has-scene) .stage-canvas { display: none; }
+.is-scene-source { visibility: hidden; }
+.is-scene-source, .is-scene-source *, .is-scene-still, .is-scene-still * { animation: none !important; transition: none !important; }
+
+/* ===== The Réglages (pages/game.blade.php #settings, resources/js/ui/settings.js): a card of the house over the game ===== */
+.settings { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgb(74 52 38 / .28); }
+.settings[hidden] { display: none; }
+.settings-card { width: min(440px, 100%); max-height: calc(100svh - 32px); overflow: auto; padding: 14px 16px 16px; border-radius: 22px; background: var(--color-surface); box-shadow: 0 24px 48px -20px rgb(74 52 38 / .7); color: var(--color-ink); }
+.settings-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.settings-title { display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--font-display, Fredoka, sans-serif); font-weight: 600; font-size: 1.3rem; }
+.settings-title svg { width: 20px; height: 20px; color: #7a5400; }
+.settings-close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f3e4cf; color: var(--color-ink); cursor: pointer; }
+.settings-tabs { display: flex; gap: 6px; margin: 10px 0 12px; padding: 4px; border-radius: 999px; background: #f3e4cf; }
+.settings-tabs [role="tab"] { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border: 0; border-radius: 999px; background: transparent; font-weight: 800; color: var(--color-muted, #7d6350); cursor: pointer; }
+.settings-tabs [role="tab"] svg { width: 16px; height: 16px; }
+.settings-tabs [aria-selected="true"] { background: var(--color-surface); color: var(--color-ink); box-shadow: 0 2px 6px -3px rgb(74 52 38 / .5); }
+.settings-pane { display: grid; gap: 10px; }
+.settings-pane[hidden] { display: none; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px; border: 2px solid #eadccb; border-radius: 16px; background: #fffdf8; text-align: left; color: var(--color-ink); cursor: pointer; }
+.settings-row svg { width: 20px; height: 20px; color: #7d6350; }
+.settings-row-title { display: block; font-weight: 800; }
+.settings-row-help { display: block; font-size: .85rem; font-weight: 600; color: #7d6350; }
+.settings-row[aria-disabled] { opacity: .75; cursor: default; }
+.settings-who { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 14px; background: #fbf0dc; font-weight: 700; }
+.settings-who svg { width: 18px; height: 18px; color: #7a5400; }
+.settings-form { display: grid; gap: 8px; }
+.settings-form h3, .settings-danger h3 { margin: 6px 0 0; font-size: 1rem; font-weight: 900; }
+.settings-form .field { display: grid; gap: 3px; font-weight: 800; font-size: .9rem; }
+.settings-form .field small { font-weight: 600; color: #7d6350; }
+.settings-form input { min-height: 44px; padding: 0 12px; border: 2px solid #e6d2b6; border-radius: 12px; background: #fff; font: inherit; font-weight: 700; color: var(--color-ink); }
+.settings-form input:focus-visible { outline: none; border-color: #d3b78f; box-shadow: 0 0 0 3px rgb(246 196 69 / .45); }
+.settings-form input[aria-invalid="true"] { border-color: #d9594b; }
+.settings-msg { min-height: 1.2em; margin: 0; font-weight: 800; font-size: .9rem; }
+.settings-msg.is-error { color: #b03a2b; }
+.settings-msg.is-ok { color: #2d7740; }
+.settings-logout { margin: 0; }
+.settings-logout .btn, .settings-form .btn { width: 100%; justify-content: center; }
+.settings-danger { display: grid; gap: 8px; margin-top: 4px; padding: 12px; border-radius: 16px; background: #fbe6e1; }
+.settings-danger p { margin: 0; font-weight: 600; font-size: .9rem; color: #7a3a2e; }
+.settings-danger-btn { --btn: #d9594b; --btn-edge: #b03a2b; color: #fff; }

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<!-- Dessin de TamaLife : la porte d'une pièce vers la chambre. Insérée par svg('house/door', ['room' => …, 'dx' => …]) : %room% devient l'id de la pièce, %dx% le décalage vers la droite. -->
+<g id="door-%room%" class="house-door">
+  <defs>
+    <radialGradient id="door-far-%room%" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#ffe7b8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7b8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="door-floor-%room%" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5238"/><stop offset="1" stop-color="#5a3b28"/></linearGradient>
+    <clipPath id="door-glass-l-%room%"><path d="M634 300V260Q634 208 680 206V300Z"/></clipPath>
+    <clipPath id="door-glass-r-%room%"><path d="M746 300V260Q746 208 700 206V300Z"/></clipPath>
+  </defs>
+  <g transform="translate(%dx% 0)">
+    <!-- casing: an arch with a moulding, a little shadow on the wall -->
+    <path d="M606 448V246Q606 176 690 176Q774 176 774 246V448Z" fill="#000" opacity=".07" transform="translate(4 3)"/>
+    <path d="M606 448V246Q606 176 690 176Q774 176 774 246V448Z" fill="#c89464"/>
+    <path d="M613 448V248Q613 184 690 184Q767 184 767 248V448" fill="none" stroke="#e3b98e" stroke-width="3"/>
+
+    <!-- the doorway: a dim corridor in perspective, the lit door of the bedroom far away at its end -->
+    <g class="door-way">
+        <path d="M622 446V252Q622 192 690 192Q758 192 758 252V446Z" fill="#3f2a1f"/>
+        <path d="M622 446L670 376V304L622 262Z" fill="#5a3d2c"/>                                   <!-- left wall -->
+        <path d="M758 446L710 376V304L758 262Z" fill="#4e3426"/>                                   <!-- right wall -->
+        <path d="M622 446H758L710 376H670Z" fill="url(#door-floor-%room%)"/>                <!-- floor -->
+        <path d="M646 446L678 376M690 446V376M734 446L702 376" stroke="#4a3122" stroke-width="1.5" opacity=".7"/>
+        <ellipse cx="690" cy="342" rx="40" ry="52" fill="url(#door-far-%room%)"/>
+        <rect x="676" y="314" width="28" height="62" rx="3" fill="#ffdca0"/>                       <!-- the bedroom, lit, far away -->
+        <rect x="676" y="314" width="28" height="62" rx="3" fill="#b7a4ea" opacity=".25"/>
+        <path d="M676 376H704L730 446H650Z" fill="#ffdca0" opacity=".18"/>                          <!-- its light on the floor -->
+        <path d="M640 300V276" stroke="#ffcf7a" stroke-width="3" stroke-linecap="round" opacity=".6"/><circle cx="640" cy="272" r="5" fill="#ffe2a0" opacity=".8"/>  <!-- a small wall lamp -->
+    </g>
+
+    <!-- two glazed leaves, hinged on their outer edges (hinges in the coordinates of this group: the shift $dx is already applied) -->
+    <g class="door-leaf hinged" data-hinge="622 320" data-turn="0.2" data-skew="-8">
+        <path d="M622 446V252Q622 192 690 192V446Z" fill="#e8c29a" stroke="#b9824f" stroke-width="2.5"/>
+        <path d="M634 300V260Q634 208 680 206V300Z" fill="#cfe9f4"/>
+        <g clip-path="url(#door-glass-l-%room%)"><path d="M657 200V300M630 268H684" stroke="#b9824f" stroke-width="2"/></g>
+        <path d="M634 300V260Q634 208 680 206V300Z" fill="none" stroke="#b9824f" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="634" y="316" width="46" height="112" rx="5" fill="#f4d6b4" stroke="#c9915e" stroke-width="2.5"/>
+        <circle cx="681" cy="332" r="4.5" fill="#d9a441" stroke="#b9822c" stroke-width="1.8"/>
+    </g>
+    <g class="door-leaf hinged" data-hinge="758 320" data-turn="0.2" data-skew="8">
+        <path d="M758 446V252Q758 192 690 192V446Z" fill="#e8c29a" stroke="#b9824f" stroke-width="2.5"/>
+        <path d="M746 300V260Q746 208 700 206V300Z" fill="#cfe9f4"/>
+        <g clip-path="url(#door-glass-r-%room%)"><path d="M723 200V300M696 268H750" stroke="#b9824f" stroke-width="2"/></g>
+        <path d="M746 300V260Q746 208 700 206V300Z" fill="none" stroke="#b9824f" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="700" y="316" width="46" height="112" rx="5" fill="#f4d6b4" stroke="#c9915e" stroke-width="2.5"/>
+        <circle cx="699" cy="332" r="4.5" fill="#d9a441" stroke="#b9822c" stroke-width="1.8"/>
+    </g>
+
+    <!-- threshold and a small mat in front: the door stands on the floor of the room -->
+    <rect x="602" y="444" width="176" height="7" rx="3" fill="#b07c4f"/>
+    <rect x="636" y="452" width="108" height="10" rx="5" fill="#e7a98f" opacity=".9"/>
+    <path d="M644 457H736" stroke="#f6cdbd" stroke-width="2" stroke-dasharray="6 5"/>
+    <!-- the sign: a small oval plaque with the bed of the bedroom -->
+    <g class="door-sign">
+        <ellipse cx="690" cy="158" rx="24" ry="15" fill="#fff6e8" stroke="#c9915e" stroke-width="3"/>
+        <rect x="676" y="156" width="28" height="8" rx="3" fill="#b7a4ea"/><rect x="676" y="149" width="10" height="9" rx="4" fill="#fffaf0" stroke="#d9c3a5" stroke-width="1"/><rect x="677" y="163" width="3" height="5" fill="#a8704a"/><rect x="700" y="163" width="3" height="5" fill="#a8704a"/>
+    </g>
+  </g>
+</g>
+</svg>

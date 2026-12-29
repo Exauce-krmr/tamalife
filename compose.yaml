@@ -1,0 +1,64 @@
+# ============================================================
+# TamaLife : 3 services
+#   db   : MariaDB (persistent data)
+#   app  : PHP 8.5 + Apache + Leaf (the website, http://localhost:8080)
+#   node : Vite (builds CSS/JS with hot reload)
+# Start: docker compose up --build      Stop: docker compose down
+# ============================================================
+services:
+
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      # These variables create the database and the user on first start
+      MARIADB_DATABASE: ${DB_DATABASE:?Copy .env.example to .env}
+      MARIADB_USER: ${DB_USERNAME:?Copy .env.example to .env}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Copy .env.example to .env}
+    volumes:
+      - db_data:/var/lib/mysql                                            # data is kept
+    ports:
+      - "127.0.0.1:${DB_EXPOSED_PORT:-3307}:3306"   # optional: DBeaver / SQL client
+    healthcheck:                                    # "app" waits until the database is ready
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: db            # service name = host name on the Docker network
+      DB_PORT: 3306
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - .:/var/www/html             # the code can be edited live
+      - vendor:/var/www/html/vendor # Composer dependencies (stored in a Docker volume)
+      - storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  node:
+    image: node:22-alpine
+    working_dir: /app
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"   # files are created with your user (not root)
+    environment:
+      HOME: /tmp
+      VITE_PORT: ${VITE_PORT:-5173}   # read by vite.config.js
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "${VITE_PORT:-5173}:${VITE_PORT:-5173}"
+    volumes:
+      - .:/app                      # node_modules is created in the project folder
+
+volumes:
+  db_data:
+  vendor:
+  storage:

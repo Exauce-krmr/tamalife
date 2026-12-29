@@ -1,0 +1,49 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "tamalife/tamalife",
+    "description": "TamaLife - Tamagotchi virtuel au tour par tour (Leaf PHP)",
+    "type": "project",
+    "keywords": [
+        "framework",
+        "leaf",
+        "mvc"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "leafs/blade": "^5.0",
+        "leafs/mvc-core": "^5.0",
+        "leafs/leaf": "^5.0",
+        "illuminate/database": "^13",
+        "illuminate/filesystem": "^13",
+        "symfony/validator": "^8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\Console\\": "app/console/",
+            "App\\Controllers\\": "app/controllers/",
+            "App\\Models\\": "app/models/",
+            "App\\Services\\": "app/services/",
+            "App\\Validation\\": "app/validation/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "scripts": {
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php leaf serve --ansi"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": false,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require-dev": {
+        "pestphp/pest": "^5.5"
+    }
+}

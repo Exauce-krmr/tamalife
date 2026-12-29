@@ -1,0 +1,2 @@
+<!-- Dessin de TamaLife (une friandise), importé par le JavaScript. 64 × 64 unités. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 8L38 24L56 26L42 38L46 56L32 46L18 56L22 38L8 26L26 24Z" fill="#ffd35c" stroke="#4a3426" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="30" r="2.4" fill="#ff9fc0"/><circle cx="38" cy="34" r="2.4" fill="#ff9fc0"/><circle cx="32" cy="42" r="2.4" fill="#ff9fc0"/><path d="M50 8l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fff" stroke="#ffd35c" stroke-width="1.5"/></svg>

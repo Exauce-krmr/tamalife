@@ -1,0 +1,17 @@
+<!-- Dessin de TamaLife : la patte que la manette déplace dans la scène (resources/js/pad/paw.js). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 64 64">
+  <g class="paw-body" transform="translate(0 -7) rotate(-12)">
+    <ellipse cx="0" cy="8" rx="17" ry="14.5" fill="#fffaf1" stroke="#4a3426" stroke-width="2.4"/>
+    <ellipse class="paw-pad" cx="0" cy="9" rx="10" ry="8" fill="#f4b6a6"/>
+    <g class="paw-toes">
+      <ellipse cx="-15.5" cy="-8" rx="6.2" ry="7.4" transform="rotate(-24 -15.5 -8)" fill="#fffaf1" stroke="#4a3426" stroke-width="2.2"/>
+      <ellipse cx="-5.6" cy="-16.5" rx="6.4" ry="7.8" transform="rotate(-8 -5.6 -16.5)" fill="#fffaf1" stroke="#4a3426" stroke-width="2.2"/>
+      <ellipse cx="5.6" cy="-16.5" rx="6.4" ry="7.8" transform="rotate(8 5.6 -16.5)" fill="#fffaf1" stroke="#4a3426" stroke-width="2.2"/>
+      <ellipse cx="15.5" cy="-8" rx="6.2" ry="7.4" transform="rotate(24 15.5 -8)" fill="#fffaf1" stroke="#4a3426" stroke-width="2.2"/>
+      <ellipse class="paw-pad" cx="-15.2" cy="-7.4" rx="3" ry="3.6" transform="rotate(-24 -15.2 -7.4)" fill="#f4b6a6"/>
+      <ellipse class="paw-pad" cx="-5.4" cy="-15.6" rx="3.1" ry="3.8" transform="rotate(-8 -5.4 -15.6)" fill="#f4b6a6"/>
+      <ellipse class="paw-pad" cx="5.4" cy="-15.6" rx="3.1" ry="3.8" transform="rotate(8 5.4 -15.6)" fill="#f4b6a6"/>
+      <ellipse class="paw-pad" cx="15.2" cy="-7.4" rx="3" ry="3.6" transform="rotate(24 15.2 -7.4)" fill="#f4b6a6"/>
+    </g>
+  </g>
+</svg>
