@@ -140,18 +140,33 @@ tamalife/
 
 ## Installation et lancement
 
-Prérequis : **Docker** et **Docker Compose**.
+Prérequis : **Git**, **Docker** et **Docker Compose**. Rien d'autre à installer : PHP, Composer, Node et MariaDB tournent dans
+les conteneurs.
 
 ```bash
-cp .env.example .env          # 1. créer sa configuration, puis changer DB_PASSWORD et DB_ROOT_PASSWORD
-docker compose up --build     # 2. tout démarrer (le premier lancement prend quelques minutes)
+git clone git@github.com:Exauce-krmr/tamalife.git && cd tamalife
+cp .env.example .env          # créer sa configuration, puis changer DB_PASSWORD et DB_ROOT_PASSWORD
+docker compose up --build -d  # tout démarrer (le premier lancement prend quelques minutes)
 ```
 
-Ouvrir ensuite **http://localhost:8080**, puis adopter un compagnon. Attendre que le conteneur `node` affiche « VITE ready »
-(`docker compose logs node`) : sans lui, la page s'affiche sans style.
+Au premier démarrage, les conteneurs installent les dépendances (Composer, npm), créent les tables et remplissent le catalogue
+du jeu : il n'y a rien d'autre à lancer. C'est prêt quand ces deux commandes affichent leur dernière ligne :
+
+```bash
+docker compose logs app | grep "resuming normal operations"   # le site PHP et la base sont prêts
+docker compose logs node | grep "ready in"                    # Vite est prêt (sans lui, la page s'affiche sans style)
+```
+
+Ouvrir ensuite **http://localhost:8080** : créer un compte, puis adopter un compagnon. Pour essayer tout de suite avec un compte
+déjà prêt (pseudo `demo`, mot de passe `demo1234`, un chaton nommé Mochi) :
+
+```bash
+docker compose exec app php leaf db:seed DemoSeeder
+```
 
 - **Linux** : dans `.env`, mettre `HOST_UID` et `HOST_GID` aux valeurs de `id -u` et `id -g`.
 - **Port déjà utilisé** : changer `APP_PORT`, `VITE_PORT` (et le port de `VITE_DEV_URL`) ou `DB_EXPOSED_PORT` dans `.env`.
+- **Arrêter** : `docker compose down` (les données restent). Ne pas ajouter `-v` : cela efface la base.
 
 ### Configuration (`.env`)
 

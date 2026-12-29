@@ -9,7 +9,10 @@ return new class extends Migration {
     public function up(): void
     {
         DB::schema()->create('toys', function (Blueprint $t) {
-            $t->collation = DB::selectOne('SELECT @@collation_database AS name')->name;
+            // la collation de la table des joueurs (les clés étrangères relient les deux) : sinon MariaDB les refuse
+            $t->collation = DB::selectOne(
+                "SELECT table_collation AS name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'users'"
+            )->name;
             $t->string('item_key', 30)->primary();
             $t->string('spot', 20);                      // la place de l'animal (SPOTS dans resources/js/pet/motion.js)
             $t->string('trait', 20);                     // le trait de caractère qu'il nourrit (playful, curious, cuddly…)

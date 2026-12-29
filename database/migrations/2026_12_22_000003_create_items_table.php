@@ -13,7 +13,10 @@ return new class extends Migration {
     public function up(): void
     {
         DB::schema()->create('items', function (Blueprint $t) {
-            $t->collation = DB::selectOne('SELECT @@collation_database AS name')->name;
+            // la collation de la table des joueurs (les clés étrangères relient les deux) : sinon MariaDB les refuse
+            $t->collation = DB::selectOne(
+                "SELECT table_collation AS name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'users'"
+            )->name;
             $t->string('key', 30)->primary();                         // la clé gardée par inventory et room_decor (« apple »)
             $t->enum('category', ['consumable', 'toy', 'decor']);     // s'use, se garde, ou s'installe dans la chambre
             $t->enum('type', ['food', 'soap', 'bed', 'toy', 'decor']); // le soin qui peut l'utiliser (ou « decor »)

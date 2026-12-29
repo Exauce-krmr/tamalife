@@ -12,8 +12,10 @@ return new class extends Migration {
     public function up(): void
     {
         DB::schema()->create('room_slots', function (Blueprint $t) {
-            // même collation que les tables des joueurs : sinon MariaDB refuse les clés étrangères
-            $t->collation = DB::selectOne('SELECT @@collation_database AS name')->name;
+            // la collation de la table des joueurs (les clés étrangères relient les deux) : sinon MariaDB les refuse
+            $t->collation = DB::selectOne(
+                "SELECT table_collation AS name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'users'"
+            )->name;
             $t->string('key', 20)->primary();
             $t->string('label', 40);                     // le nom montré au joueur
             $t->string('hint', 120);                     // où il se trouve, en une phrase
